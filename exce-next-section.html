@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Analyst — 6-Hour Hands-on Bootcamp</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#647282;--line:#dce3e9;--blue:#1769aa;--blue2:#eaf4fc;--green:#18794e;--greenbg:#eaf7ef;--amber:#946200;--amberbg:#fff6df;--red:#a33a35;--redbg:#fff0ef;--shadow:0 8px 28px rgba(20,40,60,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#102b46;color:#fff;padding:34px 22px}header .wrap,main{max-width:1120px;margin:auto}header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;margin:8px 0}header p{color:#d5e4f1;max-width:760px;margin:8px 0}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#a9cbe7}
+main{padding:22px 18px 70px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+aside,.card,.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+aside{padding:18px;position:sticky;top:16px}aside h3{margin:0 0 10px}.progress{height:9px;background:#e8edf1;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:#23845b;transition:width .2s}
+.nav{display:grid;gap:5px;margin-top:16px}.nav button{border:0;text-align:left;background:transparent;padding:9px 10px;border-radius:8px;color:#344454;cursor:pointer;font:inherit}.nav button:hover,.nav button.active{background:var(--blue2);color:var(--blue);font-weight:650}
+.content{min-width:0}.card{padding:22px;margin-bottom:18px}.card h2{margin:0 0 8px;font-size:23px}.muted{color:var(--muted)}.tag{display:inline-block;background:#edf2f6;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700;color:#455667;margin:0 6px 6px 0}
+.step{padding:22px;margin-bottom:16px;scroll-margin-top:18px}.step h2{font-size:21px;margin:0 0 4px}.step h3{font-size:16px;margin:20px 0 6px}.stephead{display:flex;gap:12px;align-items:flex-start}.num{width:34px;height:34px;flex:none;border-radius:10px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800}
+.callout{padding:13px 15px;border-radius:10px;margin:12px 0;background:var(--blue2);border-left:4px solid var(--blue)}.watch{background:var(--amberbg);border-left-color:#d49b17}.error{background:var(--redbg);border-left-color:#c84b45}.success{background:var(--greenbg);border-left-color:#23845b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142333;color:#e9f2fa;border-radius:9px;padding:14px 16px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;position:relative;margin:10px 0}
+.copy{border:1px solid #cbd6df;background:#fff;color:#24445e;border-radius:7px;padding:7px 11px;cursor:pointer;font-weight:650}.copy:hover{background:#edf5fb}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;align-items:center}.done{background:#16734b;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer}.done.completed{background:#e8f6ed;color:#176b45;border:1px solid #9ed0b2}.small{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f0f4f7}
+ul,ol{padding-left:22px}li{margin:5px 0}.formula{font-weight:700;color:#174f7b}.mock{border:1px solid #cbd5de;border-radius:8px;overflow:auto;margin:10px 0}.mock table{margin:0;min-width:570px}.mock th{background:#e8f1f7}
+footer{color:var(--muted);text-align:center;padding:28px;font-size:13px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Day01 - Bootcamp · 6 hours</div>
+<h1>Excel Analyst: From Raw Data to Business Insights</h1>
+<p>A guided, step-by-step Excel lab. Learn a technique, apply it to a real public retail dataset, inspect the expected output, troubleshoot common mistakes, and mark each step complete.</p>
+<span class="tag">Excel 365 recommended</span><span class="tag">Public dataset</span><span class="tag">Beginner–intermediate to analyst workflow</span>
+</div></header>
+<main>
+<div class="layout">
+<aside>
+<h3>Your course progress</h3>
+<div><strong id="progressText">0 of 12 steps complete</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="small">Progress is saved in this browser on this device.</div>
+<div class="nav" id="nav"></div>
+<div class="actions"><button class="copy" onclick="resetProgress()">Reset progress</button></div>
+</aside>
+<div class="content">
+<section class="card">
+<h2>Course mission</h2>
+<p>You are a junior analyst at a small online retailer. The manager has supplied transaction-level sales data and wants answers to five questions:</p>
+<ol><li>How much valid sales revenue did the business generate?</li><li>Which months and countries contributed most?</li><li>Which products performed best?</li><li>How many customers purchased, and how often did they return?</li><li>What should management investigate or do next?</li></ol>
+<div class="callout"><strong>Important:</strong> The source file contains cancellations, negative quantities, zero/negative prices, and missing customer IDs. These are not necessarily accidental errors. Your job is to identify and handle them transparently rather than deleting rows blindly.</div>
+<h3>Time plan</h3>
+<table><tr><th>Part</th><th>Time</th><th>Deliverable</th></tr>
+<tr><td>1. Get the data and inspect it</td><td>25 min</td><td>Source table and data-quality notes</td></tr>
+<tr><td>2. Clean and prepare</td><td>55 min</td><td>Analysis-ready Excel table</td></tr>
+<tr><td>3. Formulas and business metrics</td><td>65 min</td><td>Calculated columns and KPI formulas</td></tr>
+<tr><td>4. PivotTable analysis</td><td>55 min</td><td>Country, month and product summaries</td></tr>
+<tr><td>5. Dashboard</td><td>65 min</td><td>Interactive management dashboard</td></tr>
+<tr><td>6. Business challenge and review</td><td>55 min</td><td>Findings and recommendations</td></tr>
+<tr><td><strong>Total</strong><td><strong>6 hours</strong></td><td></td></tr></table>
+</section>
+
+<section class="card">
+<h2>Download the practice dataset</h2>
+<p>Use the official <strong>UCI Online Retail</strong> dataset. It contains 541,909 transaction records from a UK-based online retailer, covering December 2010 to December 2011. The downloadable workbook is approximately 22.6 MB and is licensed under CC BY 4.0.</p>
+<p><a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">Open UCI dataset page →</a></p>
+<ol><li>Open the UCI page and download <strong>Online Retail.xlsx</strong>.</li><li>Save a working copy as <strong>Excel_Bootcamp_YourName.xlsx</strong>.</li><li>Keep the original file unchanged as your backup.</li></ol>
+<div class="callout watch"><strong>Compatibility:</strong> This course is written for Excel 365. Most steps also work in Excel 2021. Power Query menu labels can vary slightly by version. The dataset is large, so allow time for Excel to load it.</div>
+</section>
+
+<div id="steps"></div>
+<section class="card">
+<h2>Final submission checklist</h2>
+<ul><li>Raw source data is retained on its own sheet.</li><li>Cleaned data is an Excel Table named <code>Retail</code>.</li><li>Calculated fields have clear names and consistent logic.</li><li>PivotTables reconcile to the underlying data.</li><li>Dashboard includes useful filters and clearly labelled KPIs.</li><li>At least three findings are supported by numbers.</li><li>Limitations and data-quality decisions are documented.</li></ul>
+<div class="callout success"><strong>Completion standard:</strong> You have completed the bootcamp when you can refresh the analysis, explain your data rules, and defend your business recommendations—not merely when the workbook looks attractive.</div>
+</section>
+</div></div></main>
+<footer>Excel Analyst Bootcamp · Public learning material · Dataset attribution: Chen, D. (2015), UCI Machine Learning Repository, Online Retail.</footer>
+<script>
+const steps = [
+{title:"Step 1 — Import and set up your workbook",time:"10 min",goal:"Create a safe, organized workbook and bring in the source data.",
+concept:"A reliable analysis starts with an untouched source and a separate working layer. Do not overwrite the original data. Excel Tables expand automatically when rows are added and make formulas easier to read.",
+tasks:["Open Online Retail.xlsx. Rename the source sheet to Raw_Data.","Create three blank sheets: Clean_Data, Analysis, and Dashboard.","Copy the source data into Clean_Data (or use the source sheet as your raw layer and load a cleaned query to a new sheet later).","Click inside the data and press Ctrl+T. Confirm My table has headers.","On Table Design, rename the table to Retail. Keep the original raw sheet unchanged."],
+output:"A workbook with Raw_Data, Clean_Data, Analysis and Dashboard sheets. The working dataset is an Excel Table named Retail.",
+watch:"Do not convert InvoiceNo, StockCode or CustomerID into numbers. They are identifiers, not quantities. Preserve leading zeros if present.",
+errors:"If Ctrl+T selects only part of the data, undo and select the complete data range first. If Excel reports duplicate headers, correct the header row before creating the Table.",
+check:"Confirm the Table Design tab appears when you click a data cell and the table name reads Retail."},
+{title:"Step 2 — Inspect the data before cleaning",time:"15 min",goal:"Understand the fields and identify quality issues before making changes.",
+concept:"Data profiling means checking row counts, blanks, unique values, ranges and suspicious records. A negative quantity can represent a return or cancellation; it is not automatically a typo.",
+tasks:["Read the eight source fields: InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID and Country.","Turn on filters if they are not already available. Inspect InvoiceNo values beginning with C.","Filter Quantity for values less than or equal to zero. Inspect UnitPrice values less than or equal to zero.","Filter CustomerID for blanks. Note that some transaction rows have no customer identifier.","Record the total row count and note the date range shown in InvoiceDate."],
+output:"Create a small Data Quality Notes section on the Analysis sheet. Record the number of source rows, date range, blank CustomerID presence, cancellation records and non-positive quantity/price records.",
+watch:"The UCI dataset has 541,909 rows. Do not expect every row to be a completed sale. Do not delete all negative values without understanding what they represent.",
+errors:"A filter may hide rows rather than delete them. Clear all filters before counting the full dataset. If dates appear as serial numbers, apply a date/time number format.",
+check:"You can explain what each field means and why cancellations, returns and missing customer IDs need different treatment."},
+{title:"Step 3 — Clean and transform with Power Query",time:"25 min",goal:"Build a repeatable cleaning process instead of manually editing hundreds of thousands of rows.",
+concept:"Power Query records transformation steps. When the source is replaced or updated, you can refresh the query and repeat the same cleaning operations.",
+tasks:["Select a cell in the source table. Choose Data → From Table/Range.","In Power Query, verify data types: InvoiceNo/Text; StockCode/Text; Description/Text; Quantity/Whole Number; InvoiceDate/Date-Time; UnitPrice/Decimal Number; CustomerID/Text; Country/Text.","Use Transform → Format → Trim on Description and Country. Optionally apply Clean to text columns.","Do not remove cancellation rows from the source query. Keep them available for audit and classification.","Choose Home → Close & Load To… and load the query as a table to Clean_Data. If you already have a Clean_Data table, load to a new worksheet first, then rename it."],
+output:"A refreshable query output with correct data types. Your source data remains unchanged.",
+watch:"CustomerID should be Text because it is an identifier. InvoiceDate must be Date/Time for month grouping. Preserve cancellation rows so your analysis can distinguish them.",
+errors:"If Close & Load To is unavailable, use Close & Load and move the resulting output to the intended sheet. If date conversion errors occur, check locale settings before changing the source values.",
+check:"Refresh the query once using Data → Refresh All. The output should reload without requiring you to repeat the transformations."},
+{title:"Step 4 — Create analysis-ready calculated columns",time:"20 min",goal:"Classify transaction rows and calculate valid sales revenue consistently.",
+concept:"A calculated column applies one business rule to every row. Here we will preserve all rows but assign zero sales revenue to cancellations and non-positive quantity/price rows. This is a teaching rule for sales analysis; returns should be examined separately.",
+tasks:["Click inside the loaded data table. Confirm or rename the table to Retail (Table Design → Table Name).","Add a column named TransactionType.","Add a column named SalesRevenue.","Add a column named MonthStart.","Add a column named CustomerRecordStatus."],
+formula1:"=IF(LEFT([@InvoiceNo],1)=\"C\",\"Cancellation\",\"Invoice\")",
+formula2:"=IF(AND(LEFT([@InvoiceNo],1)<>\"C\",[@Quantity]>0,[@UnitPrice]>0),[@Quantity]*[@UnitPrice],0)",
+formula3:"=DATE(YEAR([@InvoiceDate]),MONTH([@InvoiceDate]),1)",
+formula4:"=IF([@CustomerID]=\"\",\"Missing Customer ID\",\"Customer ID Available\")",
+output:"TransactionType labels cancellations; SalesRevenue calculates only positive non-cancellation line revenue; MonthStart returns the first day of each month; CustomerRecordStatus identifies missing IDs.",
+watch:"The formula assumes cancellation invoice numbers begin with C, as documented by UCI. The SalesRevenue rule excludes negative-quantity returns from sales revenue. Analyze returns separately rather than treating them as ordinary sales.",
+errors:"If formulas show #NAME?, check the column headers and table name. If your Excel uses semicolons as separators, replace formula commas with semicolons. If the formula does not fill down, ensure the data is an Excel Table.",
+check:"Filter TransactionType to Cancellation and confirm those rows have zero SalesRevenue. Filter positive invoice rows and verify SalesRevenue equals Quantity × UnitPrice."},
+{title:"Step 5 — Build core business KPIs with formulas",time:"25 min",goal:"Calculate headline metrics with SUMIFS, COUNTIFS and structured references.",
+concept:"Conditional aggregation lets you calculate metrics for a chosen category without manually filtering the dataset. SUMIFS adds values that meet multiple conditions; COUNTIFS counts rows meeting multiple conditions.",
+tasks:["On Analysis, create labels for Total Valid Revenue, Invoice Lines, Unique Customers, Countries and Average Line Value.","Use the formulas below. Format revenue as currency (£) and counts as whole numbers.","Add a country selector in B8 by typing United Kingdom for the first test. Use Data Validation → List later if desired.","Calculate revenue for the selected country."],
+formula1:"=SUM(Retail[SalesRevenue])",
+formula2:"=COUNTIFS(Retail[TransactionType],\"Invoice\",Retail[Quantity],\">0\",Retail[UnitPrice],\">0\")",
+formula3:"=COUNTA(UNIQUE(FILTER(Retail[CustomerID],Retail[CustomerID]<>\"\")))",
+formula4:"=COUNTA(UNIQUE(Retail[Country]))",
+formula5:"=IFERROR(AVERAGEIFS(Retail[SalesRevenue],Retail[SalesRevenue],\">0\"),0)",
+formula6:"=SUMIFS(Retail[SalesRevenue],Retail[Country],B8)",
+output:"A KPI area with valid sales revenue, qualifying invoice lines, distinct identified customers, number of countries and average positive line revenue. Country revenue responds to B8.",
+watch:"Unique customer count excludes blank CustomerID. Invoice Lines counts qualifying line records, not distinct invoices. Average Line Value is the average positive line revenue, not average order value.",
+errors:"UNIQUE and FILTER require Excel 365/2021. If unavailable, use a PivotTable with CustomerID in Rows and count distinct customers only if the Data Model option is available. Avoid using COUNTA on the raw CustomerID column because blanks and repeated customers distort the result.",
+check:"Change B8 to another country. The country revenue should change. Total Valid Revenue should remain unchanged."},
+{title:"Step 6 — Use XLOOKUP and IFERROR",time:"20 min",goal:"Retrieve information from a lookup table and handle missing matches.",
+concept:"XLOOKUP searches for a key and returns a corresponding value. In this dataset, StockCode can be used to retrieve a product description from a small product reference list. This is useful when combining transaction data with master data.",
+tasks:["Create a new sheet named Product_Lookup.","Copy StockCode and Description from the data into columns A and B; remove duplicates using Data → Remove Duplicates.","In D2, type a StockCode you copied from A2. In E2, retrieve its description.","Test a code that does not exist to see how your error-handling message works."],
+formula1:"=XLOOKUP(D2,A:A,B:B,\"Product not found\")",
+formula2:"=IFERROR(XLOOKUP(D2,A:A,B:B),\"Check product code\")",
+output:"Entering a valid StockCode returns its product description. An unknown code returns a readable message instead of an error.",
+watch:"Use an exact match. StockCode is an identifier, so keep it as text. A lookup table should have one row per unique StockCode.",
+errors:"#N/A means no match was found when no not-found value is supplied. Check for extra spaces, mismatched data types or a mistyped code.",
+check:"Test one known code and one deliberately invalid code. Confirm the output is correct in both cases."},
+{title:"Step 7 — Analyze performance with SUMIFS and dates",time:"20 min",goal:"Answer targeted questions about revenue by country and month.",
+concept:"SUMIFS can combine multiple criteria. Date criteria are safest when written as a start date inclusive and next-month start date exclusive. This avoids problems with time values inside InvoiceDate.",
+tasks:["On Analysis, create a small monthly summary with month-start dates in A15:A26. Use the first day of each month in the dataset period.","Calculate revenue for each month using the date boundaries below.","Create a country summary by listing several countries and using SUMIFS.","Sort the country summary by revenue from largest to smallest."],
+formula1:"=SUMIFS(Retail[SalesRevenue],Retail[InvoiceDate],\">=\"&A15,Retail[InvoiceDate],\"<\"&EDATE(A15,1))",
+formula2:"=SUMIFS(Retail[SalesRevenue],Retail[Country],D15)",
+output:"A monthly revenue table and a country revenue table. Format month labels as mmm yyyy and revenue as currency.",
+watch:"The date column contains date-time values. Using <= last day of month can accidentally exclude transactions later in the final day if the time portion is not handled correctly. The next-month exclusive boundary avoids that issue.",
+errors:"If all monthly results are zero, check that InvoiceDate is a real Excel date/time, not text. Check that MonthStart contains real dates, not month names typed as text.",
+check:"The sum of all monthly revenue should reconcile to Total Valid Revenue, provided your monthly list covers the full date range."},
+{title:"Step 8 — Build your first PivotTables",time:"25 min",goal:"Summarize a large transaction table without writing a formula for every grouping.",
+concept:"A PivotTable groups and aggregates data interactively. Use the pre-calculated SalesRevenue field so the business rule is consistent across every view.",
+tasks:["Click a cell in Retail and choose Insert → PivotTable → New Worksheet. Rename the sheet Pivot_Analysis.","Build Pivot 1: Country in Rows; SalesRevenue in Values. Sort largest to smallest.","Build Pivot 2: MonthStart in Rows; SalesRevenue in Values. Format as currency and group by month/year if using InvoiceDate instead.","Build Pivot 3: Description in Rows; SalesRevenue in Values. Sort descending and apply a Top 10 value filter.","Build Pivot 4: CustomerID in Rows; InvoiceNo in Values (Count). Filter out blank CustomerID."],
+output:"Four PivotTable views: revenue by country, month, product and customer purchase frequency.",
+watch:"If SalesRevenue appears as Count rather than Sum, its data type may be text or contain non-numeric values. Use Refresh after changing source data. Blank customer IDs should not be interpreted as one real customer.",
+errors:"If PivotTable fields are missing, check that the source is the full Retail Table. If the PivotTable does not update, right-click it and choose Refresh or use Data → Refresh All.",
+check:"Country PivotTable grand total should match Total Valid Revenue from Step 5. If it does not, inspect filters and the source range."},
+{title:"Step 9 — Add slicers and make analysis interactive",time:"15 min",goal:"Let a manager filter the report without editing formulas.",
+concept:"Slicers are visual filters for PivotTables. A slicer can control multiple PivotTables when they share the same PivotCache or Data Model.",
+tasks:["Select the country PivotTable. Choose PivotTable Analyze → Insert Slicer.","Add Country and TransactionType slicers if those fields are available.","Select a slicer → Report Connections (or PivotTable Connections) and connect it to the other PivotTables where possible.","Test selecting one country, clearing the filter, and selecting a different country."],
+output:"A report page where country selection filters connected PivotTables.",
+watch:"A slicer only controls PivotTables to which it is connected. If Report Connections is unavailable for a PivotTable, it may use a different cache/source.",
+errors:"If the slicer does not affect a chart, confirm the chart is a PivotChart tied to a connected PivotTable. Clear filters before taking final screenshots.",
+check:"Select a country and verify that every connected PivotTable changes consistently. Clear the filter and confirm totals return."},
+{title:"Step 10 — Build a management dashboard",time:"35 min",goal:"Turn analysis into a clear one-page report.",
+concept:"A dashboard should answer the manager's questions quickly. Put the most important KPIs first, then show trend and comparison charts. Avoid decorative visuals that do not support a decision.",
+tasks:["On Dashboard, create a title: Online Retail Performance Overview.","Add KPI cards linked to the Analysis sheet: Total Valid Revenue, Invoice Lines, Unique Customers and Countries.","Insert a line chart for monthly revenue.","Insert a horizontal bar chart for Top 10 countries or products.","Move or copy the slicers onto the dashboard. Align objects and use consistent number formats.","Add a small note describing the revenue rule: positive quantity, positive price, and non-cancellation invoice lines only."],
+output:"A single-page dashboard with four KPIs, a monthly trend, a ranked comparison and interactive filters.",
+watch:"Do not use a pie chart for many countries or products. Avoid 3-D charts. Make chart titles state the metric and grouping, e.g. Monthly Valid Sales Revenue.",
+errors:"If a chart is blank, check whether its PivotTable is filtered to no records. If KPI cards do not update with slicers, link them to PivotTable results or use GETPIVOTDATA rather than static typed values.",
+check:"Change a slicer selection. Verify the relevant charts and KPI values update. Make sure labels, units and date ranges are visible."},
+{title:"Step 11 — Business case: investigate the results",time:"30 min",goal:"Move from reporting numbers to explaining what they mean.",
+concept:"An analyst does not stop at the largest number. Compare performance over time, investigate unusual movements, and separate evidence from possible explanations. The dataset is historical and does not explain why customers behaved in a particular way.",
+tasks:["Identify the highest-revenue month and lowest-revenue month. Calculate the difference and percentage difference.","Identify the top five countries by valid revenue. Compare their share of total revenue.","Identify the top five products by revenue. Check whether the ranking changes when looking at quantity instead of revenue.","Use customer invoice counts to identify repeat purchasing patterns. State your definition of a repeat customer (for example, more than one distinct invoice).","Inspect cancellation and return records separately. Do not mix them into positive sales revenue without clearly defining a net-sales measure."],
+formula1:"=IFERROR((B16-B17)/B17,0)",
+formula2:"=IFERROR(CountryRevenue/TotalValidRevenue,0)",
+output:"Write at least three evidence-based findings and two recommendations. Each finding must include a number or comparison from your workbook.",
+watch:"Correlation is not causation. A high-revenue country does not automatically have the highest profit: the dataset does not contain cost or margin data. Do not claim profitability.",
+errors:"Do not compare months with different coverage without checking the date range. Do not describe line count as order count. Distinguish invoice lines, distinct invoices and customers.",
+check:"For every recommendation, ask: Which result supports it? What additional data would management need before acting?"},
+{title:"Step 12 — Final quality review and handover",time:"25 min",goal:"Make the workbook refreshable, understandable and ready for another person to use.",
+concept:"A good analyst workbook is reproducible. Another person should understand the source, transformation rules, metric definitions, and how to refresh the report.",
+tasks:["Use Data → Refresh All. Wait for all queries and PivotTables to finish.","Check that the monthly revenue total reconciles to Total Valid Revenue.","Check that the country PivotTable grand total reconciles to the same figure when no slicer filters are applied.","Add a Notes sheet documenting the source URL, attribution, date range, treatment of cancellations/returns, missing CustomerID and KPI definitions.","Save the workbook. Reopen it and test Refresh All and the slicers."],
+output:"A saved Excel analysis workbook with documented assumptions, refreshable data and a working dashboard.",
+watch:"If the source file is moved, the Power Query source path may break. Keep the source file in a stable folder or update the query source path.",
+errors:"If refresh fails, open Data → Queries & Connections, inspect the error and confirm the source file path. If PivotTables show old values, refresh them after the query completes.",
+check:"You can hand the workbook to another analyst and explain where the data came from, how SalesRevenue is defined, how to refresh, and what the main findings mean."}
+];
+const nav=document.getElementById('nav'), root=document.getElementById('steps');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function code(s){return `<pre>${esc(s)} <button class="copy" style="float:right;margin-top:5px" onclick="copyText(this)">Copy formula</button></pre>`}
+function render(){
+ steps.forEach((s,i)=>{
+  const id='step'+(i+1);
+  nav.insertAdjacentHTML('beforeend',`<button onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.title.replace(/^Step \\d+ — /,'')}</button>`);
+  let tasks='<ol>'+s.tasks.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>';
+  let formulas=(s.formula1?'<h3>Copy-ready formula(s)</h3>':'')+[s.formula1,s.formula2,s.formula3,s.formula4,s.formula5,s.formula6].filter(Boolean).map(code).join('');
+  root.insertAdjacentHTML('beforeend',`<article class="step" id="${id}"><div class="stephead"><div class="num">${i+1}</div><div><h2>${s.title}</h2><div class="small">${s.time} · Hands-on lab</div></div></div>
+  <h3>Learning objective</h3><p>${s.goal}</p><h3>Concept</h3><p>${s.concept}</p><h3>Hands-on instructions</h3>${tasks}${formulas}
+  <div class="callout success"><strong>Expected result</strong><br>${s.output}</div>
+  <div class="callout watch"><strong>Watch out</strong><br>${s.watch}</div>
+  <div class="callout error"><strong>Common errors and fixes</strong><br>${s.errors}</div>
+  <div class="callout"><strong>Self-check</strong><br>${s.check}</div>
+  <div class="actions"><button class="done" id="done${i}" onclick="toggleDone(${i})">I finished this step</button><span class="small" id="status${i}">Not completed</span></div></article>`);
+ });
+ update();
+}
+function getDone(){try{return JSON.parse(localStorage.getItem('excelBootcampDone')||'[]')}catch(e){return []}}
+function toggleDone(i){let d=getDone();d.includes(i)?d=d.filter(x=>x!==i):d.push(i);localStorage.setItem('excelBootcampDone',JSON.stringify(d));update()}
+function update(){let d=getDone();document.getElementById('progressText').textContent=`${d.length} of ${steps.length} steps complete`;document.getElementById('progressBar').style.width=(d.length/steps.length*100)+'%';steps.forEach((s,i)=>{let b=document.getElementById('done'+i);if(b){b.classList.toggle('completed',d.includes(i));b.textContent=d.includes(i)?'✓ Completed — click to undo':'I finished this step';document.getElementById('status'+i).textContent=d.includes(i)?'Completed':'Not completed';}});[...nav.children].forEach((b,i)=>b.classList.toggle('active',getDone().includes(i)))}
+function resetProgress(){if(confirm('Reset all course progress on this browser?')){localStorage.removeItem('excelBootcampDone');update()}}
+function copyText(btn){let pre=btn.parentElement;let text=pre.innerText.replace('Copy formula','').trim();navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy formula',1200)}).catch(()=>alert('Select and copy the formula manually.'))}
+render();
+</script>
+</body></html>

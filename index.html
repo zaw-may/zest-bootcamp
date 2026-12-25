@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel 6-Hour Hands-On Bootcamp — 33-Step Lab Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            excel: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & Excel grid polish */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    .excel-grid-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+    .excel-grid-table th,
+    .excel-grid-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      white-space: nowrap;
+    }
+    .dark .excel-grid-table th,
+    .dark .excel-grid-table td {
+      border-color: #334155;
+    }
+    .toast-enter {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #1d6f42;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .nav-link-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">X</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold truncate">Excel 6-Hour Bootcamp</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">33 Labs</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">NorthStar-style hands-on lab • Formulas, Audits, Capstone &amp; 100-pt Quiz</p>
+        </div>
+      </div>
+
+      <!-- Progress Pill + Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Progress</span>
+          <div class="w-28 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <span id="headerProgressText" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">0/33</span>
+        </div>
+
+        <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">Export CSV</span>
+        </button>
+
+        <a href="exce-next-section.html" class="nav-link-btn">
+          Next Section →
+        </a>
+
+        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+    <!-- Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r lg:border-r-0 border-slate-200 dark:border-slate-800 p-4 lg:p-0 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+        <div>
+          <label for="searchInput" class="sr-only">Search steps or formulas</label>
+          <div class="relative">
+            <input id="searchInput" type="search" placeholder="Search formula, step, error..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Quick Jump Sections -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+          <a href="#dataset-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Dataset</a>
+          <a href="#capstone-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Capstone</a>
+          <a href="#quiz-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Quiz (100)</a>
+        </div>
+
+        <!-- 6-Hour Block Filter -->
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">6-Hour Schedule</p>
+          <div id="blockFilterNav" class="space-y-1"></div>
+        </div>
+
+        <!-- Reset Progress -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span id="quizScoreSidebar" class="text-xs font-medium text-slate-500 dark:text-slate-400">Quiz: Not taken</span>
+          <button id="resetProgressBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 space-y-8">
+      <!-- Hero / Overview Card -->
+      <section class="bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-8 border border-emerald-800/40 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+              <span>6-Hour Intensive</span>
+              <span>•</span>
+              <span>360 Minutes</span>
+              <span>•</span>
+              <span>33 Guided Steps</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hands-On Excel Bootcamp: From References to Dynamic Arrays</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Modeled on step-by-step lab guides: every step merges a concise concept note, a mock Excel grid preview, a copy-paste formula, expected outputs, common errors, watch-outs, and a completion toggle saved in your browser.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div id="statCompleted" class="text-xl font-extrabold text-emerald-400">0</div>
+              <div class="text-[11px] text-slate-400">Steps Done</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div id="statCapstone" class="text-xl font-extrabold text-sky-400">0/5</div>
+              <div class="text-[11px] text-slate-400">Capstone</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div id="statQuiz" class="text-xl font-extrabold text-amber-400">—</div>
+              <div class="text-[11px] text-slate-400">Quiz / 100</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Sales Dataset Section -->
+      <section id="dataset-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold">Public-Style Sample Sales Dataset (24 Rows)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Import this CSV into Excel (Data &rarr; From Text/CSV) or format it as an Excel Table (<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl+T</kbd>) before Step 1.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">Download Sample CSV</button>
+            <button id="copyDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Copy TSV for Excel</button>
+            <button id="toggleDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Hide/Show Table</button>
+          </div>
+        </div>
+
+        <div id="datasetTableWrap" class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 max-h-80">
+          <table class="excel-grid-table text-left">
+            <thead id="datasetThead" class="bg-slate-100 dark:bg-slate-800 sticky top-0 z-10 font-semibold"></thead>
+            <tbody id="datasetTbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Block Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="blockChips" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="expandAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Expand All</button>
+          <button id="collapseAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- 33 Guided Practice Steps Container -->
+      <div id="stepsContainer" class="space-y-8"></div>
+
+      <!-- Capstone Sales-Summary Project Section -->
+      <section id="capstone-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Hour 6 Deliverable</span>
+            <h3 class="text-xl font-extrabold">Capstone: Executive Sales-Summary Workbook</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Verify all 5 deliverables in your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Summary</code> tab before exporting your bootcamp CSV.</p>
+          </div>
+          <span id="capstoneBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 self-start">0 / 5 Complete</span>
+        </div>
+        <div id="capstoneList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 100-Point Final Quiz Section -->
+      <section id="quiz-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Certification Check</span>
+            <h3 class="text-xl font-extrabold">Final Quiz (100 Points • 10 × 10 pts)</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Covers references, IF/IFS/AND/OR, SUMIFS/COUNTIFS/AVERAGEIFS, lookups, text/dates, dynamic arrays, error handling, and auditing.</p>
+          </div>
+          <div id="quizResultBanner" class="hidden px-4 py-2 rounded-2xl text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"></div>
+        </div>
+
+        <form id="quizForm" class="space-y-5"></form>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="gradeQuizBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition">Grade Quiz (100 pts)</button>
+          <button type="button" id="clearQuizBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Clear Answers</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAMPLE PUBLIC-STYLE RETAIL/WHOLESALE SALES DATASET (24 ROWS)
+    // =========================================================================
+    const SALES_DATA = [
+      ["ORD-1001","2026-01-05","North","A. Chen","Hardware","HW-PRO-10",4,320,0.05,0.07,"Direct","Completed"],
+      ["ORD-1002","2026-01-08","South","M. Patel","Software","SW-STD-02",10,85,0.10,0.07,"Partner","Completed"],
+      ["ORD-1003","2026-01-14","West","R. Gomez","Accessories","AC-LITE-05",15,28,0.00,0.07,"Web","Completed"],
+      ["ORD-1004","2026-01-22","East","L. Kim","Hardware","HW-PRO-12",2,640,0.15,0.07,"Direct","Pending"],
+      ["ORD-1005","2026-02-03","North","A. Chen","Services","SV-PRO-01",3,450,0.05,0.07,"Direct","Completed"],
+      ["ORD-1006","2026-02-11","Central","S. Brooks","Software","SW-PRO-04",6,140,0.10,0.07,"Partner","Completed"],
+      ["ORD-1007","2026-02-18","South","M. Patel","Hardware","HW-STD-08",5,210,0.05,0.07,"Web","Refunded"],
+      ["ORD-1008","2026-02-26","West","R. Gomez","Services","SV-STD-03",2,380,0.00,0.07,"Direct","Completed"],
+      ["ORD-1009","2026-03-04","East","L. Kim","Software","SW-PRO-04",12,140,0.15,0.07,"Partner","Completed"],
+      ["ORD-1010","2026-03-12","North","A. Chen","Accessories","AC-PRO-09",20,42,0.10,0.07,"Web","Completed"],
+      ["ORD-1011","2026-03-19","Central","S. Brooks","Hardware","HW-PRO-10",3,320,0.05,0.07,"Direct","Completed"],
+      ["ORD-1012","2026-03-28","South","M. Patel","Services","SV-PRO-01",1,900,0.00,0.07,"Direct","Pending"],
+      ["ORD-1013","2026-04-06","West","R. Gomez","Hardware","HW-PRO-12",4,640,0.10,0.07,"Partner","Completed"],
+      ["ORD-1014","2026-04-15","East","L. Kim","Accessories","AC-LITE-05",25,28,0.15,0.07,"Web","Completed"],
+      ["ORD-1015","2026-04-21","North","A. Chen","Software","SW-STD-02",8,85,0.05,0.07,"Partner","Completed"],
+      ["ORD-1016","2026-04-29","Central","S. Brooks","Services","SV-STD-03",4,380,0.10,0.07,"Direct","Completed"],
+      ["ORD-1017","2026-05-07","South","M. Patel","Hardware","HW-STD-08",7,210,0.10,0.07,"Web","Completed"],
+      ["ORD-1018","2026-05-14","West","R. Gomez","Software","SW-PRO-04",5,140,0.05,0.07,"Direct","Refunded"],
+      ["ORD-1019","2026-05-22","East","L. Kim","Hardware","HW-PRO-10",6,320,0.15,0.07,"Partner","Completed"],
+      ["ORD-1020","2026-05-30","North","A. Chen","Services","SV-PRO-01",2,450,0.00,0.07,"Direct","Completed"],
+      ["ORD-1021","2026-06-05","Central","S. Brooks","Accessories","AC-PRO-09",18,42,0.10,0.07,"Web","Completed"],
+      ["ORD-1022","2026-06-13","South","M. Patel","Software","SW-STD-02",14,85,0.15,0.07,"Partner","Completed"],
+      ["ORD-1023","2026-06-21","West","R. Gomez","Hardware","HW-PRO-12",3,640,0.05,0.07,"Direct","Completed"],
+      ["ORD-1024","2026-06-29","East","L. Kim","Services","SV-STD-03",5,380,0.10,0.07,"Direct","Completed"]
+    ];
+    const SALES_HEADERS = ["Order_ID","Order_Date","Region","Rep","Category","SKU","Qty","Unit_Price","Discount_Rate","Tax_Rate","Channel","Status"];
+
+    // =========================================================================
+    // 2. 6-HOUR BLOCKS & ALL 33 GUIDED PRACTICE STEPS
+    // =========================================================================
+    const BLOCKS = [
+      { id: 1, title: "Block 1 (0:00–1:00)", subtitle: "Foundations & References" },
+      { id: 2, title: "Block 2 (1:00–2:00)", subtitle: "Logical Functions" },
+      { id: 3, title: "Block 3 (2:00–3:00)", subtitle: "Conditional Aggregations" },
+      { id: 4, title: "Block 4 (3:00–4:00)", subtitle: "Lookup & Reference Mastery" },
+      { id: 5, title: "Block 5 (4:00–5:00)", subtitle: "Text, Dates & Error Handling" },
+      { id: 6, title: "Block 6 (5:00–6:00)", subtitle: "Dynamic Arrays & Capstone" },
+    ];
+
+    const STEPS = [
+      // BLOCK 1
+      { id: 1, block: 1, mins: 10, title: "Dataset Audit & Excel Table Setup", concept: "Convert flat sales rows into a structured Excel Table so headers stay anchored, auto-expansion works, and structured references remain readable.", formula: "Ctrl + T  (Tab Name: SalesTbl)", expected: "Formatted table with banded rows, filter arrows, and 24 data rows", errors: ["#REF! after deleting columns", "Accidental blank row breaking table scope"], watchOut: "Ensure row 1 has unique column headers and no merged cells before pressing Ctrl+T.", youShouldSee: "Table Design tab appears with Name box showing SalesTbl.", grid: { headers: ["A","B","C","D","E","F","G","H"], rows: [["Order_ID","Order_Date","Region","Rep","Category","SKU","Qty","Unit_Price"],["ORD-1001","2026-01-05","North","A. Chen","Hardware","HW-PRO-10","4","320"]], highlight: [0,0] } },
+      { id: 2, block: 1, mins: 10, title: "Relative References (Line Total = Qty * Unit Price)", concept: "Relative references shift row and column coordinates when dragged down, computing each row's gross subtotal.", formula: "=G2*H2", expected: "Row 2 = 1280; Row 3 = 850", errors: ["#VALUE! if Qty or Unit_Price has text spaces", "Wrong row shift if started on row 3"], watchOut: "Double-click the fill handle at the bottom-right corner of M2 to fill all 24 rows.", youShouldSee: "M2 displays 1280 and M3 automatically updates to =G3*H3.", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Line_Total"],["4","320","0.05","0.07","Direct","Completed","=G2*H2"],["10","85","0.10","0.07","Partner","Completed","=G3*H3"]], highlight: [1,6] } },
+      { id: 3, block: 1, mins: 10, title: "Absolute References ($G$2 Tax Rate lock)", concept: "Dollar signs before both column and row lock a single assumption cell so it never drifts during fill-down.", formula: "=(G2*H2)*(1-I2)*(1+$J$2)", expected: "Row 2 net-with-tax ≈ 1301.12", errors: ["Missing $ causes tax rate to shift to J3 (blank/0)", "Forgetting parentheses around (1-I2)"], watchOut: "Press F4 while editing a cell reference in Excel to cycle between A1, $A$1, A$1, and $A1.", youShouldSee: "Every row multiplies by the exact J2 tax rate (0.07).", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Total_Tax"],["4","320","0.05","0.07","Direct","Completed","1301.12"],["10","85","0.10","0.07","Partner","Completed","818.55"]], highlight: [1,3] } },
+      { id: 4, block: 1, mins: 10, title: "Mixed References (Row/Column lock in Discount Matrix)", concept: "Locking only the column ($B5) or only the row (C$4) lets one formula populate an entire 2D matrix.", formula: "=$B5*(1-C$4)", expected: "Matrix fills cleanly across all tiers and regions", errors: ["Using $B$5 locks a single cell across the whole grid", "Swapping $ signs on headers"], watchOut: "Test both dragging right AND dragging down before trusting a mixed-reference matrix.", youShouldSee: "Top-left matrix cell updates across both axes with zero formula edits.", grid: { headers: ["B","C","D","E","F"], rows: [["Base","5%","10%","15%","20%"],["1000","=$B5*(1-C$4)","","",""],["2500","","","SalesTbl","",""]], highlight: [1,1] } },
+      { id: 5, block: 1, mins: 10, title: "SUM, AVERAGE, MIN, MAX & COUNTA Baseline", concept: "Establish quick KPI sanity checks across numeric and text columns before building conditional models.", formula: "=COUNTA(A2:A25)", expected: "COUNTA = 24; SUM(M2:M25) baseline KPI", errors: ["COUNT returning 0 on text Order_IDs", "Hidden Refunded rows inflating revenue"], watchOut: "Use COUNTA for text IDs and COUNT strictly for numeric cells.", youShouldSee: "Summary card shows 24 orders and non-zero min/max bounds.", grid: { headers: ["A","B","C","D","E","F"], rows: [["KPI","Formula","Result","","",""],["Orders","=COUNTA(A2:A25)","24","","",""],["Max_Price","=MAX(H2:H25)","640","","",""]], highlight: [1,2] } },
+      { id: 6, block: 1, mins: 10, title: "Formula Auditing Basics (Show Formulas Ctrl+`, Trace Precedents)", concept: "Audit formula logic visually instead of trusting cached numbers alone.", formula: "Ctrl + `   (Formulas > Trace Precedents)", expected: "All formulas visible; blue arrows point to inputs", errors: ["Hardcoded numbers disguised as formulas", "Circular reference warning dialog"], watchOut: "Toggle Ctrl+` back off after auditing so printouts and dashboards stay clean.", youShouldSee: "Blue precedent arrows connect Qty and Unit_Price to Line_Total.", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Audit"],["4","320","0.05","0.07","Direct","Completed","=G2*H2"]], highlight: [1,6] } },
+
+      // BLOCK 2
+      { id: 7, block: 2, mins: 10, title: "IF (Deal Tier: Large vs Standard)", concept: "Classify each order into a business tier using a single logical test.", formula: '=IF(M2>=1000,"Large","Standard")', expected: '"Large" for orders >= 1000, else "Standard"', errors: ["Unquoted text strings causing #NAME?", "Using >= vs > inconsistently with policy"], watchOut: "Always define boundary behavior (1000 exact) in your workbook notes.", youShouldSee: "Clean two-tier column with no formula errors.", grid: { headers: ["A","G","H","M","N"], rows: [["Order_ID","Qty","Unit_Price","Line_Total","Deal_Tier"],["ORD-1001","4","320","1280","Large"],["ORD-1003","15","28","420","Standard"]], highlight: [1,4] } },
+      { id: 8, block: 2, mins: 10, title: "IFS (Multi-band Margin Rating)", concept: "Evaluate multiple ordered conditions cleanly without deeply nested parentheses.", formula: '=IFS(I2>=0.15,"Aggressive",I2>=0.05,"Standard",TRUE,"List Price")', expected: '"Aggressive", "Standard", or "List Price"', errors: ["#N/A when no condition matches and no TRUE fallback exists", "Wrong order (checking 0.05 before 0.15)"], watchOut: "Put TRUE as the final pair in IFS so every row gets a deterministic fallback.", youShouldSee: "Every discount band maps without #N/A.", grid: { headers: ["A","I","J","K"], rows: [["Order_ID","Discount_Rate","Margin_Band","Notes"],["ORD-1004","0.15","Aggressive",""],["ORD-1001","0.05","Standard",""]], highlight: [1,2] } },
+      { id: 9, block: 2, mins: 10, title: "AND (High-Value Verified Order Flag)", concept: "Return TRUE only when every required condition is satisfied simultaneously.", formula: '=AND(M2>=1000,L2="Completed")', expected: "TRUE or FALSE boolean flag", errors: ["Using Excel =AND(...) inside text quotes", "Case mismatch? (Excel = is case-insensitive, watch trailing spaces)"], watchOut: "Check L2 for trailing spaces with TRIM if a Completed order returns FALSE.", youShouldSee: "Boolean TRUE/FALSE flags aligned with Completed high-value rows.", grid: { headers: ["A","M","L","N"], rows: [["Order_ID","Line_Total","Status","Verified_HV"],["ORD-1001","1280","Completed","TRUE"],["ORD-1004","1280","Pending","FALSE"]], highlight: [1,3] } },
+      { id: 10, block: 2, mins: 10, title: "OR (Priority Escalation Check)", concept: "Flag an order if at least one escalation trigger is true.", formula: '=OR(E2="Hardware",M2>=2000)', expected: "TRUE if Hardware or >= 2000", errors: ["Confusing OR with exclusive XOR", "Missing commas between criteria"], watchOut: "Combine with FILTER later to build an escalation queue.", youShouldSee: "Hardware and high-dollar orders marked TRUE.", grid: { headers: ["A","E","M","N"], rows: [["Order_ID","Category","Line_Total","Escalate"],["ORD-1001","Hardware","1280","TRUE"],["ORD-1002","Software","850","FALSE"]], highlight: [1,3] } },
+      { id: 11, block: 2, mins: 10, title: "Nested IF + AND/OR (Commission Eligibility)", concept: "Combine business gates with payout labels for sales operations reporting.", formula: '=IF(AND(L2="Completed",OR(M2>=1000,E2="Services")),"Eligible","Hold")', expected: '"Eligible" or "Hold"', errors: ["Mismatched parentheses", "Paying commission on Refunded rows"], watchOut: "Always exclude Refunded/Pending statuses before calculating payouts.", youShouldSee: "Completed high-value or Services orders show Eligible.", grid: { headers: ["L","E","M","N"], rows: [["Status","Category","Line_Total","Commission"],["Completed","Hardware","1280","Eligible"],["Refunded","Hardware","1050","Hold"]], highlight: [1,3] } },
+      { id: 12, block: 2, mins: 10, title: "Boolean Math & Watch-outs (TRUE/FALSE coercion)", concept: "Double-negative (--) coerces booleans into 1/0 for arithmetic and SUMPRODUCT checks.", formula: '=--(L2="Completed")*M2', expected: "M2 for Completed; 0 otherwise", errors: ["#VALUE! when multiplying text booleans", "Forgetting -- before SUM"], watchOut: "Prefer SUMIFS for standard totals; use -- coercion inside custom audits.", youShouldSee: "Refunded rows resolve cleanly to 0.", grid: { headers: ["L","M","N"], rows: [["Status","Line_Total","Net_Coerced"],["Completed","1280","1280"],["Refunded","1050","0"]], highlight: [2,2] } },
+
+      // BLOCK 3
+      { id: 13, block: 3, mins: 10, title: "SUMIFS Single Criterion (Revenue by Region)", concept: "Sum values matching one condition; note that sum_range comes FIRST in SUMIFS.", formula: '=SUMIFS($M$2:$M$25,$C$2:$C$25,A2)', expected: "Regional total matching cell A2", errors: ["Putting sum_range last (SUMIF order)", "Unequal range heights (#VALUE!)"], watchOut: "Keep all criteria ranges identical in row count.", youShouldSee: "Each region row shows its exact revenue sum.", grid: { headers: ["A","B","C","D"], rows: [["Region","Revenue","Share","Notes"],["North","=SUMIFS($M$2:$M$25,$C$2:$C$25,A2)","",""]], highlight: [1,1] } },
+      { id: 14, block: 3, mins: 10, title: "SUMIFS Multiple Criteria (Region + Quarter Revenue)", concept: "Add secondary criteria pairs to slice revenue by both geography and time.", formula: '=SUMIFS($M$2:$M$25,$C$2:$C$25,$A2,$B$2:$B$25,">="&DATE(2026,4,1),$B$2:$B$25,"<="&DATE(2026,6,30))', expected: "Q2 revenue per region", errors: ["Text dates failing locale parsing", "Missing & operator before DATE()"], watchOut: "Use DATE(YYYY,M,D) so formulas stay locale-proof.", youShouldSee: "Q2 totals match April–June transactions.", grid: { headers: ["A","B","C"], rows: [["Region","Q2_Rev","Status"],["North","4120","OK"],["South","2940","OK"]], highlight: [1,1] } },
+      { id: 15, block: 3, mins: 10, title: "COUNTIFS (Orders above Threshold by Channel)", concept: "Count rows meeting multiple conditions without needing a helper column.", formula: '=COUNTIFS($K$2:$K$25,A2,$M$2:$M$25,">=1000")', expected: "Integer count of qualifying orders", errors: ["Putting comparison inside quotes without & cell ref", "Mismatched range lengths"], watchOut: "Verify counts against a filtered table view.", youShouldSee: "Whole-number counts per sales channel.", grid: { headers: ["A","B"], rows: [["Channel","HV_Orders"],["Direct","=COUNTIFS($K$2:$K$25,A2,$M$2:$M$25,\">=1000\")"]], highlight: [1,1] } },
+      { id: 16, block: 3, mins: 10, title: "AVERAGEIFS (Average Order Value by Category)", concept: "Compute conditional averages while automatically ignoring empty or non-matching rows.", formula: '=AVERAGEIFS($M$2:$M$25,$E$2:$E$25,A2,$L$2:$L$25,"Completed")', expected: "Completed average order value", errors: ["#DIV/0! when zero rows match criteria", "Averaging including Refunded orders"], watchOut: "Wrap in IFERROR(...,0) only if dashboarding zero-match segments.", youShouldSee: "Category AOVs reflect completed orders only.", grid: { headers: ["A","B"], rows: [["Category","Completed_AOV"],["Hardware","=AVERAGEIFS($M$2:$M$25,$E$2:$E$25,A2,$L$2:$L$25,\"Completed\")"]], highlight: [1,1] } },
+      { id: 17, block: 3, mins: 10, title: "Wildcards in SUMIFS/COUNTIFS (*PRO*, ??)", concept: "Match SKU families using * (any characters) and ? (single character).", formula: '=SUMIFS($M$2:$M$25,$F$2:$F$25,"*PRO*")', expected: "Total revenue for PRO SKUs", errors: ["Wildcards failing on numeric-formatted codes", "Forgetting literal escape ~* when searching real asterisks"], watchOut: "Audit which SKUs matched by filtering SKU contains PRO.", youShouldSee: "Sum of all *PRO* SKU lines.", grid: { headers: ["F","M","N"], rows: [["SKU","Line_Total","PRO_Sum"],["HW-PRO-10","1280","=SUMIFS($M$2:$M$25,$F$2:$F$25,\"*PRO*\")"]], highlight: [1,2] } },
+      { id: 18, block: 3, mins: 10, title: "Date Bounds in SUMIFS (>= and <= EOMONTH)", concept: "Dynamically compute month-end boundaries with EOMONTH for rolling reports.", formula: '=SUMIFS($M$2:$M$25,$B$2:$B$25,">="&$B$1,$B$2:$B$25,"<="&EOMONTH($B$1,0))', expected: "Single-month revenue total", errors: ["Text-stored dates ignored by >= comparison", "Using <= B1 instead of EOMONTH"], watchOut: "Confirm B1 is a real Excel serial date, not a text string.", youShouldSee: "Exact monthly revenue for the selected month.", grid: { headers: ["B1","B2","M2","Result"], rows: [["2026-03-01","2026-03-04","1680","Month Total"]], highlight: [1,3] } },
+
+      // BLOCK 4
+      { id: 19, block: 4, mins: 10, title: "VLOOKUP Exact Match (Product Catalog Price)", concept: "Look up an exact SKU price from the leftmost column of a catalog range.", formula: "=VLOOKUP(F2,Catalog!$A$2:$C$20,2,FALSE)", expected: "Exact catalog unit price", errors: ["Omitting FALSE (defaults to TRUE approximate)", "#N/A from leading/trailing spaces"], watchOut: "VLOOKUP cannot look left of the lookup column.", youShouldSee: "Catalog price matches SKU on every row.", grid: { headers: ["F","Catalog_A","Catalog_B","Result"], rows: [["HW-PRO-10","HW-PRO-10","320","=VLOOKUP(F2,Catalog!$A$2:$C$20,2,FALSE)"]], highlight: [1,3] } },
+      { id: 20, block: 4, mins: 10, title: "VLOOKUP Approximate Match (Discount Tier Slab)", concept: "Map continuous thresholds to slab rates using sorted ascending lower bounds.", formula: "=VLOOKUP(M2,$A$2:$B$6,2,TRUE)", expected: "Tier discount rate for order size", errors: ["Unsorted lookup table returning wrong slab", "Table missing 0 as lowest floor"], watchOut: "Always sort the first column ascending before using TRUE.", youShouldSee: "Orders below minimum slab handled cleanly.", grid: { headers: ["A (Floor)","B (Disc)","M2","Lookup"], rows: [["0","0.00","1280","0.10"],["1000","0.10","",""]], highlight: [1,3] } },
+      { id: 21, block: 4, mins: 10, title: "XLOOKUP Exact & If-Not-Found (#N/A prevention)", concept: "Modern replacement for VLOOKUP with independent lookup/return arrays and built-in fallback.", formula: '=XLOOKUP(F2,Catalog!$A$2:$A$20,Catalog!$B$2:$B$20,"Missing SKU",0)', expected: "Price or \"Missing SKU\"", errors: ["Mismatched lookup and return array sizes", "Excel version compatibility on legacy .xls"], watchOut: "Prefer XLOOKUP over VLOOKUP for resilience against column insertions.", youShouldSee: "Zero raw #N/A values in lookup column.", grid: { headers: ["F","Lookup_Col","Return_Col","XLOOKUP"], rows: [["HW-PRO-10","A2:A20","B2:B20","320"]], highlight: [1,3] } },
+      { id: 22, block: 4, mins: 10, title: "XLOOKUP Left-Lookup & Reverse Search (-1)", concept: "Search from bottom to top (-1) to grab the most recent transaction for a customer/SKU.", formula: '=XLOOKUP(A2,$A$2:$A$25,$B$2:$B$25,"None",0,-1)', expected: "Latest order date for ID", errors: ["Passing -1 in wrong argument slot", "Assuming unsorted dates are chronological"], watchOut: "Verify search_mode is the 6th argument (-1 = last-to-first).", youShouldSee: "Most recent matching row returned.", grid: { headers: ["Key","Search_Mode","Output"], rows: [["ORD-1001","-1 (Reverse)","2026-01-05"]], highlight: [1,2] } },
+      { id: 23, block: 4, mins: 10, title: "MATCH Position Lookup (Column Index Discovery)", concept: "Find the relative position of a header name so dynamic formulas survive column moves.", formula: '=MATCH("Unit_Price",SalesTbl[#Headers],0)', expected: "Column index number (e.g., 8)", errors: ["Forgetting 0 for exact match", "Header spelling mismatch"], watchOut: "Use MATCH inside INDEX to eliminate hardcoded col_index_num.", youShouldSee: "Numeric column offset returned.", grid: { headers: ["Header","Match_Type","Index"], rows: [["Unit_Price","0 (Exact)","8"]], highlight: [1,2] } },
+      { id: 24, block: 4, mins: 10, title: "INDEX + MATCH Two-Way Matrix Lookup", concept: "Intersect a row lookup and a column lookup to read any cell in a 2D table.", formula: "=INDEX(Matrix!$B$2:$E$6,MATCH(C2,Matrix!$A$2:$A$6,0),MATCH(E2,Matrix!$B$1:$E$1,0))", expected: "Intersecting matrix value", errors: ["Swapped row/column MATCH arguments", "Offset header ranges"], watchOut: "Classic cross-version alternative to XLOOKUP nests.", youShouldSee: "Exact region × category intersection.", grid: { headers: ["Row","Col","Result"], rows: [["North","Hardware","=INDEX(...,MATCH(...),MATCH(...))"]], highlight: [1,2] } },
+
+      // BLOCK 5
+      { id: 25, block: 5, mins: 10, title: "TEXTJOIN & CONCAT (SKU & Region Audit Key)", concept: "Build composite keys while skipping blank cells cleanly.", formula: '=TEXTJOIN("-",TRUE,C2,F2,A2)', expected: "North-HW-PRO-10-ORD-1001", errors: ["Using & with empty cells creating double delimiters", "Excel version guard for TEXTJOIN"], watchOut: "Composite keys are great for deduplication checks.", youShouldSee: "Clean hyphenated audit key per row.", grid: { headers: ["C","F","A","Audit_Key"], rows: [["North","HW-PRO-10","ORD-1001","North-HW-PRO-10-ORD-1001"]], highlight: [1,3] } },
+      { id: 26, block: 5, mins: 10, title: "LEFT, RIGHT, MID & FIND (Parsing Order Codes)", concept: "Extract structured segments from delimited strings dynamically.", formula: '=RIGHT(A2,LEN(A2)-FIND("-",A2))', expected: "1001", errors: ["#VALUE! when delimiter is absent", "Hardcoding length on variable codes"], watchOut: "Always check FIND output before nesting inside MID/RIGHT.", youShouldSee: "Numeric suffix extracted cleanly.", grid: { headers: ["A","Parsed_ID"], rows: [["ORD-1001","1001"]], highlight: [1,1] } },
+      { id: 27, block: 5, mins: 10, title: "TRIM, CLEAN & SUBSTITUTE (Sanitizing Imported Text)", concept: "Strip non-printing characters, collapse extra spaces, and normalize non-breaking spaces.", formula: '=TRIM(CLEAN(SUBSTITUTE(D2,CHAR(160)," ")))', expected: "Clean rep name", errors: ["TRIM failing on CHAR(160) non-breaking spaces", "Forgetting Paste Values after cleaning"], watchOut: "Paste Values over dirty source columns only after verifying.", youShouldSee: "Zero leading/trailing or hidden chars.", grid: { headers: ["Dirty_D2","Cleaned"], rows: [[" A. Chen\u00A0 ","A. Chen"]], highlight: [1,1] } },
+      { id: 28, block: 5, mins: 10, title: "YEAR, MONTH, EOMONTH & DATEDIF (Cohort & Aging)", concept: "Bucket dates into fiscal periods and calculate elapsed days/months.", formula: '=YEAR(B2)&"-Q"&ROUNDUP(MONTH(B2)/3,0)', expected: "2026-Q1", errors: ["DATEDIF undocumented tooltip gotcha", "Text dates returning #VALUE!"], watchOut: "Use EOMONTH(B2,0) for consistent month-end grouping.", youShouldSee: "Quarter labels 2026-Q1 and 2026-Q2.", grid: { headers: ["B2","Quarter"], rows: [["2026-01-05","2026-Q1"],["2026-04-06","2026-Q2"]], highlight: [1,1] } },
+      { id: 29, block: 5, mins: 10, title: "IFERROR vs IFNA (Targeted Error Guardrails)", concept: "Use IFNA for missing lookups so real formula bugs (#REF!, #DIV/0!) still surface.", formula: '=IFNA(XLOOKUP(F2,Catalog!$A$2:$A$20,Catalog!$B$2:$B$20),0)', expected: "Price or 0 on missing SKU", errors: ["IFERROR hiding broken references or division by zero", "Wrapping entire multi-step formulas blindly"], watchOut: "Audit raw errors first; mask only expected edge cases.", youShouldSee: "Missing SKUs handled without masking #REF!.", grid: { headers: ["Lookup","IFNA","IFERROR"], rows: [["#N/A","0","0"],["#REF!","#REF!","0"]], highlight: [1,1] } },
+      { id: 30, block: 5, mins: 10, title: "Conditional Formatting & Formula Auditing (Error Rules, Evaluate Formula)", concept: "Highlight anomalies automatically and step through nested formulas one evaluation at a time.", formula: "Home > Conditional Formatting > Highlight Cells Rules > Errors", expected: "Error cells shaded immediately", errors: ["Relative CF formula anchored to wrong active cell", "Too many overlapping CF rules"], watchOut: "Use Formulas > Evaluate Formula to inspect nested IF/XLOOKUP steps.", youShouldSee: "Any #N/A or #DIV/0! cell highlighted.", grid: { headers: ["M2","M3","CF_Rule"], rows: [["1280","#N/A","Red Fill Highlight"]], highlight: [1,1] } },
+
+      // BLOCK 6
+      { id: 31, block: 6, mins: 10, title: "UNIQUE & SORT (Dynamic Region/Rep Lists)", concept: "Generate de-duplicated, sorted summary dimensions that spill automatically.", formula: "=SORT(UNIQUE(C2:C25))", expected: "Central, East, North, South, West", errors: ["#SPILL! blocked by adjacent text in target cells", "Including blank rows in spill range"], watchOut: "Clear cells below and right of the formula before pressing Enter.", youShouldSee: "Spilled vertical list with blue border.", grid: { headers: ["P (Spill)","Q","R"], rows: [["Central","",""],["East","",""],["North","",""]], highlight: [0,0] } },
+      { id: 32, block: 6, mins: 10, title: "FILTER (Dynamic High-Margin Sales Extract)", concept: "Extract matching rows dynamically using boolean array criteria.", formula: '=FILTER(A2:M25,(L2:L25="Completed")*(M2:M25>=1000),"No matches")', expected: "Spilled table of completed high-value orders", errors: ["#CALC! when zero rows match without if_empty", "Using AND() instead of * inside FILTER"], watchOut: "In array expressions, * acts as AND and + acts as OR.", youShouldSee: "Filtered rows spill with zero manual copy-paste.", grid: { headers: ["A","C","L","M"], rows: [["ORD-1001","North","Completed","1280"],["ORD-1005","North","Completed","1350"]], highlight: [0,0] } },
+      { id: 33, block: 6, mins: 10, title: "XLOOKUP + FILTER Summary & Capstone Sales Project Verification", concept: "Assemble the executive Summary tab combining dynamic dimensions, SUMIFS, XLOOKUP, and error guardrails.", formula: '=SUMIFS($M$2:$M$25,$C$2:$C$25,P2#,$L$2:$L$25,"Completed")', expected: "Spilled regional completed revenue totals", errors: ["Spill range # reference pointing to non-spilled cell", "Unchecked Refunded rows in KPI total"], watchOut: "Check off all 5 Capstone items below and export your CSV report.", youShouldSee: "Complete executive summary aligned with P2# spill.", grid: { headers: ["P2#","Completed_Rev","Top_Rep"], rows: [["Central","...","S. Brooks"],["North","...","A. Chen"]], highlight: [1,1] } },
+    ];
+
+    const CAPSTONE_ITEMS = [
+      "SalesTbl formatted as an Excel Table with clean headers and 24 rows",
+      "Line Total, Discounted Net, and Taxed Total verified with proper $ locks",
+      "Regional & Quarterly Summary built using SUMIFS, COUNTIFS, and AVERAGEIFS",
+      "SKU/Region lookups use XLOOKUP + IFNA with zero unguarded errors",
+      "Dynamic UNIQUE/SORT/FILTER tab tested with no #SPILL! or #CALC! issues"
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { id: "q1", q: "Which reference locks the column (B) while allowing the row to change when dragged down?", opts: ["$B$2", "$B2", "B$2", "B2"], ans: 1, topic: "References" },
+      { id: "q2", q: "In SUMIFS(sum_range, criteria_range1, criteria1), where is sum_range placed?", opts: ["Last argument", "First argument", "After criteria1", "Inside quotes"], ans: 1, topic: "SUMIFS" },
+      { id: "q3", q: "Why add TRUE as the final test in an IFS() formula?", opts: ["To speed up calculation", "To provide a deterministic fallback and avoid #N/A", "To sort results descending", "To enable spill ranges"], ans: 1, topic: "IFS" },
+      { id: "q4", q: "Inside FILTER(array, include), how do you express an AND condition between two criteria?", opts: ["AND(c1, c2)", "c1 + c2", "c1 * c2", "c1 & c2"], ans: 2, topic: "Dynamic Arrays" },
+      { id: "q5", q: "Which lookup function natively supports left-lookups and reverse search (-1)?", opts: ["VLOOKUP", "HLOOKUP", "XLOOKUP", "SUMIF"], ans: 2, topic: "Lookups" },
+      { id: 2, q: "Which VLOOKUP fourth argument enforces an exact match?", opts: ["TRUE", "1", "FALSE", "0-range"], ans: 2, topic: "VLOOKUP" }, // keep unique id below
+      { id: "q7", q: "When should you prefer IFNA over IFERROR?", opts: ["Never", "When you want #REF! or #DIV/0! bugs to stay visible", "Only on dates", "To fix #SPILL! errors"], ans: 1, topic: "Error Handling" },
+      { id: "q8", q: "Which formula returns the last calendar day of the month for date B2?", opts: ["DATE(B2,0)", "EOMONTH(B2,0)", "MONTHEND(B2)", "YEAR(B2)"], ans: 1, topic: "Dates" },
+      { id: "q9", q: "Which function pair extracts a de-duplicated, alphabetically ordered list?", opts: ["FILTER + MAX", "SORT + UNIQUE", "INDEX + COUNTA", "TRIM + CLEAN"], ans: 1, topic: "Dynamic Arrays" },
+      { id: "q10", q: "Which shortcut toggles Show Formulas in Excel?", opts: ["Ctrl + S", "Ctrl + `", "Alt + F4", "Shift + F2"], ans: 1, topic: "Auditing" },
+    ];
+    QUIZ_QUESTIONS[5].id = "q6";
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "excel_bootcamp_6h_v1";
+    const defaultState = {
+      completedSteps: {},     // { [stepId]: isoTimestamp }
+      capstone: {},           // { [index]: boolean }
+      quizAnswers: {},        // { [qid]: optionIndex }
+      quizScore: null,
+      activeBlock: "all",
+      search: "",
+      dark: false,
+      datasetVisible: true,
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast("Could not save progress to localStorage.", "warn");
+      }
+    }
+
+    function showToast(msg, type = "ok") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const palette = type === "warn"
+        ? "bg-amber-900 text-amber-100 border-amber-700"
+        : "bg-slate-900 text-white border-emerald-500/40 dark:bg-slate-800";
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-lg ${palette}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.2s"; setTimeout(() => el.remove(), 220); }, 2200);
+    }
+
+    function copyText(text, label = "Copied") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} to clipboard.`);
+      } catch {
+        showToast("Copy failed — select manually.", "warn");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", !!state.dark);
+    }
+
+    function renderDataset() {
+      const thead = document.getElementById("datasetThead");
+      const tbody = document.getElementById("datasetTbody");
+      const wrap = document.getElementById("datasetTableWrap");
+      wrap.classList.toggle("hidden", !state.datasetVisible);
+
+      thead.innerHTML = `<tr>${SALES_HEADERS.map(h => `<th class="px-3 py-2 text-slate-700 dark:text-slate-200">${h}</th>`).join("")}</tr>`;
+      tbody.innerHTML = SALES_DATA.map(row => `
+        <tr class="hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20">
+          ${row.map((cell, idx) => {
+            const cls = idx === 11
+              ? (cell === "Completed" ? "text-emerald-700 dark:text-emerald-400 font-semibold" : cell === "Refunded" ? "text-rose-600 dark:text-rose-400 font-semibold" : "text-amber-600 dark:text-amber-400 font-semibold")
+              : "";
+            return `<td class="px-3 py-1.5 ${cls}">${cell}</td>`;
+          }).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderBlockFilters() {
+      const nav = document.getElementById("blockFilterNav");
+      const chips = document.getElementById("blockChips");
+
+      const allItem = { id: "all", title: "All 6 Hours", subtitle: "33 Steps" };
+      const items = [allItem, ...BLOCKS];
+
+      nav.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        const count = item.id === "all"
+          ? STEPS.length
+          : STEPS.filter(s => s.block === item.id).length;
+        const done = item.id === "all"
+          ? Object.keys(state.completedSteps).length
+          : STEPS.filter(s => s.block === item.id && state.completedSteps[s.id]).length;
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${
+            active
+              ? "bg-emerald-600 text-white font-semibold shadow-sm"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate">${item.title}</span>
+            <span class="font-mono text-[11px] opacity-90">${done}/${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      chips.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+            active
+              ? "bg-emerald-600 text-white border-emerald-600"
+              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-500"
+          }">${item.title}</button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".block-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeBlock = btn.dataset.block === "all" ? "all" : Number(btn.dataset.block);
+          saveState();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+    }
+
+    function renderGridPreview(grid) {
+      const headCells = grid.headers.map(h => `<th class="bg-slate-200/80 dark:bg-slate-800 text-center w-12 font-bold">${h}</th>`).join("");
+      const bodyRows = grid.rows.map((row, rIdx) => {
+        const cells = row.map((val, cIdx) => {
+          const isHi = grid.highlight && grid.highlight[0] === rIdx && grid.highlight[1] === cIdx;
+          const cls = isHi
+            ? "bg-emerald-100 dark:bg-emerald-900/60 ring-2 ring-inset ring-emerald-500 font-semibold text-emerald-950 dark:text-emerald-200"
+            : "bg-white dark:bg-slate-900/70";
+          return `<td class="${cls}">${val}</td>`;
+        }).join("");
+        return `<tr><td class="bg-slate-100 dark:bg-slate-800/70 text-slate-400 text-center font-semibold w-8">${rIdx + 1}</td>${cells}</tr>`;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-950">
+          <div class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span>Sheet1 — Mock Excel Preview</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-semibold">Target Highlighted</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="excel-grid-table">
+              <thead><tr><th class="bg-slate-200/80 dark:bg-slate-800 w-8"></th>${headCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSteps() {
+      const container = document.getElementById("stepsContainer");
+      const q = (state.search || "").trim().toLowerCase();
+
+      const filtered = STEPS.filter(s => {
+        const blockMatch = state.activeBlock === "all" || s.block === state.activeBlock;
+        if (!blockMatch) return false;
+        if (!q) return true;
+        return (
+          String(s.id).includes(q) ||
+          s.title.toLowerCase().includes(q) ||
+          s.concept.toLowerCase().includes(q) ||
+          s.formula.toLowerCase().includes(q) ||
+          s.errors.toLowerCase().includes(q)
+        );
+      });
+
+      const blocksToRender = state.activeBlock === "all"
+        ? BLOCKS
+        : BLOCKS.filter(b => b.id === state.activeBlock);
+
+      const html = blocksToRender.map(block => {
+        const blockSteps = filtered.filter(s => s.block === block.id);
+        if (!blockSteps.length) return "";
+
+        const cards = blockSteps.map(step => {
+          const done = !!state.completedSteps[step.id];
+          return `
+            <article id="step-${step.id}" class="step-card rounded-3xl border ${
+              done
+                ? "border-emerald-500/60 bg-white dark:bg-slate-900 ring-1 ring-emerald-500/20"
+                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+            } p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${
+                    done
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                  }">Step ${step.id}</span>
+                  <div>
+                    <h4 class="text-base sm:text-lg font-bold leading-snug">${step.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">~${step.mins} min • ${block.title}</p>
+                  </div>
+                </div>
+
+                <button type="button" data-step-toggle="${step.id}" class="step-toggle-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 ${
+                  done
+                    ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950 border border-slate-200 dark:border-slate-700"
+                }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>${done ? "Finished" : "I finished this step"}</span>
+                </button>
+              </div>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${step.concept}</p>
+
+              <!-- Formula Copy Bar -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950 text-emerald-300 border border-slate-800">
+                <code class="font-mono text-xs sm:text-sm break-all">${escapeHtml(step.formula)}</code>
+                <button type="button" data-copy="${escapeAttr(step.formula)}" class="copy-formula-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shrink-0 self-start sm:self-center transition">Copy Formula</button>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-7">
+                  ${renderGridPreview(step.grid)}
+                </div>
+                <div class="lg:col-span-5 space-y-2.5 text-xs">
+                  <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                    <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-0.5">Expected Result</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.expected}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+                    <div class="font-bold text-rose-800 dark:text-rose-300 mb-0.5">Common Errors</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.errors}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-0.5">Watch-Out</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.watchOut}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 text-xs text-sky-900 dark:text-sky-200 flex items-center gap-2">
+                <span class="font-extrabold uppercase tracking-wide shrink-0">You should see:</span>
+                <span>${step.youShouldSee}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="space-y-4">
+            <div class="flex items-baseline justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h3 class="text-xl font-extrabold">${block.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${block.subtitle}</p>
+              </div>
+              <span class="text-xs font-mono text-slate-500">${blockSteps.length} steps</span>
+            </div>
+            <div class="space-y-4">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `<div class="p-8 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500">No steps match your filter.</div>`;
+
+      document.querySelectorAll(".step-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.stepToggle);
+          if (state.completedSteps[id]) {
+            delete state.completedSteps[id];
+            showToast(`Step ${id} unmarked.`);
+          } else {
+            state.completedSteps[id] = new Date().toISOString();
+            showToast(`Step ${id} completed!`);
+          }
+          saveState();
+          updateStats();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+
+      document.querySelectorAll(".copy-formula-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, "Formula copied"));
+      });
+    }
+
+    function renderCapstone() {
+      const list = document.getElementById("capstoneList");
+      list.innerHTML = CAPSTONE_ITEMS.map((item, idx) => {
+        const checked = !!state.capstone[idx];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${
+            checked ? "border-sky-500/60 bg-sky-50/50 dark:bg-sky-950/20" : "border-slate-200 dark:border-slate-800"
+          } cursor-pointer transition">
+            <input type="checkbox" data-cap="${idx}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${item}</span>
+          </label>
+        `;
+      }).join("");
+
+      list.querySelectorAll("input[data-cap]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.capstone[Number(cb.dataset.cap)] = cb.checked;
+          saveState();
+          updateStats();
+          renderCapstone();
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const form = document.getElementById("quizForm");
+      form.innerHTML = QUIZ_QUESTIONS.map((q, idx) => `
+        <fieldset class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <legend class="px-2 text-xs font-bold text-amber-700 dark:text-amber-300">Q${idx + 1} • ${q.topic} (10 pts)</legend>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, oIdx) => {
+              const checked = state.quizAnswers[q.id] === oIdx;
+              return `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border ${
+                  checked ? "border-amber-500 bg-amber-50/60 dark:bg-amber-950/30" : "border-slate-200 dark:border-slate-700"
+                } cursor-pointer text-xs sm:text-sm">
+                  <input type="radio" name="${q.id}" value="${oIdx}" ${checked ? "checked" : ""} class="accent-amber-500" />
+                  <span class="font-mono">${escapeHtml(opt)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </fieldset>
+      `).join("");
+
+      form.querySelectorAll("input[type=radio]").forEach(radio => {
+        radio.addEventListener("change", () => {
+          state.quizAnswers[radio.name] = Number(radio.value);
+          saveState();
+        });
+      });
+
+      renderQuizBanner();
+    }
+
+    function renderQuizBanner() {
+      const banner = document.getElementById("quizResultBanner");
+      if (state.quizScore === null || state.quizScore === undefined) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const status = state.quizScore >= 70 ? "Passed" : "Review Needed";
+      banner.textContent = `Score: ${state.quizScore} / 100 (${status})`;
+    }
+
+    function updateStats() {
+      const doneCount = Object.keys(state.completedSteps).length;
+      const pct = Math.round((doneCount / STEPS.length) * 100);
+      document.getElementById("headerProgressBar").style.width = `${pct}%`;
+      document.getElementById("headerProgressText").textContent = `${doneCount}/${STEPS.length}`;
+      document.getElementById("statCompleted").textContent = doneCount;
+
+      const capCount = Object.values(state.capstone).filter(Boolean).length;
+      document.getElementById("statCapstone").textContent = `${capCount}/${CAPSTONE_ITEMS.length}`;
+      document.getElementById("capstoneBadge").textContent = `${capCount} / ${CAPSTONE_ITEMS.length} Complete`;
+
+      const qScore = state.quizScore === null || state.quizScore === undefined ? "—" : state.quizScore;
+      document.getElementById("statQuiz").textContent = qScore;
+      document.getElementById("quizScoreSidebar").textContent = qScore === "—" ? "Quiz: Not taken" : `Quiz: ${qScore}/100`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // 5. CSV EXPORTS & EVENT WIRING
+    // =========================================================================
+    function downloadCsv(filename, csvContent) {
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSampleDatasetCsv() {
+      const lines = [SALES_HEADERS.join(",")];
+      SALES_DATA.forEach(row => {
+        lines.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      });
+      downloadCsv("sample_sales_dataset_24_rows.csv", lines.join("\n"));
+      showToast("Sample sales CSV downloaded.");
+    }
+
+    function exportProgressCsv() {
+      const capDone = Object.values(state.capstone).filter(Boolean).length;
+      const lines = [
+        "Record_Type,ID,Title,Status,Timestamp_Or_Score",
+        `SUMMARY,QUIZ,Final Quiz Score,${state.quizScore ?? "Not Taken"},${state.quizScore ?? 0}/100`,
+        `SUMMARY,CAPSTONE,Capstone Checklist,${capDone}/${CAPSTONE_ITEMS.length},${new Date().toISOString()}`
+      ];
+      STEPS.forEach(s => {
+        const ts = state.completedSteps[s.id] || "";
+        lines.push(`STEP,${s.id},"${s.title.replace(/"/g, '""')}",${ts ? "Completed" : "Pending"},${ts}`);
+      });
+      CAPSTONE_ITEMS.forEach((item, idx) => {
+        lines.push(`CAPSTONE,${idx + 1},"${item.replace(/"/g, '""')}",${state.capstone[idx] ? "Done" : "Pending"},`);
+      });
+      downloadCsv("excel_bootcamp_progress_results.csv", lines.join("\n"));
+      showToast("Bootcamp results CSV exported.");
+    }
+
+    // Wire UI controls
+    document.getElementById("downloadDatasetBtn").addEventListener("click", exportSampleDatasetCsv);
+    document.getElementById("copyDatasetBtn").addEventListener("click", () => {
+      const tsv = [SALES_HEADERS.join("\t"), ...SALES_DATA.map(r => r.join("\t"))].join("\n");
+      copyText(tsv, "Tab-separated dataset copied");
+    });
+    document.getElementById("toggleDatasetBtn").addEventListener("click", () => {
+      state.datasetVisible = !state.datasetVisible;
+      saveState();
+      renderDataset();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", exportProgressCsv);
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderSteps();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      state.activeBlock = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      saveState();
+      renderBlockFilters();
+      renderSteps();
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      document.getElementById("datasetTableWrap").classList.add("hidden");
+      state.datasetVisible = false;
+      saveState();
+      showToast("Dataset collapsed for compact reading.");
+    });
+
+    document.getElementById("gradeQuizBtn").addEventListener("click", () => {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (state.quizAnswers[q.id] === q.ans) score += 10;
+      });
+      state.quizScore = score;
+      saveState();
+      updateStats();
+      renderQuizBanner();
+      showToast(`Quiz graded: ${score} / 100`);
+    });
+
+    document.getElementById("clearQuizBtn").addEventListener("click", () => {
+      state.quizAnswers = {};
+      state.quizScore = null;
+      saveState();
+      updateStats();
+      renderQuiz();
+      showToast("Quiz cleared.");
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state = { ...defaultState, dark: state.dark };
+      saveState();
+      document.getElementById("searchInput").value = "";
+      applyTheme();
+      updateStats();
+      renderDataset();
+      renderBlockFilters();
+      renderSteps();
+      renderCapstone();
+      renderQuiz();
+      showToast("All bootcamp progress reset.", "warn");
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+
+    // Initial render
+    document.getElementById("searchInput").value = state.search || "";
+    applyTheme();
+    updateStats();
+    renderDataset();
+    renderBlockFilters();
+    renderSteps();
+    renderCapstone();
+    renderQuiz();
+  </script>
+</body>
+</html>
