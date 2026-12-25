@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL 6-Hour Hands-On Bootcamp — 33-Step Lab Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            emerald: {50:'#fbf7f1',100:'#f4eadc',200:'#e8d5ba',300:'#dbbd94',400:'#cba374',500:'#b88c5c',600:'#a47648',700:'#87603a',800:'#6c4d31',900:'#56402b',950:'#33251a'}, sky: {50:'#fbf7f1',100:'#f4eadc',200:'#e8d5ba',300:'#dbbd94',400:'#cba374',500:'#b88c5c',600:'#a47648',700:'#87603a',800:'#6c4d31',900:'#56402b',950:'#33251a'}, slate: {50:'#faf6f0',100:'#f3ece2',200:'#e6dbcc',300:'#d3c3ae',400:'#ab977f',500:'#86725c',600:'#6a5845',700:'#534436',800:'#3b3026',900:'#2a221b',950:'#1b1510'},
+            excel: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & table grid polish */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    .excel-grid-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+    .excel-grid-table th,
+    .excel-grid-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      white-space: nowrap;
+    }
+    .dark .excel-grid-table th,
+    .dark .excel-grid-table td {
+      border-color: #334155;
+    }
+    .toast-enter {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #a47648;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .nav-link-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-label="Database"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold truncate">Day02 - SQL Bootcamp</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">33 Labs</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Practical Hands-on Lab • SQL, Explanations, Capstone &amp; 100-pt Quiz</p>
+        </div>
+      </div>
+
+      <!-- Progress Pill + Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Progress</span>
+          <div class="w-28 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <span id="headerProgressText" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">0/33</span>
+        </div>
+
+        <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">Export SQL Bootcamp Result</span>
+        </button>
+
+        <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          ← Back
+        </a>
+        <a href="sql-bootcamp.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          Next Section →
+        </a>
+
+        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+    <!-- Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r lg:border-r-0 border-slate-200 dark:border-slate-800 p-4 lg:p-0 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+        <div>
+          <label for="searchInput" class="sr-only">Search steps or SQL</label>
+          <div class="relative">
+            <input id="searchInput" type="search" placeholder="Search SQL, step, error..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Quick Jump Sections -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+          <a href="#dataset-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Dataset</a>
+          <a href="#capstone-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Capstone</a>
+          <a href="#quiz-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Quiz (100)</a>
+        </div>
+
+        <!-- 6-Hour Block Filter -->
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">6-Hour Schedule</p>
+          <div id="blockFilterNav" class="space-y-1"></div>
+        </div>
+
+        <!-- Reset Progress -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span id="quizScoreSidebar" class="text-xs font-medium text-slate-500 dark:text-slate-400">Quiz: Not taken</span>
+          <button id="resetProgressBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 space-y-8">
+      <!-- Hero / Overview Card -->
+      <section class="bg-gradient-to-br from-emerald-100 via-emerald-200 to-emerald-300 text-emerald-950 rounded-3xl p-6 sm:p-8 border border-emerald-800/40 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/50 border border-emerald-600/30 text-emerald-900 text-xs font-semibold">
+              <span>6-Hour Intensive</span>
+              <span>•</span>
+              <span>360 Minutes</span>
+              <span>•</span>
+              <span>33 Guided Steps</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hands-On Labs: From SELECT to Window Functions</h2>
+            <p class="text-sm text-emerald-900 leading-relaxed">
+              Modeled on step-by-step lab guides: every step merges a concise concept note, a result preview, copy-paste SQL, expected outputs, common errors, watch-outs, and a completion toggle saved in your browser.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/60 border border-white rounded-2xl p-3 text-center">
+              <div id="statCompleted" class="text-xl font-extrabold text-emerald-800">0</div>
+              <div class="text-[11px] text-emerald-900">Steps Done</div>
+            </div>
+            <div class="bg-white/60 border border-white rounded-2xl p-3 text-center">
+              <div id="statCapstone" class="text-xl font-extrabold text-emerald-800">0/5</div>
+              <div class="text-[11px] text-emerald-900">Capstone</div>
+            </div>
+            <div class="bg-white/60 border border-white rounded-2xl p-3 text-center">
+              <div id="statQuiz" class="text-xl font-extrabold text-emerald-800">—</div>
+              <div class="text-[11px] text-emerald-900">Quiz / 100</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Sales Dataset Section -->
+      <section id="dataset-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold">UCI Online Retail Practice Sample (19 Rows)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Full data (541,909 rows, Dec 2010 to Dec 2011, CC BY 4.0): <a class="underline" target="_blank" href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI dataset 352</a>, by Daqing Chen. Load it in Step 1. For a quick start, use "Copy Sample SQL" in an empty practice database only.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">Download Sample CSV</button>
+            <button id="copyDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Copy Sample SQL</button>
+            <button id="toggleDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Hide/Show Table</button>
+          </div>
+        </div>
+
+        <div id="datasetTableWrap" class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 max-h-80">
+          <table class="excel-grid-table text-left">
+            <thead id="datasetThead" class="bg-slate-100 dark:bg-slate-800 sticky top-0 z-10 font-semibold"></thead>
+            <tbody id="datasetTbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Block Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="blockChips" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="expandAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Expand All</button>
+          <button id="collapseAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- 33 Guided Practice Steps Container -->
+      <div id="stepsContainer" class="space-y-8"></div>
+
+
+      <!-- Capstone Sales-Summary Project Section -->
+      <section id="capstone-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Hour 6 Deliverable</span>
+            <h3 class="text-xl font-extrabold">Capstone: Online Retail Sales Report</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Verify all 5 deliverables in your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">capstone</code> list before exporting your bootcamp results.</p>
+          </div>
+          <span id="capstoneBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 self-start">0 / 5 Complete</span>
+        </div>
+        <div id="capstoneList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 100-Point Final Quiz Section -->
+      <section id="quiz-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Certification Check</span>
+            <h3 class="text-xl font-extrabold">Final Quiz (100 Points • 10 × 10 pts)</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Covers SELECT, filtering, NULLs, aggregates, joins, CASE, CTEs and window functions.</p>
+          </div>
+          <div id="quizResultBanner" class="hidden px-4 py-2 rounded-2xl text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"></div>
+        </div>
+
+        <form id="quizForm" class="space-y-5"></form>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="gradeQuizBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition">Grade Quiz (100 pts)</button>
+          <button type="button" id="clearQuizBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Clear Answers</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAMPLE PUBLIC-STYLE RETAIL/WHOLESALE SALES DATASET (24 ROWS)
+    // =========================================================================
+    const SALES_DATA = [["536365", "85123A", "WHITE HANGING HEART T-LIGHT HOLDER", 6, "2010-12-01 08:26:00", 2.55, 17850, "United Kingdom"], ["536365", "71053", "WHITE METAL LANTERN", 6, "2010-12-01 08:26:00", 3.39, 17850, "United Kingdom"], ["536365", "84406B", "CREAM CUPID HEARTS COAT HANGER", 8, "2010-12-01 08:26:00", 2.75, 17850, "United Kingdom"], ["536365", "84029G", "KNITTED UNION FLAG HOT WATER BOTTLE", 6, "2010-12-01 08:26:00", 3.39, 17850, "United Kingdom"], ["536365", "84029E", "RED WOOLLY HOTTIE WHITE HEART.", 6, "2010-12-01 08:26:00", 3.39, 17850, "United Kingdom"], ["536365", "22752", "SET 7 BABUSHKA NESTING BOXES", 2, "2010-12-01 08:26:00", 7.65, 17850, "United Kingdom"], ["536365", "21730", "GLASS STAR FROSTED T-LIGHT HOLDER", 6, "2010-12-01 08:26:00", 4.25, 17850, "United Kingdom"], ["536366", "22633", "HAND WARMER UNION JACK", 6, "2010-12-01 08:28:00", 1.85, 17850, "United Kingdom"], ["536366", "22632", "HAND WARMER RED POLKA DOT", 6, "2010-12-01 08:28:00", 1.85, 17850, "United Kingdom"], ["536367", "84879", "ASSORTED COLOUR BIRD ORNAMENT", 32, "2010-12-01 08:34:00", 1.69, 13047, "United Kingdom"], ["536370", "22728", "ALARM CLOCK BAKELIKE PINK", 24, "2010-12-01 08:45:00", 3.75, 12583, "France"], ["536370", "22727", "ALARM CLOCK BAKELIKE RED", 24, "2010-12-01 08:45:00", 3.75, 12583, "France"], ["536370", "22726", "ALARM CLOCK BAKELIKE GREEN", 12, "2010-12-01 08:45:00", 3.75, 12583, "France"], ["536370", "POST", "POSTAGE", 3, "2010-12-01 08:45:00", 18.0, 12583, "France"], ["C536379", "D", "Discount", -1, "2010-12-01 09:41:00", 27.5, 14527, "United Kingdom"], ["536389", "22941", "CHRISTMAS LIGHTS 10 REINDEER", 6, "2010-12-01 10:03:00", 8.5, 12431, "Australia"], ["536403", "POST", "POSTAGE", 1, "2010-12-01 11:27:00", 15.0, 12791, "Netherlands"], ["536414", "22139", null, 56, "2010-12-01 11:52:00", 0.0, null, "United Kingdom"], ["536544", "DOT", "DOTCOM POSTAGE", 1, "2010-12-01 14:32:00", 569.77, null, "United Kingdom"]];
+    const SALES_HEADERS = ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"];
+    const BLOCKS = [{"id": 1, "title": "Block 1 (9:00–10:00)", "subtitle": "Setup & SELECT"}, {"id": 2, "title": "Block 2 (10:00–11:00)", "subtitle": "Filtering & NULLs"}, {"id": 3, "title": "Block 3 (12:00–13:00)", "subtitle": "Aggregation"}, {"id": 4, "title": "Block 4 (13:00–14:00)", "subtitle": "CASE, Text & JOINs"}, {"id": 5, "title": "Block 5 (14:00–15:00)", "subtitle": "Subqueries, CTEs & Windows"}, {"id": 6, "title": "Block 6 (15:00–16:00)", "subtitle": "Capstone Lab"}];
+    const STEPS = [{"id": 1, "block": 1, "mins": 10, "time": "0:00–0:10", "title": "Load the data into database", "concept": "1. In Excel, format InvoiceDate as yyyy-mm-dd hh:mm:ss and save as CSV UTF-8.<br>2. In SSMS, run CREATE DATABASE RetailDB;<br>3. Right-click RetailDB, then Tasks, then Import Data.<br>4. Source: Flat File Source. Code page 65001, text qualifier double quote, tick 'Column names in the first data row' and 'Retain null values'.<br>5. Advanced: InvoiceNo and StockCode = Unicode string (20); Description = Unicode string (255); Quantity and CustomerID = four-byte signed integer; InvoiceDate = database timestamp; UnitPrice = numeric (10,3); Country = Unicode string (50).<br>6. Destination: Microsoft OLE DB Driver for SQL Server, database RetailDB.<br>7. Table [dbo].[retail], Run immediately, Finish.", "formula": "USE RetailDB;\nSELECT TOP 19 * AS total_rows FROM dbo.retail;", "expected": "Full dataset: retail.db with table retail: 541,909 rows, 8 columns.", "errors": "FileNotFoundError: wrong folder. Missing openpyxl: pip install openpyxl.", "watchOut": "Reading the Excel file can take a few minutes. Then open retail.db in DB Browser for SQLite.", "youShouldSee": "Sample loaded: 19 rows.", "grid": {"headers": ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"], "rows": [["536365", "85123A", "WHITE HANGING HEART T-LIGHT HOLDER", "6", "2010-12-01 08:26:00", "2.55", "17850", "United Kingdom"], ["536365", "71053", "WHITE METAL LANTERN", "6", "2010-12-01 08:26:00", "3.39", "17850", "United Kingdom"], ["536365", "84406B", "CREAM CUPID HEARTS COAT HANGER", "8", "2010-12-01 08:26:00", "2.75", "17850", "United Kingdom"]]}}, {"id": 2, "block": 1, "mins": 10, "time": "0:10–0:20", "title": "SELECT and LIMIT", "concept": "Choose columns and preview a few rows.", "formula": "SELECT invoiceno, description, quantity, unitprice\nFROM retail\nLIMIT 10;", "expected": "Full dataset: 10 rows, 4 columns.", "errors": "'no such table: retail' means the wrong database is open.", "watchOut": "Without ORDER BY, row order is not guaranteed.", "youShouldSee": "On the 19-row practice sample: 10 result row(s).", "grid": {"headers": ["InvoiceNo", "Description", "Quantity", "UnitPrice"], "rows": [["536365", "WHITE HANGING HEART T-LIGHT HOLDER", "6", "2.55"], ["536365", "WHITE METAL LANTERN", "6", "3.39"], ["536365", "CREAM CUPID HEARTS COAT HANGER", "8", "2.75"], ["536365", "KNITTED UNION FLAG HOT WATER BOTTLE", "6", "3.39"]]}}, {"id": 3, "block": 1, "mins": 10, "time": "0:20–0:30", "title": "COUNT the rows", "concept": "Confirm the load before analysing.", "formula": "SELECT COUNT(*) AS total_rows FROM retail;", "expected": "Full dataset: 541,909", "errors": "A lower count means a partial import.", "watchOut": "A row is an invoice line, not an order.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["total_rows"], "rows": [["19"]]}}, {"id": 4, "block": 1, "mins": 10, "time": "0:30–0:40", "title": "DISTINCT countries", "concept": "List each value once.", "formula": "SELECT DISTINCT country\nFROM retail\nORDER BY country;", "expected": "Full dataset: 38 values, including 'Unspecified'.", "errors": "Adding more columns makes DISTINCT apply to the whole combination.", "watchOut": "Ireland appears as EIRE.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["Country"], "rows": [["Australia"], ["France"], ["Netherlands"], ["United Kingdom"]]}}, {"id": 5, "block": 1, "mins": 10, "time": "0:40–0:50", "title": "Calculated column and alias", "concept": "Compute line revenue and name it with AS.", "formula": "SELECT invoiceno, quantity, unitprice,\n  ROUND(quantity*unitprice,2) AS revenue\nFROM retail\nLIMIT 10;", "expected": "Full dataset: First line: 6 × 2.55 = 15.30.", "errors": "Using the alias in WHERE fails in many databases.", "watchOut": "Negative quantity gives negative revenue.", "youShouldSee": "On the 19-row practice sample: 10 result row(s).", "grid": {"headers": ["InvoiceNo", "Quantity", "UnitPrice", "revenue"], "rows": [["536365", "6", "2.55", "15.3"], ["536365", "6", "3.39", "20.34"], ["536365", "8", "2.75", "22.0"], ["536365", "6", "3.39", "20.34"]]}}, {"id": 6, "block": 1, "mins": 10, "time": "0:50–1:00", "title": "ORDER BY", "concept": "Sort to find the largest lines.", "formula": "SELECT description, quantity\nFROM retail\nORDER BY quantity DESC\nLIMIT 5;", "expected": "Full dataset: Top quantity is 80,995.", "errors": "Forgetting DESC shows the smallest (negative) values.", "watchOut": "That top order was later cancelled.", "youShouldSee": "On the 19-row practice sample: 5 result row(s).", "grid": {"headers": ["Description", "Quantity"], "rows": [["NULL", "56"], ["ASSORTED COLOUR BIRD ORNAMENT", "32"], ["ALARM CLOCK BAKELIKE PINK", "24"], ["ALARM CLOCK BAKELIKE RED", "24"]]}}, {"id": 7, "block": 2, "mins": 10, "time": "1:00–1:10", "title": "WHERE equals", "concept": "Keep only matching rows.", "formula": "SELECT * FROM retail\nWHERE country = 'France';", "expected": "Full dataset: 8,557 rows.", "errors": "Double quotes mean identifiers. Use single quotes for text.", "watchOut": "= is case-sensitive for text in SQLite.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"], "rows": [["536370", "22728", "ALARM CLOCK BAKELIKE PINK", "24", "2010-12-01 08:45:00", "3.75", "12583", "France"], ["536370", "22727", "ALARM CLOCK BAKELIKE RED", "24", "2010-12-01 08:45:00", "3.75", "12583", "France"], ["536370", "22726", "ALARM CLOCK BAKELIKE GREEN", "12", "2010-12-01 08:45:00", "3.75", "12583", "France"], ["536370", "POST", "POSTAGE", "3", "2010-12-01 08:45:00", "18.0", "12583", "France"]]}}, {"id": 8, "block": 2, "mins": 10, "time": "1:10–1:20", "title": "AND, OR, IN", "concept": "Combine conditions.", "formula": "SELECT country, description, quantity\nFROM retail\nWHERE country IN ('France','Germany','EIRE')\n  AND quantity >= 12;", "expected": "Full dataset: Only lines of 12+ units from three countries.", "errors": "Mixing AND/OR without parentheses changes the logic.", "watchOut": "IN is shorter and safer than many ORs.", "youShouldSee": "On the 19-row practice sample: 3 result row(s).", "grid": {"headers": ["Country", "Description", "Quantity"], "rows": [["France", "ALARM CLOCK BAKELIKE PINK", "24"], ["France", "ALARM CLOCK BAKELIKE RED", "24"], ["France", "ALARM CLOCK BAKELIKE GREEN", "12"]]}}, {"id": 9, "block": 2, "mins": 10, "time": "1:20–1:30", "title": "LIKE patterns", "concept": "% matches any run of characters.", "formula": "SELECT DISTINCT stockcode, description\nFROM retail\nWHERE description LIKE '%HEART%';", "expected": "Full dataset: All products with HEART in the name.", "errors": "Missing % turns LIKE into an exact match.", "watchOut": "SQLite LIKE ignores ASCII case; PostgreSQL does not.", "youShouldSee": "On the 19-row practice sample: 3 result row(s).", "grid": {"headers": ["StockCode", "Description"], "rows": [["85123A", "WHITE HANGING HEART T-LIGHT HOLDER"], ["84406B", "CREAM CUPID HEARTS COAT HANGER"], ["84029E", "RED WOOLLY HOTTIE WHITE HEART."]]}}, {"id": 10, "block": 2, "mins": 10, "time": "1:30–1:40", "title": "Find NULLs", "concept": "NULL means unknown.", "formula": "SELECT COUNT(*) AS missing_customer\nFROM retail\nWHERE customerid IS NULL;", "expected": "Full dataset: 135,080", "errors": "'= NULL' returns nothing. Use IS NULL.", "watchOut": "About a quarter of lines have no customer.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["missing_customer"], "rows": [["2"]]}}, {"id": 11, "block": 2, "mins": 10, "time": "1:40–1:50", "title": "Find cancellations", "concept": "Invoice numbers starting with C are cancellations.", "formula": "SELECT invoiceno, description, quantity\nFROM retail\nWHERE invoiceno LIKE 'C%';", "expected": "Full dataset: 9,288 rows.", "errors": "Importing InvoiceNo as a number loses the C rows.", "watchOut": "Negative quantity (10,624 rows) also covers stock adjustments.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["InvoiceNo", "Description", "Quantity"], "rows": [["C536379", "Discount", "-1"]]}}, {"id": 12, "block": 2, "mins": 10, "time": "1:50–2:00", "title": "Create a clean view", "concept": "Save the valid-sales filter once and reuse it.", "formula": "DROP VIEW IF EXISTS sales;\nCREATE VIEW sales AS\nSELECT *, quantity*unitprice AS revenue\nFROM retail WHERE quantity>0 AND unitprice>0;\nSELECT COUNT(*) AS clean_rows FROM sales;", "expected": "Full dataset: About 530,000 rows. Later steps use this view.", "errors": "'view already exists': run the DROP line too.", "watchOut": "Postage and fee codes remain in this view. Duplicates do too.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["clean_rows"], "rows": [["17"]]}}, {"id": 13, "block": 3, "mins": 10, "time": "2:00–2:10", "title": "SUM, AVG, MIN, MAX", "concept": "Summarise many rows into one.", "formula": "SELECT ROUND(SUM(revenue),2) AS revenue,\n  ROUND(AVG(unitprice),2) AS avg_price,\n  MAX(quantity) AS max_qty\nFROM sales;", "expected": "Full dataset: Revenue about 10.67 million GBP.", "errors": "Querying retail instead of sales includes returns.", "watchOut": "AVG ignores NULLs and is pulled by outliers.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["revenue", "avg_price", "max_qty"], "rows": [["1130.17", "38.55", "32"]]}}, {"id": 14, "block": 3, "mins": 10, "time": "2:10–2:20", "title": "COUNT DISTINCT", "concept": "Count unique invoices and customers.", "formula": "SELECT COUNT(DISTINCT invoiceno) AS orders,\n  COUNT(DISTINCT customerid) AS customers\nFROM sales;", "expected": "Full dataset: About 20,000 orders and 4,300 customers.", "errors": "COUNT(*) counts lines, not orders.", "watchOut": "COUNT(column) skips NULL.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["orders", "customers"], "rows": [["7", "5"]]}}, {"id": 15, "block": 3, "mins": 10, "time": "2:20–2:30", "title": "GROUP BY", "concept": "One result row per country.", "formula": "SELECT country, ROUND(SUM(revenue),2) AS revenue\nFROM sales\nGROUP BY country\nORDER BY revenue DESC;", "expected": "Full dataset: United Kingdom leads by a wide margin.", "errors": "A selected column missing from GROUP BY gives arbitrary values in SQLite.", "watchOut": "UK dominance hides smaller markets.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["Country", "revenue"], "rows": [["United Kingdom", "785.17"], ["France", "279.0"], ["Australia", "51.0"], ["Netherlands", "15.0"]]}}, {"id": 16, "block": 3, "mins": 10, "time": "2:30–2:40", "title": "HAVING", "concept": "Filter groups after aggregation.", "formula": "SELECT country, COUNT(DISTINCT invoiceno) AS orders\nFROM sales\nGROUP BY country\nHAVING COUNT(DISTINCT invoiceno) >= 2\nORDER BY orders DESC;", "expected": "Full dataset: Countries with at least 2 orders.", "errors": "Aggregates in WHERE cause 'misuse of aggregate'.", "watchOut": "WHERE filters rows; HAVING filters groups.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["Country", "orders"], "rows": [["United Kingdom", "4"]]}}, {"id": 17, "block": 3, "mins": 10, "time": "2:40–2:50", "title": "Top 10 products", "concept": "Rank products by units sold.", "formula": "SELECT stockcode, description, SUM(quantity) AS units\nFROM sales\nGROUP BY stockcode, description\nORDER BY units DESC\nLIMIT 10;", "expected": "Full dataset: 10 best sellers.", "errors": "Grouping by description alone merges different codes.", "watchOut": "One code can have several descriptions.", "youShouldSee": "On the 19-row practice sample: 10 result row(s).", "grid": {"headers": ["StockCode", "Description", "units"], "rows": [["84879", "ASSORTED COLOUR BIRD ORNAMENT", "32"], ["22727", "ALARM CLOCK BAKELIKE RED", "24"], ["22728", "ALARM CLOCK BAKELIKE PINK", "24"], ["22726", "ALARM CLOCK BAKELIKE GREEN", "12"]]}}, {"id": 18, "block": 3, "mins": 10, "time": "2:50–3:00", "title": "Monthly trend", "concept": "Group dates by month.", "formula": "SELECT strftime('%Y-%m', invoicedate) AS month,\n  ROUND(SUM(revenue),2) AS revenue\nFROM sales\nGROUP BY month\nORDER BY month;", "expected": "Full dataset: 13 months, 2010-12 to 2011-12, peaking in November 2011.", "errors": "NULL month: dates are not in YYYY-MM-DD format.", "watchOut": "December 2011 ends on the 9th, so it is partial.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["month", "revenue"], "rows": [["2010-12", "1130.17"]]}}, {"id": 19, "block": 4, "mins": 12, "time": "3:00–3:12", "title": "CASE WHEN", "concept": "Label each line by size.", "formula": "SELECT invoiceno, revenue,\n  CASE WHEN revenue>=100 THEN 'Large'\n       WHEN revenue>=20 THEN 'Medium'\n       ELSE 'Small' END AS size\nFROM sales;", "expected": "Full dataset: Every clean line gets one label.", "errors": "Missing END is a syntax error.", "watchOut": "Conditions are checked top to bottom.", "youShouldSee": "On the 19-row practice sample: 17 result row(s).", "grid": {"headers": ["InvoiceNo", "revenue", "size"], "rows": [["536365", "15.299999999999999", "Small"], ["536365", "20.34", "Medium"], ["536365", "22.0", "Medium"], ["536365", "20.34", "Medium"]]}}, {"id": 20, "block": 4, "mins": 12, "time": "3:12–3:24", "title": "Clean text and NULLs", "concept": "Tidy descriptions and fill blanks.", "formula": "SELECT stockcode,\n  COALESCE(TRIM(UPPER(description)),'UNKNOWN') AS product\nFROM retail\nORDER BY description;", "expected": "Full dataset: 1,454 missing descriptions show UNKNOWN.", "errors": "COALESCE only replaces NULL, not empty strings.", "watchOut": "This changes query output, not stored data.", "youShouldSee": "On the 19-row practice sample: 19 result row(s).", "grid": {"headers": ["StockCode", "product"], "rows": [["22139", "UNKNOWN"], ["22726", "ALARM CLOCK BAKELIKE GREEN"], ["22728", "ALARM CLOCK BAKELIKE PINK"], ["22727", "ALARM CLOCK BAKELIKE RED"]]}}, {"id": 21, "block": 4, "mins": 12, "time": "3:24–3:36", "title": "Build a lookup table", "concept": "Make a second table to join to.", "formula": "DROP TABLE IF EXISTS regions;\nCREATE TABLE regions(country TEXT PRIMARY KEY, region TEXT);\nINSERT INTO regions VALUES\n ('United Kingdom','Home'),('France','Europe'),\n ('Germany','Europe'),('Netherlands','Europe');\nSELECT * FROM regions;", "expected": "Full dataset: 4 rows.", "errors": "UNIQUE constraint failed: a country was inserted twice.", "watchOut": "Australia is left out on purpose for the next steps.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["country", "region"], "rows": [["United Kingdom", "Home"], ["France", "Europe"], ["Germany", "Europe"], ["Netherlands", "Europe"]]}}, {"id": 22, "block": 4, "mins": 12, "time": "3:36–3:48", "title": "INNER JOIN", "concept": "Match rows that exist in both tables.", "formula": "SELECT g.region, ROUND(SUM(s.revenue),2) AS revenue\nFROM sales s\nJOIN regions g ON g.country = s.country\nGROUP BY g.region;", "expected": "Full dataset: Home and Europe totals only.", "errors": "A missing ON clause multiplies every row.", "watchOut": "Unmatched countries silently disappear.", "youShouldSee": "On the 19-row practice sample: 2 result row(s).", "grid": {"headers": ["region", "revenue"], "rows": [["Europe", "294.0"], ["Home", "785.17"]]}}, {"id": 23, "block": 4, "mins": 12, "time": "3:48–4:00", "title": "LEFT JOIN", "concept": "Keep all sales, even with no match.", "formula": "SELECT s.country, COALESCE(g.region,'Unmapped') AS region,\n  COUNT(*) AS lines\nFROM sales s\nLEFT JOIN regions g ON g.country = s.country\nGROUP BY s.country, region;", "expected": "Full dataset: All countries; most unlisted ones show Unmapped.", "errors": "Filtering the right table in WHERE turns it into an inner join.", "watchOut": "Use this to audit lookup coverage.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["Country", "region", "lines"], "rows": [["Australia", "Unmapped", "1"], ["France", "Europe", "4"], ["Netherlands", "Europe", "1"], ["United Kingdom", "Home", "11"]]}}, {"id": 24, "block": 5, "mins": 12, "time": "4:00–4:12", "title": "Subquery", "concept": "Compare rows with an overall average.", "formula": "SELECT description, unitprice\nFROM sales\nWHERE unitprice > (SELECT AVG(unitprice) FROM sales);", "expected": "Full dataset: Lines priced above average.", "errors": "A subquery used with = must return one value.", "watchOut": "Fee rows can inflate the average.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["Description", "UnitPrice"], "rows": [["DOTCOM POSTAGE", "569.77"]]}}, {"id": 25, "block": 5, "mins": 12, "time": "4:12–4:24", "title": "CTE with WITH", "concept": "Name an intermediate result.", "formula": "WITH orders AS (\n  SELECT invoiceno, SUM(revenue) AS total\n  FROM sales GROUP BY invoiceno)\nSELECT ROUND(AVG(total),2) AS avg_order_value\nFROM orders;", "expected": "Full dataset: One number: average order value.", "errors": "A CTE lasts only for its own statement.", "watchOut": "Aggregate to order level first, then average.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["avg_order_value"], "rows": [["161.45"]]}}, {"id": 26, "block": 5, "mins": 12, "time": "4:24–4:36", "title": "RANK window", "concept": "Rank without collapsing rows.", "formula": "SELECT country, ROUND(SUM(revenue),2) AS revenue,\n  RANK() OVER (ORDER BY SUM(revenue) DESC) AS rnk\nFROM sales\nGROUP BY country;", "expected": "Full dataset: United Kingdom is rank 1.", "errors": "Window functions need SQLite 3.25 or newer.", "watchOut": "RANK leaves gaps after ties.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["Country", "revenue", "rnk"], "rows": [["United Kingdom", "785.17", "1"], ["France", "279.0", "2"], ["Australia", "51.0", "3"], ["Netherlands", "15.0", "4"]]}}, {"id": 27, "block": 5, "mins": 12, "time": "4:36–4:48", "title": "Running total", "concept": "Accumulate revenue over time.", "formula": "WITH m AS (\n  SELECT strftime('%Y-%m',invoicedate) AS month, SUM(revenue) AS rev\n  FROM sales GROUP BY month)\nSELECT month, ROUND(rev,2) AS rev,\n  ROUND(SUM(rev) OVER (ORDER BY month),2) AS running\nFROM m;", "expected": "Full dataset: Last running value equals total revenue.", "errors": "Leaving out ORDER BY in OVER repeats the grand total.", "watchOut": "LAG(rev) gives the previous month.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["month", "rev", "running"], "rows": [["2010-12", "1130.17", "1130.17"]]}}, {"id": 28, "block": 5, "mins": 12, "time": "4:48–5:00", "title": "Top product per country", "concept": "Number rows inside each group.", "formula": "WITH p AS (\n  SELECT country, description, SUM(quantity) AS units,\n    ROW_NUMBER() OVER (PARTITION BY country ORDER BY SUM(quantity) DESC) AS rn\n  FROM sales GROUP BY country, description)\nSELECT country, description, units FROM p WHERE rn = 1;", "expected": "Full dataset: One row per country.", "errors": "You cannot filter rn in the same SELECT's WHERE.", "watchOut": "ROW_NUMBER picks one winner arbitrarily on ties.", "youShouldSee": "On the 19-row practice sample: 4 result row(s).", "grid": {"headers": ["country", "description", "units"], "rows": [["Australia", "CHRISTMAS LIGHTS 10 REINDEER", "6"], ["France", "ALARM CLOCK BAKELIKE RED", "24"], ["Netherlands", "POSTAGE", "1"], ["United Kingdom", "ASSORTED COLOUR BIRD ORNAMENT", "32"]]}}, {"id": 29, "block": 6, "mins": 12, "time": "5:00–5:12", "title": "Data quality report", "concept": "Quantify problems before reporting.", "formula": "SELECT COUNT(*) AS total,\n  SUM(customerid IS NULL) AS no_customer,\n  SUM(quantity<0) AS negative_qty,\n  SUM(unitprice<=0) AS bad_price\nFROM retail;", "expected": "Full dataset: 541,909 / 135,080 / 10,624 / 2,517.", "errors": "SUM of a condition is SQLite style; elsewhere use CASE.", "watchOut": "The problem groups overlap.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["total", "no_customer", "negative_qty", "bad_price"], "rows": [["19", "2", "1", "1"]]}}, {"id": 30, "block": 6, "mins": 12, "time": "5:12–5:24", "title": "Find duplicates", "concept": "Spot fully repeated lines.", "formula": "SELECT invoiceno, stockcode, quantity, COUNT(*) AS copies\nFROM retail\nGROUP BY invoiceno, stockcode, description, quantity,\n  invoicedate, unitprice, customerid, country\nHAVING COUNT(*) > 1;", "expected": "Full dataset: About 5,000 surplus copies exist in the full data.", "errors": "Grouping on too few columns reports false duplicates.", "watchOut": "Confirm the business rule before removing any.", "youShouldSee": "On the 19-row practice sample: 0 result row(s).", "grid": {"headers": ["InvoiceNo", "StockCode", "Quantity", "copies"], "rows": []}}, {"id": 31, "block": 6, "mins": 12, "time": "5:24–5:36", "title": "RFM customer summary", "concept": "Recency, frequency, monetary value per customer.", "formula": "SELECT customerid,\n  CAST(julianday('2011-12-10') - julianday(MAX(invoicedate)) AS INT) AS recency_days,\n  COUNT(DISTINCT invoiceno) AS frequency,\n  ROUND(SUM(revenue),2) AS monetary\nFROM sales\nWHERE customerid IS NOT NULL\nGROUP BY customerid\nORDER BY monetary DESC;", "expected": "Full dataset: About 4,300 customers, biggest spender first.", "errors": "Leaving in NULL customers creates one giant fake customer.", "watchOut": "Returns are excluded, so spend is gross.", "youShouldSee": "On the 19-row practice sample: 5 result row(s).", "grid": {"headers": ["CustomerID", "recency_days", "frequency", "monetary"], "rows": [["12583", "373", "1", "279.0"], ["17850", "373", "2", "161.32"], ["13047", "373", "1", "54.08"], ["12431", "373", "1", "51.0"]]}}, {"id": 32, "block": 6, "mins": 12, "time": "5:36–5:48", "title": "Product returns analysis", "concept": "Find which products are returned most.", "formula": "SELECT stockcode, description, -SUM(quantity) AS returned_units\nFROM retail\nWHERE invoiceno LIKE 'C%'\nGROUP BY stockcode, description\nORDER BY returned_units DESC\nLIMIT 10;", "expected": "Full dataset: Top 10 returned items; the largest is the 80,995-unit cancellation.", "errors": "Querying the sales view returns nothing because returns were removed.", "watchOut": "'D' and 'M' codes are discounts and manual entries, not products.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["StockCode", "Description", "returned_units"], "rows": [["D", "Discount", "1"]]}}, {"id": 33, "block": 6, "mins": 12, "time": "5:48–6:00", "title": "Executive KPI query", "concept": "One row for your final report.", "formula": "SELECT COUNT(DISTINCT invoiceno) AS orders,\n  ROUND(SUM(revenue),2) AS revenue,\n  ROUND(SUM(revenue)/COUNT(DISTINCT invoiceno),2) AS aov,\n  ROUND(100.0*SUM(CASE WHEN country='United Kingdom' THEN revenue ELSE 0 END)/SUM(revenue),1) AS uk_pct\nFROM sales;", "expected": "Full dataset: UK share is above 80%.", "errors": "Integer division truncates; multiply by 100.0.", "watchOut": "State your filters when you share these numbers.", "youShouldSee": "On the 19-row practice sample: 1 result row(s).", "grid": {"headers": ["orders", "revenue", "aov", "uk_pct"], "rows": [["7", "1130.17", "161.45", "69.5"]]}}];
+    const CAPSTONE_ITEMS = ["Clean sales view created and returns excluded", "Data quality report and duplicate check completed", "Country and monthly revenue summaries built with GROUP BY", "RFM customer query uses a NULL filter", "Executive KPI query run and filters written down"];
+    const QUIZ_QUESTIONS = [{"id": "q1", "q": "Which clause picks the columns to return?", "opts": ["FROM", "SELECT", "WHERE", "ORDER BY"], "ans": 1, "topic": "SELECT"}, {"id": "q2", "q": "How do you find missing CustomerID?", "opts": ["IS NULL", "= NULL", "== ''", "LIKE NULL"], "ans": 0, "topic": "WHERE"}, {"id": "q3", "q": "Which pattern finds cancelled invoices?", "opts": ["LIKE '%C'", "= 'C'", "IN ('C%')", "LIKE 'C%'"], "ans": 3, "topic": "Filtering"}, {"id": "q4", "q": "Which counts unique orders?", "opts": ["COUNT(*)", "SUM(invoiceno)", "COUNT(DISTINCT invoiceno)", "COUNT(quantity)"], "ans": 2, "topic": "Aggregates"}, {"id": "q5", "q": "What filters groups after aggregation?", "opts": ["WHERE", "HAVING", "LIMIT", "DISTINCT"], "ans": 1, "topic": "HAVING"}, {"id": "q6", "q": "Which join keeps every row of the left table?", "opts": ["LEFT JOIN", "INNER JOIN", "CROSS JOIN", "SELF JOIN"], "ans": 0, "topic": "JOIN"}, {"id": "q7", "q": "What closes a CASE expression?", "opts": ["STOP", "ENDCASE", "THEN", "END"], "ans": 3, "topic": "CASE"}, {"id": "q8", "q": "What does COALESCE(a,'x') return when a is NULL?", "opts": ["NULL", "a", "'x'", "0"], "ans": 2, "topic": "NULL"}, {"id": "q9", "q": "Which keyword starts a CTE?", "opts": ["OVER", "WITH", "VIEW", "AS"], "ans": 1, "topic": "CTE"}, {"id": "q10", "q": "What restarts numbering for each country?", "opts": ["PARTITION BY", "GROUP BY", "ORDER BY", "HAVING"], "ans": 0, "topic": "Window"}];
+    const STORAGE_KEY = "sql_bootcamp_6h_v1";
+    const defaultState = {
+      completedSteps: {},     // { [stepId]: isoTimestamp }
+      capstone: {},           // { [index]: boolean }
+      quizAnswers: {},        // { [qid]: optionIndex }
+      quizScore: null,
+      activeBlock: "all",
+      search: "",
+      dark: false,
+      datasetVisible: true,
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast("Could not save progress to localStorage.", "warn");
+      }
+    }
+
+    function showToast(msg, type = "ok") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const palette = type === "warn"
+        ? "bg-amber-900 text-amber-100 border-amber-700"
+        : "bg-slate-900 text-white border-emerald-500/40 dark:bg-slate-800";
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-lg ${palette}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.2s"; setTimeout(() => el.remove(), 220); }, 2200);
+    }
+
+    function copyText(text, label = "Copied") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} to clipboard.`);
+      } catch {
+        showToast("Copy failed — select manually.", "warn");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", !!state.dark);
+    }
+
+    function renderDataset() {
+      const thead = document.getElementById("datasetThead");
+      const tbody = document.getElementById("datasetTbody");
+      const wrap = document.getElementById("datasetTableWrap");
+      wrap.classList.toggle("hidden", !state.datasetVisible);
+
+      thead.innerHTML = `<tr>${SALES_HEADERS.map(h => `<th class="px-3 py-2 text-slate-700 dark:text-slate-200">${h}</th>`).join("")}</tr>`;
+      tbody.innerHTML = SALES_DATA.map(row => `
+        <tr class="hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20">
+          ${row.map((cell, idx) => {
+            const cls = idx === 3
+              ? (cell > 0 ? "text-emerald-700 dark:text-emerald-400 font-semibold" : cell < 0 ? "text-rose-600 dark:text-rose-400 font-semibold" : "text-amber-600 dark:text-amber-400 font-semibold")
+              : "";
+            return `<td class="px-3 py-1.5 ${cls}">${cell ?? "NULL"}</td>`;
+          }).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderBlockFilters() {
+      const nav = document.getElementById("blockFilterNav");
+      const chips = document.getElementById("blockChips");
+
+      const allItem = { id: "all", title: "All 6 Hours", subtitle: "33 Steps" };
+      const items = [allItem, ...BLOCKS];
+
+      nav.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        const count = item.id === "all"
+          ? STEPS.length
+          : STEPS.filter(s => s.block === item.id).length;
+        const done = item.id === "all"
+          ? Object.keys(state.completedSteps).length
+          : STEPS.filter(s => s.block === item.id && state.completedSteps[s.id]).length;
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${
+            active
+              ? "bg-emerald-600 text-white font-semibold shadow-sm"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate">${item.title}</span>
+            <span class="font-mono text-[11px] opacity-90">${done}/${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      chips.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+            active
+              ? "bg-emerald-600 text-white border-emerald-600"
+              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-500"
+          }">${item.title}</button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".block-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeBlock = btn.dataset.block === "all" ? "all" : Number(btn.dataset.block);
+          saveState();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+    }
+
+    function renderGridPreview(grid) {
+      const headCells = grid.headers.map(h => `<th class="bg-slate-200/80 dark:bg-slate-800 text-center w-12 font-bold">${h}</th>`).join("");
+      const bodyRows = grid.rows.map((row, rIdx) => {
+        const cells = row.map((val, cIdx) => {
+          const isHi = grid.highlight && grid.highlight[0] === rIdx && grid.highlight[1] === cIdx;
+          const cls = isHi
+            ? "bg-emerald-100 dark:bg-emerald-900/60 ring-2 ring-inset ring-emerald-500 font-semibold text-emerald-950 dark:text-emerald-200"
+            : "bg-white dark:bg-slate-900/70";
+          return `<td class="${cls}">${val}</td>`;
+        }).join("");
+        return `<tr><td class="bg-slate-100 dark:bg-slate-800/70 text-slate-400 text-center font-semibold w-8">${rIdx + 1}</td>${cells}</tr>`;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-950">
+          <div class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span>Result on practice sample (first rows)</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-semibold">SQLite</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="excel-grid-table">
+              <thead><tr><th class="bg-slate-200/80 dark:bg-slate-800 w-8"></th>${headCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSteps() {
+      const container = document.getElementById("stepsContainer");
+      const q = (state.search || "").trim().toLowerCase();
+
+      const filtered = STEPS.filter(s => {
+        const blockMatch = state.activeBlock === "all" || s.block === state.activeBlock;
+        if (!blockMatch) return false;
+        if (!q) return true;
+        return (
+          String(s.id).includes(q) ||
+          s.title.toLowerCase().includes(q) ||
+          s.concept.toLowerCase().includes(q) ||
+          s.formula.toLowerCase().includes(q) ||
+          String(s.errors).toLowerCase().includes(q)
+        );
+      });
+
+      const blocksToRender = state.activeBlock === "all"
+        ? BLOCKS
+        : BLOCKS.filter(b => b.id === state.activeBlock);
+
+      const html = blocksToRender.map(block => {
+        const blockSteps = filtered.filter(s => s.block === block.id);
+        if (!blockSteps.length) return "";
+
+        const cards = blockSteps.map(step => {
+          const done = !!state.completedSteps[step.id];
+          return `
+            <article id="step-${step.id}" class="step-card rounded-3xl border ${
+              done
+                ? "border-emerald-500/60 bg-white dark:bg-slate-900 ring-1 ring-emerald-500/20"
+                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+            } p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${
+                    done
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                  }">Step ${step.id}</span>
+                  <div>
+                    <h4 class="text-base sm:text-lg font-bold leading-snug">${step.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${step.time} • ${step.mins} min • ${block.title}</p>
+                  </div>
+                </div>
+
+                <button type="button" data-step-toggle="${step.id}" class="step-toggle-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 ${
+                  done
+                    ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950 border border-slate-200 dark:border-slate-700"
+                }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>${done ? "Finished" : "I finished this step"}</span>
+                </button>
+              </div>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${step.concept}</p>
+
+              <!-- Formula Copy Bar -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950 text-emerald-300 border border-slate-800">
+                <code class="font-mono text-xs sm:text-sm whitespace-pre-wrap break-words min-w-0">${escapeHtml(step.formula)}</code>
+                <button type="button" data-copy="${escapeAttr(step.formula)}" class="copy-formula-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shrink-0 self-start sm:self-center transition">Copy SQL</button>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-7">
+                  ${renderGridPreview(step.grid)}
+                </div>
+                <div class="lg:col-span-5 space-y-2.5 text-xs">
+                  <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                    <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-0.5">Expected Result</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.expected}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+                    <div class="font-bold text-rose-800 dark:text-rose-300 mb-0.5">Common Errors</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.errors}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-0.5">Watch-Out</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.watchOut}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 text-xs text-sky-900 dark:text-sky-200 flex items-center gap-2">
+                <span class="font-extrabold uppercase tracking-wide shrink-0">You should see:</span>
+                <span>${step.youShouldSee}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="space-y-4">
+            <div class="flex items-baseline justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h3 class="text-xl font-extrabold">${block.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${block.subtitle}</p>
+              </div>
+              <span class="text-xs font-mono text-slate-500">${blockSteps.length} steps</span>
+            </div>
+            <div class="space-y-4">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `<div class="p-8 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500">No steps match your filter.</div>`;
+
+      document.querySelectorAll(".step-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.stepToggle);
+          if (state.completedSteps[id]) {
+            delete state.completedSteps[id];
+            showToast(`Step ${id} unmarked.`);
+          } else {
+            state.completedSteps[id] = new Date().toISOString();
+            showToast(`Step ${id} completed!`);
+          }
+          saveState();
+          updateStats();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+
+      document.querySelectorAll(".copy-formula-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, "SQL copied"));
+      });
+    }
+
+    function renderCapstone() {
+      const list = document.getElementById("capstoneList");
+      list.innerHTML = CAPSTONE_ITEMS.map((item, idx) => {
+        const checked = !!state.capstone[idx];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${
+            checked ? "border-sky-500/60 bg-sky-50/50 dark:bg-sky-950/20" : "border-slate-200 dark:border-slate-800"
+          } cursor-pointer transition">
+            <input type="checkbox" data-cap="${idx}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${item}</span>
+          </label>
+        `;
+      }).join("");
+
+      list.querySelectorAll("input[data-cap]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.capstone[Number(cb.dataset.cap)] = cb.checked;
+          saveState();
+          updateStats();
+          renderCapstone();
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const form = document.getElementById("quizForm");
+      form.innerHTML = QUIZ_QUESTIONS.map((q, idx) => `
+        <fieldset class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <legend class="px-2 text-xs font-bold text-amber-700 dark:text-amber-300">Q${idx + 1} • ${q.topic} (10 pts)</legend>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, oIdx) => {
+              const checked = state.quizAnswers[q.id] === oIdx;
+              return `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border ${
+                  checked ? "border-amber-500 bg-amber-50/60 dark:bg-amber-950/30" : "border-slate-200 dark:border-slate-700"
+                } cursor-pointer text-xs sm:text-sm">
+                  <input type="radio" name="${q.id}" value="${oIdx}" ${checked ? "checked" : ""} class="accent-amber-500" />
+                  <span class="font-mono">${escapeHtml(opt)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </fieldset>
+      `).join("");
+
+      form.querySelectorAll("input[type=radio]").forEach(radio => {
+        radio.addEventListener("change", () => {
+          state.quizAnswers[radio.name] = Number(radio.value);
+          saveState();
+        });
+      });
+
+      renderQuizBanner();
+    }
+
+    function gradeOf(s) { return s >= 90 ? "Grade A, Passed" : s >= 80 ? "Grade B, Passed" : s >= 70 ? "Grade C, Passed" : "Grade F, Review Needed"; }
+
+    function renderQuizBanner() {
+      const banner = document.getElementById("quizResultBanner");
+      if (state.quizScore === null || state.quizScore === undefined) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const status = gradeOf(state.quizScore);
+      banner.textContent = `Score: ${state.quizScore} / 100 (${status})`;
+    }
+
+    function updateStats() {
+      const doneCount = Object.keys(state.completedSteps).length;
+      const pct = Math.round((doneCount / STEPS.length) * 100);
+      document.getElementById("headerProgressBar").style.width = `${pct}%`;
+      document.getElementById("headerProgressText").textContent = `${doneCount}/${STEPS.length}`;
+      document.getElementById("statCompleted").textContent = doneCount;
+
+      const capCount = Object.values(state.capstone).filter(Boolean).length;
+      document.getElementById("statCapstone").textContent = `${capCount}/${CAPSTONE_ITEMS.length}`;
+      document.getElementById("capstoneBadge").textContent = `${capCount} / ${CAPSTONE_ITEMS.length} Complete`;
+
+      const qScore = state.quizScore === null || state.quizScore === undefined ? "—" : state.quizScore;
+      document.getElementById("statQuiz").textContent = qScore;
+      document.getElementById("quizScoreSidebar").textContent = qScore === "—" ? "Quiz: Not taken" : `Quiz: ${qScore}/100`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // 5. CSV EXPORTS & EVENT WIRING
+    // =========================================================================
+    function downloadCsv(filename, csvContent) {
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSampleDatasetCsv() {
+      const lines = [SALES_HEADERS.join(",")];
+      SALES_DATA.forEach(row => {
+        lines.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      });
+      downloadCsv("online_retail_sample.csv", lines.join("\n"));
+      showToast("Sample CSV downloaded.");
+    }
+
+    function exportProgressCsv() {
+      const capDone = Object.values(state.capstone).filter(Boolean).length;
+      const lines = [
+        "Record_Type,ID,Title,Status,Timestamp_Or_Score",
+        `SUMMARY,QUIZ,Final Quiz Score,${state.quizScore ?? "Not Taken"},${state.quizScore ?? 0}/100`,
+        `SUMMARY,GRADE,Final Grade,"${state.quizScore === null ? "Not Taken" : gradeOf(state.quizScore)}",`,
+        `SUMMARY,CAPSTONE,Capstone Checklist,${capDone}/${CAPSTONE_ITEMS.length},${new Date().toISOString()}`
+      ];
+      STEPS.forEach(s => {
+        const ts = state.completedSteps[s.id] || "";
+        lines.push(`STEP,${s.id},"${s.title.replace(/"/g, '""')}",${ts ? "Completed" : "Pending"},${ts}`);
+      });
+      CAPSTONE_ITEMS.forEach((item, idx) => {
+        lines.push(`CAPSTONE,${idx + 1},"${item.replace(/"/g, '""')}",${state.capstone[idx] ? "Done" : "Pending"},`);
+      });
+      downloadCsv("sql_bootcamp_progress_results.csv", lines.join("\n"));
+      showToast("Bootcamp results CSV exported.");
+    }
+
+    // Wire UI controls
+    document.getElementById("downloadDatasetBtn").addEventListener("click", exportSampleDatasetCsv);
+    document.getElementById("copyDatasetBtn").addEventListener("click", () => {
+      const lit = v => v === null ? "NULL" : typeof v === "number" ? v : `'${v.replace(/'/g, "''")}'`;
+      copyText(`CREATE TABLE retail(InvoiceNo TEXT, StockCode TEXT, Description TEXT, Quantity INTEGER, InvoiceDate TEXT, UnitPrice REAL, CustomerID INTEGER, Country TEXT);\nINSERT INTO retail VALUES\n${SALES_DATA.map(r => "(" + r.map(lit).join(",") + ")").join(",\n")};`, "Sample SQL copied");
+    });
+    document.getElementById("toggleDatasetBtn").addEventListener("click", () => {
+      state.datasetVisible = !state.datasetVisible;
+      saveState();
+      renderDataset();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", exportProgressCsv);
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderSteps();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      state.activeBlock = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      saveState();
+      renderBlockFilters();
+      renderSteps();
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      document.getElementById("datasetTableWrap").classList.add("hidden");
+      state.datasetVisible = false;
+      saveState();
+      showToast("Dataset collapsed for compact reading.");
+    });
+
+    document.getElementById("gradeQuizBtn").addEventListener("click", () => {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (state.quizAnswers[q.id] === q.ans) score += 10;
+      });
+      state.quizScore = score;
+      saveState();
+      updateStats();
+      renderQuizBanner();
+      showToast(`Quiz graded: ${score} / 100`);
+    });
+
+    document.getElementById("clearQuizBtn").addEventListener("click", () => {
+      state.quizAnswers = {};
+      state.quizScore = null;
+      saveState();
+      updateStats();
+      renderQuiz();
+      showToast("Quiz cleared.");
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state = { ...defaultState, dark: state.dark };
+      saveState();
+      document.getElementById("searchInput").value = "";
+      applyTheme();
+      updateStats();
+      renderDataset();
+      renderBlockFilters();
+      renderSteps();
+      renderCapstone();
+      renderQuiz();
+      showToast("All bootcamp progress reset.", "warn");
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+
+    document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => {
+      const cur = state.activeBlock === "all" ? 0 : state.activeBlock;
+      const next = Math.min(BLOCKS.length, Math.max(0, cur + Number(b.dataset.nav)));
+      state.activeBlock = next || "all";
+      state.search = ""; document.getElementById("searchInput").value = "";
+      saveState(); renderBlockFilters(); renderSteps();
+      document.getElementById("blockChips").scrollIntoView();
+    }));
+
+    // Initial render
+    document.getElementById("searchInput").value = state.search || "";
+    applyTheme();
+    updateStats();
+    renderDataset();
+    renderBlockFilters();
+    renderSteps();
+    renderCapstone();
+    renderQuiz();
+  </script>
+</body>
+</html>

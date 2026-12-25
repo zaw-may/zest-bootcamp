@@ -94,10 +94,10 @@
         <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">X</div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold truncate">Excel 6-Hour Bootcamp</h1>
+            <h1 class="text-sm sm:text-base font-bold truncate">Day01 - Excel Bootcamp</h1>
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">33 Labs</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">NorthStar-style hands-on lab • Formulas, Audits, Capstone &amp; 100-pt Quiz</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Practical Hands-on Lab • Formulas, Explanations, Capstone &amp; 100-pt Quiz</p>
         </div>
       </div>
 
@@ -113,10 +113,10 @@
 
         <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span class="hidden sm:inline">Export CSV</span>
+          <span class="hidden sm:inline">Export Excel Bootcamp Result</span>
         </button>
 
-        <a href="excel-next-section.html" class="nav-link-btn">
+        <a href="sql-bootcamp.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
           Next Section →
         </a>
 
@@ -174,7 +174,7 @@
               <span>•</span>
               <span>33 Guided Steps</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hands-On Excel Bootcamp: From References to Dynamic Arrays</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hands-On Labs: From References to Dynamic Arrays</h2>
             <p class="text-sm text-slate-300 leading-relaxed">
               Modeled on step-by-step lab guides: every step merges a concise concept note, a mock Excel grid preview, a copy-paste formula, expected outputs, common errors, watch-outs, and a completion toggle saved in your browser.
             </p>
@@ -200,7 +200,7 @@
       <section id="dataset-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="text-lg font-bold">Public-Style Sample Sales Dataset (24 Rows)</h3>
+            <h3 class="text-lg font-bold">Sample Sales Dataset (24 Rows)</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">Import this CSV into Excel (Data &rarr; From Text/CSV) or format it as an Excel Table (<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl+T</kbd>) before Step 1.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -236,7 +236,7 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Hour 6 Deliverable</span>
             <h3 class="text-xl font-extrabold">Capstone: Executive Sales-Summary Workbook</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Verify all 5 deliverables in your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Summary</code> tab before exporting your bootcamp CSV.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Verify all 5 deliverables in your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Summary</code> tab before exporting your bootcamp results.</p>
           </div>
           <span id="capstoneBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 self-start">0 / 5 Complete</span>
         </div>
@@ -300,22 +300,22 @@
     // 2. 6-HOUR BLOCKS & ALL 33 GUIDED PRACTICE STEPS
     // =========================================================================
     const BLOCKS = [
-      { id: 1, title: "Block 1 (0:00–1:00)", subtitle: "Foundations & References" },
-      { id: 2, title: "Block 2 (1:00–2:00)", subtitle: "Logical Functions" },
-      { id: 3, title: "Block 3 (2:00–3:00)", subtitle: "Conditional Aggregations" },
-      { id: 4, title: "Block 4 (3:00–4:00)", subtitle: "Lookup & Reference Mastery" },
-      { id: 5, title: "Block 5 (4:00–5:00)", subtitle: "Text, Dates & Error Handling" },
-      { id: 6, title: "Block 6 (5:00–6:00)", subtitle: "Dynamic Arrays & Capstone" },
+      { id: 1, title: "Block 1 (9:00–10:00)", subtitle: "Foundations & References" },
+      { id: 2, title: "Block 2 (10:00–11:00)", subtitle: "Logical Functions" },
+      { id: 3, title: "Block 3 (12:00–13:00)", subtitle: "Conditional Aggregations" },
+      { id: 4, title: "Block 4 (13:00–14:00)", subtitle: "Lookup & Reference Mastery" },
+      { id: 5, title: "Block 5 (14:00–15:00)", subtitle: "Text, Dates & Error Handling" },
+      { id: 6, title: "Block 6 (15:00–16:00)", subtitle: "Dynamic Arrays & Capstone" },
     ];
 
     const STEPS = [
       // BLOCK 1
-      { id: 1, block: 1, mins: 10, title: "Dataset Audit & Excel Table Setup", concept: "Convert flat sales rows into a structured Excel Table so headers stay anchored, auto-expansion works, and structured references remain readable.", formula: "Ctrl + T  (Tab Name: SalesTbl)", expected: "Formatted table with banded rows, filter arrows, and 24 data rows", errors: ["#REF! after deleting columns", "Accidental blank row breaking table scope"], watchOut: "Ensure row 1 has unique column headers and no merged cells before pressing Ctrl+T.", youShouldSee: "Table Design tab appears with Name box showing SalesTbl.", grid: { headers: ["A","B","C","D","E","F","G","H"], rows: [["Order_ID","Order_Date","Region","Rep","Category","SKU","Qty","Unit_Price"],["ORD-1001","2026-01-05","North","A. Chen","Hardware","HW-PRO-10","4","320"]], highlight: [0,0] } },
+      { id: 1, block: 1, mins: 10, title: "Dataset Audit & Excel Table Setup", concept: "Convert flat sales rows into a structured Excel Table so headers stay anchored, auto-expansion works, and structured references remain readable.", formula: "Ctrl + T  (Table Name: SalesTbl)", expected: "Formatted table with banded rows, filter arrows, and 24 data rows", errors: ["#REF! after deleting columns", "Accidental blank row breaking table scope"], watchOut: "Ensure row 1 has unique column headers and no merged cells before pressing Ctrl+T.", youShouldSee: "Table Design tab appears with Name box showing SalesTbl.", grid: { headers: ["A","B","C","D","E","F","G","H"], rows: [["Order_ID","Order_Date","Region","Rep","Category","SKU","Qty","Unit_Price"],["ORD-1001","2026-01-05","North","A. Chen","Hardware","HW-PRO-10","4","320"]], highlight: [0,0] } },
       { id: 2, block: 1, mins: 10, title: "Relative References (Line Total = Qty * Unit Price)", concept: "Relative references shift row and column coordinates when dragged down, computing each row's gross subtotal.", formula: "=G2*H2", expected: "Row 2 = 1280; Row 3 = 850", errors: ["#VALUE! if Qty or Unit_Price has text spaces", "Wrong row shift if started on row 3"], watchOut: "Double-click the fill handle at the bottom-right corner of M2 to fill all 24 rows.", youShouldSee: "M2 displays 1280 and M3 automatically updates to =G3*H3.", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Line_Total"],["4","320","0.05","0.07","Direct","Completed","=G2*H2"],["10","85","0.10","0.07","Partner","Completed","=G3*H3"]], highlight: [1,6] } },
       { id: 3, block: 1, mins: 10, title: "Absolute References ($G$2 Tax Rate lock)", concept: "Dollar signs before both column and row lock a single assumption cell so it never drifts during fill-down.", formula: "=(G2*H2)*(1-I2)*(1+$J$2)", expected: "Row 2 net-with-tax ≈ 1301.12", errors: ["Missing $ causes tax rate to shift to J3 (blank/0)", "Forgetting parentheses around (1-I2)"], watchOut: "Press F4 while editing a cell reference in Excel to cycle between A1, $A$1, A$1, and $A1.", youShouldSee: "Every row multiplies by the exact J2 tax rate (0.07).", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Total_Tax"],["4","320","0.05","0.07","Direct","Completed","1301.12"],["10","85","0.10","0.07","Partner","Completed","818.55"]], highlight: [1,3] } },
       { id: 4, block: 1, mins: 10, title: "Mixed References (Row/Column lock in Discount Matrix)", concept: "Locking only the column ($B5) or only the row (C$4) lets one formula populate an entire 2D matrix.", formula: "=$B5*(1-C$4)", expected: "Matrix fills cleanly across all tiers and regions", errors: ["Using $B$5 locks a single cell across the whole grid", "Swapping $ signs on headers"], watchOut: "Test both dragging right AND dragging down before trusting a mixed-reference matrix.", youShouldSee: "Top-left matrix cell updates across both axes with zero formula edits.", grid: { headers: ["B","C","D","E","F"], rows: [["Base","5%","10%","15%","20%"],["1000","=$B5*(1-C$4)","","",""],["2500","","","SalesTbl","",""]], highlight: [1,1] } },
       { id: 5, block: 1, mins: 10, title: "SUM, AVERAGE, MIN, MAX & COUNTA Baseline", concept: "Establish quick KPI sanity checks across numeric and text columns before building conditional models.", formula: "=COUNTA(A2:A25)", expected: "COUNTA = 24; SUM(M2:M25) baseline KPI", errors: ["COUNT returning 0 on text Order_IDs", "Hidden Refunded rows inflating revenue"], watchOut: "Use COUNTA for text IDs and COUNT strictly for numeric cells.", youShouldSee: "Summary card shows 24 orders and non-zero min/max bounds.", grid: { headers: ["A","B","C","D","E","F"], rows: [["KPI","Formula","Result","","",""],["Orders","=COUNTA(A2:A25)","24","","",""],["Max_Price","=MAX(H2:H25)","640","","",""]], highlight: [1,2] } },
-      { id: 6, block: 1, mins: 10, title: "Formula Auditing Basics (Show Formulas Ctrl+`, Trace Precedents)", concept: "Audit formula logic visually instead of trusting cached numbers alone.", formula: "Ctrl + `   (Formulas > Trace Precedents)", expected: "All formulas visible; blue arrows point to inputs", errors: ["Hardcoded numbers disguised as formulas", "Circular reference warning dialog"], watchOut: "Toggle Ctrl+` back off after auditing so printouts and dashboards stay clean.", youShouldSee: "Blue precedent arrows connect Qty and Unit_Price to Line_Total.", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Audit"],["4","320","0.05","0.07","Direct","Completed","=G2*H2"]], highlight: [1,6] } },
+      { id: 6, block: 1, mins: 10, title: "Formula Auditing Basics (Trace Precedents)", concept: "Audit formula logic visually instead of trusting cached numbers alone.", formula: "Ctrl + ` (Shortcut)", expected: "All formulas visible; Alternative way: Formulas Tab > Show Formulas", errors: ["Hardcoded numbers disguised as formulas", "Circular reference warning dialog"], watchOut: "Toggle Ctrl+` back off after auditing so printouts and dashboards stay clean.", youShouldSee: "Blue precedent arrows connect Qty and Unit_Price to Line_Total.", grid: { headers: ["G","H","I","J","K","L","M"], rows: [["Qty","Unit_Price","Disc","Tax","Chan","Status","Audit"],["4","320","0.05","0.07","Direct","Completed","=G2*H2"]], highlight: [1,6] } },
 
       // BLOCK 2
       { id: 7, block: 2, mins: 10, title: "IF (Deal Tier: Large vs Standard)", concept: "Classify each order into a business tier using a single logical test.", formula: '=IF(M2>=1000,"Large","Standard")', expected: '"Large" for orders >= 1000, else "Standard"', errors: ["Unquoted text strings causing #NAME?", "Using >= vs > inconsistently with policy"], watchOut: "Always define boundary behavior (1000 exact) in your workbook notes.", youShouldSee: "Clean two-tier column with no formula errors.", grid: { headers: ["A","G","H","M","N"], rows: [["Order_ID","Qty","Unit_Price","Line_Total","Deal_Tier"],["ORD-1001","4","320","1280","Large"],["ORD-1003","15","28","420","Standard"]], highlight: [1,4] } },
