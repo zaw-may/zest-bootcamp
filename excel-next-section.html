@@ -1,204 +1,787 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel Analyst — 6-Hour Hands-on Bootcamp</title>
-<style>
-:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#647282;--line:#dce3e9;--blue:#1769aa;--blue2:#eaf4fc;--green:#18794e;--greenbg:#eaf7ef;--amber:#946200;--amberbg:#fff6df;--red:#a33a35;--redbg:#fff0ef;--shadow:0 8px 28px rgba(20,40,60,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:#102b46;color:#fff;padding:34px 22px}header .wrap,main{max-width:1120px;margin:auto}header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;margin:8px 0}header p{color:#d5e4f1;max-width:760px;margin:8px 0}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#a9cbe7}
-main{padding:22px 18px 70px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
-aside,.card,.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-aside{padding:18px;position:sticky;top:16px}aside h3{margin:0 0 10px}.progress{height:9px;background:#e8edf1;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:#23845b;transition:width .2s}
-.nav{display:grid;gap:5px;margin-top:16px}.nav button{border:0;text-align:left;background:transparent;padding:9px 10px;border-radius:8px;color:#344454;cursor:pointer;font:inherit}.nav button:hover,.nav button.active{background:var(--blue2);color:var(--blue);font-weight:650}
-.content{min-width:0}.card{padding:22px;margin-bottom:18px}.card h2{margin:0 0 8px;font-size:23px}.muted{color:var(--muted)}.tag{display:inline-block;background:#edf2f6;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700;color:#455667;margin:0 6px 6px 0}
-.step{padding:22px;margin-bottom:16px;scroll-margin-top:18px}.step h2{font-size:21px;margin:0 0 4px}.step h3{font-size:16px;margin:20px 0 6px}.stephead{display:flex;gap:12px;align-items:flex-start}.num{width:34px;height:34px;flex:none;border-radius:10px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800}
-.callout{padding:13px 15px;border-radius:10px;margin:12px 0;background:var(--blue2);border-left:4px solid var(--blue)}.watch{background:var(--amberbg);border-left-color:#d49b17}.error{background:var(--redbg);border-left-color:#c84b45}.success{background:var(--greenbg);border-left-color:#23845b}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142333;color:#e9f2fa;border-radius:9px;padding:14px 16px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;position:relative;margin:10px 0}
-.copy{border:1px solid #cbd6df;background:#fff;color:#24445e;border-radius:7px;padding:7px 11px;cursor:pointer;font-weight:650}.copy:hover{background:#edf5fb}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;align-items:center}.done{background:#16734b;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer}.done.completed{background:#e8f6ed;color:#176b45;border:1px solid #9ed0b2}.small{font-size:13px;color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f0f4f7}
-ul,ol{padding-left:22px}li{margin:5px 0}.formula{font-weight:700;color:#174f7b}.mock{border:1px solid #cbd5de;border-radius:8px;overflow:auto;margin:10px 0}.mock table{margin:0;min-width:570px}.mock th{background:#e8f1f7}
-footer{color:var(--muted);text-align:center;padding:28px;font-size:13px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Analyst Hands-On Bootcamp — 12-Step Lab Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            excel: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & Excel grid polish */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    .excel-grid-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+    .excel-grid-table th,
+    .excel-grid-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      white-space: nowrap;
+    }
+    .dark .excel-grid-table th,
+    .dark .excel-grid-table td {
+      border-color: #334155;
+    }
+    .toast-enter {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #1d6f42;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .nav-link-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  </style>
 </head>
-<body>
-<header><div class="wrap">
-<div class="eyebrow">Day01 - Bootcamp · 6 hours</div>
-<h1>Excel Analyst: From Raw Data to Business Insights</h1>
-<p>A guided, step-by-step Excel lab. Learn a technique, apply it to a real public retail dataset, inspect the expected output, troubleshoot common mistakes, and mark each step complete.</p>
-<span class="tag">Excel 365 recommended</span><span class="tag">Public dataset</span><span class="tag">Beginner–intermediate to analyst workflow</span>
-</div></header>
-<main>
-<div class="layout">
-<aside>
-<h3>Your course progress</h3>
-<div><strong id="progressText">0 of 12 steps complete</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div>
-<div class="small">Progress is saved in this browser on this device.</div>
-<div class="nav" id="nav"></div>
-<div class="actions"><button class="copy" onclick="resetProgress()">Reset progress</button></div>
-</aside>
-<div class="content">
-<section class="card">
-<h2>Course mission</h2>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0">X</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold truncate">Day01 - Excel Next Section</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">12 Labs</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Practical Hands-on Lab • Formulas, Explanations, Capstone &amp; 100-pt Quiz</p>
+        </div>
+      </div>
+
+      <!-- Progress Pill + Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Progress</span>
+          <div class="w-28 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <span id="headerProgressText" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">0/12</span>
+        </div>
+
+        <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">Export Excel Bootcamp Result</span>
+        </button>
+
+        <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          ← Back
+        </a>
+        <a href="sql-bootcamp.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          Next Section →
+        </a>
+
+        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+    <!-- Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r lg:border-r-0 border-slate-200 dark:border-slate-800 p-4 lg:p-0 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+        <div>
+          <label for="searchInput" class="sr-only">Search steps or formulas</label>
+          <div class="relative">
+            <input id="searchInput" type="search" placeholder="Search formula, step, error..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Quick Jump Sections -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+          <a href="#dataset-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Dataset</a>
+          <a href="#capstone-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Capstone</a>
+          <a href="#quiz-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Quiz (100)</a>
+        </div>
+
+        <!-- Analyst Block Filter -->
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Course Schedule</p>
+          <div id="blockFilterNav" class="space-y-1"></div>
+        </div>
+
+        <!-- Reset Progress -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span id="quizScoreSidebar" class="text-xs font-medium text-slate-500 dark:text-slate-400">Quiz: Not taken</span>
+          <button id="resetProgressBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 space-y-8">
+      <!-- Hero / Overview Card -->
+      <section class="bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-8 border border-emerald-800/40 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+              <span>Analyst Workflow</span>
+              <span>•</span>
+              <span>265 Minutes</span>
+              <span>•</span>
+              <span>12 Guided Steps</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hands-On Labs: From Raw Data to Business Insights</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Modeled on step-by-step lab guides: every step merges a concise concept note, hands-on instructions, copy-paste formulas, expected outputs, common errors, watch-outs, and a completion toggle saved in your browser.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div id="statCompleted" class="text-xl font-extrabold text-emerald-400">0</div>
+              <div class="text-[11px] text-slate-400">Steps Done</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div id="statCapstone" class="text-xl font-extrabold text-sky-400">0/7</div>
+              <div class="text-[11px] text-slate-400">Capstone</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div id="statQuiz" class="text-xl font-extrabold text-amber-400">—</div>
+              <div class="text-[11px] text-slate-400">Quiz / 100</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Course Mission and Dataset -->
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4 text-sm">
+<h3 class="text-lg font-bold">Course mission</h3>
 <p>You are a junior analyst at a small online retailer. The manager has supplied transaction-level sales data and wants answers to five questions:</p>
-<ol><li>How much valid sales revenue did the business generate?</li><li>Which months and countries contributed most?</li><li>Which products performed best?</li><li>How many customers purchased, and how often did they return?</li><li>What should management investigate or do next?</li></ol>
-<div class="callout"><strong>Important:</strong> The source file contains cancellations, negative quantities, zero/negative prices, and missing customer IDs. These are not necessarily accidental errors. Your job is to identify and handle them transparently rather than deleting rows blindly.</div>
-<h3>Time plan</h3>
-<table><tr><th>Part</th><th>Time</th><th>Deliverable</th></tr>
+<ol class="list-decimal pl-5 space-y-1"><li>How much valid sales revenue did the business generate?</li><li>Which months and countries contributed most?</li><li>Which products performed best?</li><li>How many customers purchased, and how often did they return?</li><li>What should management investigate or do next?</li></ol>
+<div class="p-3 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30"><strong>Important:</strong> The source file contains cancellations, negative quantities, zero/negative prices, and missing customer IDs. These are not necessarily accidental errors. Your job is to identify and handle them transparently rather than deleting rows blindly.</div>
+<h3 class="font-bold">Time plan</h3>
+<div class="overflow-x-auto"><table class="excel-grid-table text-left"><tr><th>Part</th><th>Time</th><th>Deliverable</th></tr>
 <tr><td>1. Get the data and inspect it</td><td>25 min</td><td>Source table and data-quality notes</td></tr>
 <tr><td>2. Clean and prepare</td><td>55 min</td><td>Analysis-ready Excel table</td></tr>
 <tr><td>3. Formulas and business metrics</td><td>65 min</td><td>Calculated columns and KPI formulas</td></tr>
 <tr><td>4. PivotTable analysis</td><td>55 min</td><td>Country, month and product summaries</td></tr>
 <tr><td>5. Dashboard</td><td>65 min</td><td>Interactive management dashboard</td></tr>
 <tr><td>6. Business challenge and review</td><td>55 min</td><td>Findings and recommendations</td></tr>
-<tr><td><strong>Total</strong><td><strong>6 hours</strong></td><td></td></tr></table>
+<tr><td><strong>Total</strong><td><strong>6 hours</strong></td><td></td></tr></table></div>
 </section>
-
-<section class="card">
-<h2>Download the practice dataset</h2>
+<section id="dataset-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4 text-sm"><div id="datasetTableWrap" class="space-y-4">
+<h3 class="text-lg font-bold">Download the practice dataset</h3>
 <p>Use the official <strong>UCI Online Retail</strong> dataset. It contains 541,909 transaction records from a UK-based online retailer, covering December 2010 to December 2011. The downloadable workbook is approximately 22.6 MB and is licensed under CC BY 4.0.</p>
-<p><a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">Open UCI dataset page →</a></p>
-<ol><li>Open the UCI page and download <strong>Online Retail.xlsx</strong>.</li><li>Save a working copy as <strong>Excel_Bootcamp_YourName.xlsx</strong>.</li><li>Keep the original file unchanged as your backup.</li></ol>
-<div class="callout watch"><strong>Compatibility:</strong> This course is written for Excel 365. Most steps also work in Excel 2021. Power Query menu labels can vary slightly by version. The dataset is large, so allow time for Excel to load it.</div>
-</section>
+<p><a class="underline text-emerald-700 dark:text-emerald-400" href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener">Open UCI dataset page →</a></p>
+<ol class="list-decimal pl-5 space-y-1"><li>Open the UCI page and download <strong>Online Retail.xlsx</strong>.</li><li>Save a working copy as <strong>Excel_Bootcamp_YourName.xlsx</strong>.</li><li>Keep the original file unchanged as your backup.</li></ol>
+<div class="p-3 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30"><strong>Compatibility:</strong> This course is written for Excel 365. Most steps also work in Excel 2021. Power Query menu labels can vary slightly by version. The dataset is large, so allow time for Excel to load it.</div>
+</div></section>
 
-<div id="steps"></div>
-<section class="card">
-<h2>Final submission checklist</h2>
-<ul><li>Raw source data is retained on its own sheet.</li><li>Cleaned data is an Excel Table named <code>Retail</code>.</li><li>Calculated fields have clear names and consistent logic.</li><li>PivotTables reconcile to the underlying data.</li><li>Dashboard includes useful filters and clearly labelled KPIs.</li><li>At least three findings are supported by numbers.</li><li>Limitations and data-quality decisions are documented.</li></ul>
-<div class="callout success"><strong>Completion standard:</strong> You have completed the bootcamp when you can refresh the analysis, explain your data rules, and defend your business recommendations—not merely when the workbook looks attractive.</div>
-</section>
-</div></div></main>
-<footer>Excel Analyst Bootcamp · Public learning material · Dataset attribution: Chen, D. (2015), UCI Machine Learning Repository, Online Retail.</footer>
-<script>
-const steps = [
-{title:"Step 1 — Import and set up your workbook",time:"10 min",goal:"Create a safe, organized workbook and bring in the source data.",
-concept:"A reliable analysis starts with an untouched source and a separate working layer. Do not overwrite the original data. Excel Tables expand automatically when rows are added and make formulas easier to read.",
-tasks:["Open Online Retail.xlsx. Rename the source sheet to Raw_Data.","Create three blank sheets: Clean_Data, Analysis, and Dashboard.","Copy the source data into Clean_Data (or use the source sheet as your raw layer and load a cleaned query to a new sheet later).","Click inside the data and press Ctrl+T. Confirm My table has headers.","On Table Design, rename the table to Retail. Keep the original raw sheet unchanged."],
-output:"A workbook with Raw_Data, Clean_Data, Analysis and Dashboard sheets. The working dataset is an Excel Table named Retail.",
-watch:"Do not convert InvoiceNo, StockCode or CustomerID into numbers. They are identifiers, not quantities. Preserve leading zeros if present.",
-errors:"If Ctrl+T selects only part of the data, undo and select the complete data range first. If Excel reports duplicate headers, correct the header row before creating the Table.",
-check:"Confirm the Table Design tab appears when you click a data cell and the table name reads Retail."},
-{title:"Step 2 — Inspect the data before cleaning",time:"15 min",goal:"Understand the fields and identify quality issues before making changes.",
-concept:"Data profiling means checking row counts, blanks, unique values, ranges and suspicious records. A negative quantity can represent a return or cancellation; it is not automatically a typo.",
-tasks:["Read the eight source fields: InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID and Country.","Turn on filters if they are not already available. Inspect InvoiceNo values beginning with C.","Filter Quantity for values less than or equal to zero. Inspect UnitPrice values less than or equal to zero.","Filter CustomerID for blanks. Note that some transaction rows have no customer identifier.","Record the total row count and note the date range shown in InvoiceDate."],
-output:"Create a small Data Quality Notes section on the Analysis sheet. Record the number of source rows, date range, blank CustomerID presence, cancellation records and non-positive quantity/price records.",
-watch:"The UCI dataset has 541,909 rows. Do not expect every row to be a completed sale. Do not delete all negative values without understanding what they represent.",
-errors:"A filter may hide rows rather than delete them. Clear all filters before counting the full dataset. If dates appear as serial numbers, apply a date/time number format.",
-check:"You can explain what each field means and why cancellations, returns and missing customer IDs need different treatment."},
-{title:"Step 3 — Clean and transform with Power Query",time:"25 min",goal:"Build a repeatable cleaning process instead of manually editing hundreds of thousands of rows.",
-concept:"Power Query records transformation steps. When the source is replaced or updated, you can refresh the query and repeat the same cleaning operations.",
-tasks:["Select a cell in the source table. Choose Data → From Table/Range.","In Power Query, verify data types: InvoiceNo/Text; StockCode/Text; Description/Text; Quantity/Whole Number; InvoiceDate/Date-Time; UnitPrice/Decimal Number; CustomerID/Text; Country/Text.","Use Transform → Format → Trim on Description and Country. Optionally apply Clean to text columns.","Do not remove cancellation rows from the source query. Keep them available for audit and classification.","Choose Home → Close & Load To… and load the query as a table to Clean_Data. If you already have a Clean_Data table, load to a new worksheet first, then rename it."],
-output:"A refreshable query output with correct data types. Your source data remains unchanged.",
-watch:"CustomerID should be Text because it is an identifier. InvoiceDate must be Date/Time for month grouping. Preserve cancellation rows so your analysis can distinguish them.",
-errors:"If Close & Load To is unavailable, use Close & Load and move the resulting output to the intended sheet. If date conversion errors occur, check locale settings before changing the source values.",
-check:"Refresh the query once using Data → Refresh All. The output should reload without requiring you to repeat the transformations."},
-{title:"Step 4 — Create analysis-ready calculated columns",time:"20 min",goal:"Classify transaction rows and calculate valid sales revenue consistently.",
-concept:"A calculated column applies one business rule to every row. Here we will preserve all rows but assign zero sales revenue to cancellations and non-positive quantity/price rows. This is a teaching rule for sales analysis; returns should be examined separately.",
-tasks:["Click inside the loaded data table. Confirm or rename the table to Retail (Table Design → Table Name).","Add a column named TransactionType.","Add a column named SalesRevenue.","Add a column named MonthStart.","Add a column named CustomerRecordStatus."],
-formula1:"=IF(LEFT([@InvoiceNo],1)=\"C\",\"Cancellation\",\"Invoice\")",
-formula2:"=IF(AND(LEFT([@InvoiceNo],1)<>\"C\",[@Quantity]>0,[@UnitPrice]>0),[@Quantity]*[@UnitPrice],0)",
-formula3:"=DATE(YEAR([@InvoiceDate]),MONTH([@InvoiceDate]),1)",
-formula4:"=IF([@CustomerID]=\"\",\"Missing Customer ID\",\"Customer ID Available\")",
-output:"TransactionType labels cancellations; SalesRevenue calculates only positive non-cancellation line revenue; MonthStart returns the first day of each month; CustomerRecordStatus identifies missing IDs.",
-watch:"The formula assumes cancellation invoice numbers begin with C, as documented by UCI. The SalesRevenue rule excludes negative-quantity returns from sales revenue. Analyze returns separately rather than treating them as ordinary sales.",
-errors:"If formulas show #NAME?, check the column headers and table name. If your Excel uses semicolons as separators, replace formula commas with semicolons. If the formula does not fill down, ensure the data is an Excel Table.",
-check:"Filter TransactionType to Cancellation and confirm those rows have zero SalesRevenue. Filter positive invoice rows and verify SalesRevenue equals Quantity × UnitPrice."},
-{title:"Step 5 — Build core business KPIs with formulas",time:"25 min",goal:"Calculate headline metrics with SUMIFS, COUNTIFS and structured references.",
-concept:"Conditional aggregation lets you calculate metrics for a chosen category without manually filtering the dataset. SUMIFS adds values that meet multiple conditions; COUNTIFS counts rows meeting multiple conditions.",
-tasks:["On Analysis, create labels for Total Valid Revenue, Invoice Lines, Unique Customers, Countries and Average Line Value.","Use the formulas below. Format revenue as currency (£) and counts as whole numbers.","Add a country selector in B8 by typing United Kingdom for the first test. Use Data Validation → List later if desired.","Calculate revenue for the selected country."],
-formula1:"=SUM(Retail[SalesRevenue])",
-formula2:"=COUNTIFS(Retail[TransactionType],\"Invoice\",Retail[Quantity],\">0\",Retail[UnitPrice],\">0\")",
-formula3:"=COUNTA(UNIQUE(FILTER(Retail[CustomerID],Retail[CustomerID]<>\"\")))",
-formula4:"=COUNTA(UNIQUE(Retail[Country]))",
-formula5:"=IFERROR(AVERAGEIFS(Retail[SalesRevenue],Retail[SalesRevenue],\">0\"),0)",
-formula6:"=SUMIFS(Retail[SalesRevenue],Retail[Country],B8)",
-output:"A KPI area with valid sales revenue, qualifying invoice lines, distinct identified customers, number of countries and average positive line revenue. Country revenue responds to B8.",
-watch:"Unique customer count excludes blank CustomerID. Invoice Lines counts qualifying line records, not distinct invoices. Average Line Value is the average positive line revenue, not average order value.",
-errors:"UNIQUE and FILTER require Excel 365/2021. If unavailable, use a PivotTable with CustomerID in Rows and count distinct customers only if the Data Model option is available. Avoid using COUNTA on the raw CustomerID column because blanks and repeated customers distort the result.",
-check:"Change B8 to another country. The country revenue should change. Total Valid Revenue should remain unchanged."},
-{title:"Step 6 — Use XLOOKUP and IFERROR",time:"20 min",goal:"Retrieve information from a lookup table and handle missing matches.",
-concept:"XLOOKUP searches for a key and returns a corresponding value. In this dataset, StockCode can be used to retrieve a product description from a small product reference list. This is useful when combining transaction data with master data.",
-tasks:["Create a new sheet named Product_Lookup.","Copy StockCode and Description from the data into columns A and B; remove duplicates using Data → Remove Duplicates.","In D2, type a StockCode you copied from A2. In E2, retrieve its description.","Test a code that does not exist to see how your error-handling message works."],
-formula1:"=XLOOKUP(D2,A:A,B:B,\"Product not found\")",
-formula2:"=IFERROR(XLOOKUP(D2,A:A,B:B),\"Check product code\")",
-output:"Entering a valid StockCode returns its product description. An unknown code returns a readable message instead of an error.",
-watch:"Use an exact match. StockCode is an identifier, so keep it as text. A lookup table should have one row per unique StockCode.",
-errors:"#N/A means no match was found when no not-found value is supplied. Check for extra spaces, mismatched data types or a mistyped code.",
-check:"Test one known code and one deliberately invalid code. Confirm the output is correct in both cases."},
-{title:"Step 7 — Analyze performance with SUMIFS and dates",time:"20 min",goal:"Answer targeted questions about revenue by country and month.",
-concept:"SUMIFS can combine multiple criteria. Date criteria are safest when written as a start date inclusive and next-month start date exclusive. This avoids problems with time values inside InvoiceDate.",
-tasks:["On Analysis, create a small monthly summary with month-start dates in A15:A26. Use the first day of each month in the dataset period.","Calculate revenue for each month using the date boundaries below.","Create a country summary by listing several countries and using SUMIFS.","Sort the country summary by revenue from largest to smallest."],
-formula1:"=SUMIFS(Retail[SalesRevenue],Retail[InvoiceDate],\">=\"&A15,Retail[InvoiceDate],\"<\"&EDATE(A15,1))",
-formula2:"=SUMIFS(Retail[SalesRevenue],Retail[Country],D15)",
-output:"A monthly revenue table and a country revenue table. Format month labels as mmm yyyy and revenue as currency.",
-watch:"The date column contains date-time values. Using <= last day of month can accidentally exclude transactions later in the final day if the time portion is not handled correctly. The next-month exclusive boundary avoids that issue.",
-errors:"If all monthly results are zero, check that InvoiceDate is a real Excel date/time, not text. Check that MonthStart contains real dates, not month names typed as text.",
-check:"The sum of all monthly revenue should reconcile to Total Valid Revenue, provided your monthly list covers the full date range."},
-{title:"Step 8 — Build your first PivotTables",time:"25 min",goal:"Summarize a large transaction table without writing a formula for every grouping.",
-concept:"A PivotTable groups and aggregates data interactively. Use the pre-calculated SalesRevenue field so the business rule is consistent across every view.",
-tasks:["Click a cell in Retail and choose Insert → PivotTable → New Worksheet. Rename the sheet Pivot_Analysis.","Build Pivot 1: Country in Rows; SalesRevenue in Values. Sort largest to smallest.","Build Pivot 2: MonthStart in Rows; SalesRevenue in Values. Format as currency and group by month/year if using InvoiceDate instead.","Build Pivot 3: Description in Rows; SalesRevenue in Values. Sort descending and apply a Top 10 value filter.","Build Pivot 4: CustomerID in Rows; InvoiceNo in Values (Count). Filter out blank CustomerID."],
-output:"Four PivotTable views: revenue by country, month, product and customer purchase frequency.",
-watch:"If SalesRevenue appears as Count rather than Sum, its data type may be text or contain non-numeric values. Use Refresh after changing source data. Blank customer IDs should not be interpreted as one real customer.",
-errors:"If PivotTable fields are missing, check that the source is the full Retail Table. If the PivotTable does not update, right-click it and choose Refresh or use Data → Refresh All.",
-check:"Country PivotTable grand total should match Total Valid Revenue from Step 5. If it does not, inspect filters and the source range."},
-{title:"Step 9 — Add slicers and make analysis interactive",time:"15 min",goal:"Let a manager filter the report without editing formulas.",
-concept:"Slicers are visual filters for PivotTables. A slicer can control multiple PivotTables when they share the same PivotCache or Data Model.",
-tasks:["Select the country PivotTable. Choose PivotTable Analyze → Insert Slicer.","Add Country and TransactionType slicers if those fields are available.","Select a slicer → Report Connections (or PivotTable Connections) and connect it to the other PivotTables where possible.","Test selecting one country, clearing the filter, and selecting a different country."],
-output:"A report page where country selection filters connected PivotTables.",
-watch:"A slicer only controls PivotTables to which it is connected. If Report Connections is unavailable for a PivotTable, it may use a different cache/source.",
-errors:"If the slicer does not affect a chart, confirm the chart is a PivotChart tied to a connected PivotTable. Clear filters before taking final screenshots.",
-check:"Select a country and verify that every connected PivotTable changes consistently. Clear the filter and confirm totals return."},
-{title:"Step 10 — Build a management dashboard",time:"35 min",goal:"Turn analysis into a clear one-page report.",
-concept:"A dashboard should answer the manager's questions quickly. Put the most important KPIs first, then show trend and comparison charts. Avoid decorative visuals that do not support a decision.",
-tasks:["On Dashboard, create a title: Online Retail Performance Overview.","Add KPI cards linked to the Analysis sheet: Total Valid Revenue, Invoice Lines, Unique Customers and Countries.","Insert a line chart for monthly revenue.","Insert a horizontal bar chart for Top 10 countries or products.","Move or copy the slicers onto the dashboard. Align objects and use consistent number formats.","Add a small note describing the revenue rule: positive quantity, positive price, and non-cancellation invoice lines only."],
-output:"A single-page dashboard with four KPIs, a monthly trend, a ranked comparison and interactive filters.",
-watch:"Do not use a pie chart for many countries or products. Avoid 3-D charts. Make chart titles state the metric and grouping, e.g. Monthly Valid Sales Revenue.",
-errors:"If a chart is blank, check whether its PivotTable is filtered to no records. If KPI cards do not update with slicers, link them to PivotTable results or use GETPIVOTDATA rather than static typed values.",
-check:"Change a slicer selection. Verify the relevant charts and KPI values update. Make sure labels, units and date ranges are visible."},
-{title:"Step 11 — Business case: investigate the results",time:"30 min",goal:"Move from reporting numbers to explaining what they mean.",
-concept:"An analyst does not stop at the largest number. Compare performance over time, investigate unusual movements, and separate evidence from possible explanations. The dataset is historical and does not explain why customers behaved in a particular way.",
-tasks:["Identify the highest-revenue month and lowest-revenue month. Calculate the difference and percentage difference.","Identify the top five countries by valid revenue. Compare their share of total revenue.","Identify the top five products by revenue. Check whether the ranking changes when looking at quantity instead of revenue.","Use customer invoice counts to identify repeat purchasing patterns. State your definition of a repeat customer (for example, more than one distinct invoice).","Inspect cancellation and return records separately. Do not mix them into positive sales revenue without clearly defining a net-sales measure."],
-formula1:"=IFERROR((B16-B17)/B17,0)",
-formula2:"=IFERROR(CountryRevenue/TotalValidRevenue,0)",
-output:"Write at least three evidence-based findings and two recommendations. Each finding must include a number or comparison from your workbook.",
-watch:"Correlation is not causation. A high-revenue country does not automatically have the highest profit: the dataset does not contain cost or margin data. Do not claim profitability.",
-errors:"Do not compare months with different coverage without checking the date range. Do not describe line count as order count. Distinguish invoice lines, distinct invoices and customers.",
-check:"For every recommendation, ask: Which result supports it? What additional data would management need before acting?"},
-{title:"Step 12 — Final quality review and handover",time:"25 min",goal:"Make the workbook refreshable, understandable and ready for another person to use.",
-concept:"A good analyst workbook is reproducible. Another person should understand the source, transformation rules, metric definitions, and how to refresh the report.",
-tasks:["Use Data → Refresh All. Wait for all queries and PivotTables to finish.","Check that the monthly revenue total reconciles to Total Valid Revenue.","Check that the country PivotTable grand total reconciles to the same figure when no slicer filters are applied.","Add a Notes sheet documenting the source URL, attribution, date range, treatment of cancellations/returns, missing CustomerID and KPI definitions.","Save the workbook. Reopen it and test Refresh All and the slicers."],
-output:"A saved Excel analysis workbook with documented assumptions, refreshable data and a working dashboard.",
-watch:"If the source file is moved, the Power Query source path may break. Keep the source file in a stable folder or update the query source path.",
-errors:"If refresh fails, open Data → Queries & Connections, inspect the error and confirm the source file path. If PivotTables show old values, refresh them after the query completes.",
-check:"You can hand the workbook to another analyst and explain where the data came from, how SalesRevenue is defined, how to refresh, and what the main findings mean."}
-];
-const nav=document.getElementById('nav'), root=document.getElementById('steps');
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function code(s){return `<pre>${esc(s)} <button class="copy" style="float:right;margin-top:5px" onclick="copyText(this)">Copy formula</button></pre>`}
-function render(){
- steps.forEach((s,i)=>{
-  const id='step'+(i+1);
-  nav.insertAdjacentHTML('beforeend',`<button onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.title.replace(/^Step \\d+ — /,'')}</button>`);
-  let tasks='<ol>'+s.tasks.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>';
-  let formulas=(s.formula1?'<h3>Copy-ready formula(s)</h3>':'')+[s.formula1,s.formula2,s.formula3,s.formula4,s.formula5,s.formula6].filter(Boolean).map(code).join('');
-  root.insertAdjacentHTML('beforeend',`<article class="step" id="${id}"><div class="stephead"><div class="num">${i+1}</div><div><h2>${s.title}</h2><div class="small">${s.time} · Hands-on lab</div></div></div>
-  <h3>Learning objective</h3><p>${s.goal}</p><h3>Concept</h3><p>${s.concept}</p><h3>Hands-on instructions</h3>${tasks}${formulas}
-  <div class="callout success"><strong>Expected result</strong><br>${s.output}</div>
-  <div class="callout watch"><strong>Watch out</strong><br>${s.watch}</div>
-  <div class="callout error"><strong>Common errors and fixes</strong><br>${s.errors}</div>
-  <div class="callout"><strong>Self-check</strong><br>${s.check}</div>
-  <div class="actions"><button class="done" id="done${i}" onclick="toggleDone(${i})">I finished this step</button><span class="small" id="status${i}">Not completed</span></div></article>`);
- });
- update();
-}
-function getDone(){try{return JSON.parse(localStorage.getItem('excelBootcampDone')||'[]')}catch(e){return []}}
-function toggleDone(i){let d=getDone();d.includes(i)?d=d.filter(x=>x!==i):d.push(i);localStorage.setItem('excelBootcampDone',JSON.stringify(d));update()}
-function update(){let d=getDone();document.getElementById('progressText').textContent=`${d.length} of ${steps.length} steps complete`;document.getElementById('progressBar').style.width=(d.length/steps.length*100)+'%';steps.forEach((s,i)=>{let b=document.getElementById('done'+i);if(b){b.classList.toggle('completed',d.includes(i));b.textContent=d.includes(i)?'✓ Completed — click to undo':'I finished this step';document.getElementById('status'+i).textContent=d.includes(i)?'Completed':'Not completed';}});[...nav.children].forEach((b,i)=>b.classList.toggle('active',getDone().includes(i)))}
-function resetProgress(){if(confirm('Reset all course progress on this browser?')){localStorage.removeItem('excelBootcampDone');update()}}
-function copyText(btn){let pre=btn.parentElement;let text=pre.innerText.replace('Copy formula','').trim();navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy formula',1200)}).catch(()=>alert('Select and copy the formula manually.'))}
-render();
-</script>
-</body></html>
+      <!-- Block Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="blockChips" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="expandAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Expand All</button>
+          <button id="collapseAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- 12 Guided Practice Steps Container -->
+      <div id="stepsContainer" class="space-y-8"></div>
+
+      <!-- Capstone Sales-Summary Project Section -->
+      <section id="capstone-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Final Deliverable</span>
+            <h3 class="text-xl font-extrabold">Capstone: Online Retail Analysis Workbook</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Verify all 7 deliverables in this list before exporting your bootcamp results.</p>
+          </div>
+          <span id="capstoneBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-300 self-start">0 / 7 Complete</span>
+        </div>
+        <div id="capstoneList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 100-Point Final Quiz Section -->
+      <section id="quiz-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Certification Check</span>
+            <h3 class="text-xl font-extrabold">Final Quiz (100 Points • 10 × 10 pts)</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Covers data profiling, Power Query, KPIs, lookups, PivotTables, slicers, dashboards and business findings.</p>
+          </div>
+          <div id="quizResultBanner" class="hidden px-4 py-2 rounded-2xl text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"></div>
+        </div>
+
+        <form id="quizForm" class="space-y-5"></form>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="gradeQuizBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition">Grade Quiz (100 pts)</button>
+          <button type="button" id="clearQuizBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Clear Answers</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAMPLE PUBLIC-STYLE RETAIL/WHOLESALE SALES DATASET (24 ROWS)
+    // =========================================================================
+    const SALES_DATA = [];
+    const SALES_HEADERS = [];
+    const BLOCKS = [{"id": 1, "title": "Block 1 (25 min)", "subtitle": "Get the data and inspect it"}, {"id": 2, "title": "Block 2 (45 min)", "subtitle": "Clean and prepare"}, {"id": 3, "title": "Block 3 (65 min)", "subtitle": "Formulas and business metrics"}, {"id": 4, "title": "Block 4 (40 min)", "subtitle": "PivotTable analysis"}, {"id": 5, "title": "Block 5 (35 min)", "subtitle": "Dashboard"}, {"id": 6, "title": "Block 6 (55 min)", "subtitle": "Business challenge and review"}];
+    const STEPS = [{"id": 1, "block": 1, "mins": 10, "title": "Import and set up your workbook", "concept": "<strong>Learning objective:<\/strong> Create a safe, organized workbook and bring in the source data.<br><strong>Concept:<\/strong> A reliable analysis starts with an untouched source and a separate working layer. Do not overwrite the original data. Excel Tables expand automatically when rows are added and make formulas easier to read.", "formulas": [], "formula": "", "tasks": ["Open Online Retail.xlsx. Rename the source sheet to Raw_Data.", "Create three blank sheets: Clean_Data, Analysis, and Dashboard.", "Copy the source data into Clean_Data (or use the source sheet as your raw layer and load a cleaned query to a new sheet later).", "Click inside the data and press Ctrl+T. Confirm My table has headers.", "On Table Design, rename the table to Retail. Keep the original raw sheet unchanged."], "expected": "A workbook with Raw_Data, Clean_Data, Analysis and Dashboard sheets. The working dataset is an Excel Table named Retail.", "errors": "If Ctrl+T selects only part of the data, undo and select the complete data range first. If Excel reports duplicate headers, correct the header row before creating the Table.", "watchOut": "Do not convert InvoiceNo, StockCode or CustomerID into numbers. They are identifiers, not quantities. Preserve leading zeros if present.", "youShouldSee": "Confirm the Table Design tab appears when you click a data cell and the table name reads Retail."}, {"id": 2, "block": 1, "mins": 15, "title": "Inspect the data before cleaning", "concept": "<strong>Learning objective:<\/strong> Understand the fields and identify quality issues before making changes.<br><strong>Concept:<\/strong> Data profiling means checking row counts, blanks, unique values, ranges and suspicious records. A negative quantity can represent a return or cancellation; it is not automatically a typo.", "formulas": [], "formula": "", "tasks": ["Read the eight source fields: InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID and Country.", "Turn on filters if they are not already available. Inspect InvoiceNo values beginning with C.", "Filter Quantity for values less than or equal to zero. Inspect UnitPrice values less than or equal to zero.", "Filter CustomerID for blanks. Note that some transaction rows have no customer identifier.", "Record the total row count and note the date range shown in InvoiceDate."], "expected": "Create a small Data Quality Notes section on the Analysis sheet. Record the number of source rows, date range, blank CustomerID presence, cancellation records and non-positive quantity/price records.", "errors": "A filter may hide rows rather than delete them. Clear all filters before counting the full dataset. If dates appear as serial numbers, apply a date/time number format.", "watchOut": "The UCI dataset has 541,909 rows. Do not expect every row to be a completed sale. Do not delete all negative values without understanding what they represent.", "youShouldSee": "You can explain what each field means and why cancellations, returns and missing customer IDs need different treatment."}, {"id": 3, "block": 2, "mins": 25, "title": "Clean and transform with Power Query", "concept": "<strong>Learning objective:<\/strong> Build a repeatable cleaning process instead of manually editing hundreds of thousands of rows.<br><strong>Concept:<\/strong> Power Query records transformation steps. When the source is replaced or updated, you can refresh the query and repeat the same cleaning operations.", "formulas": [], "formula": "", "tasks": ["Select a cell in the source table. Choose Data → From Table/Range.", "In Power Query, verify data types: InvoiceNo/Text; StockCode/Text; Description/Text; Quantity/Whole Number; InvoiceDate/Date-Time; UnitPrice/Decimal Number; CustomerID/Text; Country/Text.", "Use Transform → Format → Trim on Description and Country. Optionally apply Clean to text columns.", "Do not remove cancellation rows from the source query. Keep them available for audit and classification.", "Choose Home → Close &amp; Load To… and load the query as a table to Clean_Data. If you already have a Clean_Data table, load to a new worksheet first, then rename it."], "expected": "A refreshable query output with correct data types. Your source data remains unchanged.", "errors": "If Close &amp; Load To is unavailable, use Close &amp; Load and move the resulting output to the intended sheet. If date conversion errors occur, check locale settings before changing the source values.", "watchOut": "CustomerID should be Text because it is an identifier. InvoiceDate must be Date/Time for month grouping. Preserve cancellation rows so your analysis can distinguish them.", "youShouldSee": "Refresh the query once using Data → Refresh All. The output should reload without requiring you to repeat the transformations."}, {"id": 4, "block": 2, "mins": 20, "title": "Create analysis-ready calculated columns", "concept": "<strong>Learning objective:<\/strong> Classify transaction rows and calculate valid sales revenue consistently.<br><strong>Concept:<\/strong> A calculated column applies one business rule to every row. Here we will preserve all rows but assign zero sales revenue to cancellations and non-positive quantity/price rows. This is a teaching rule for sales analysis; returns should be examined separately.", "formulas": ["=IF(LEFT([@InvoiceNo],1)=\"C\",\"Cancellation\",\"Invoice\")", "=IF(AND(LEFT([@InvoiceNo],1)<>\"C\",[@Quantity]>0,[@UnitPrice]>0),[@Quantity]*[@UnitPrice],0)", "=DATE(YEAR([@InvoiceDate]),MONTH([@InvoiceDate]),1)", "=IF([@CustomerID]=\"\",\"Missing Customer ID\",\"Customer ID Available\")"], "formula": "=IF(LEFT([@InvoiceNo],1)=\"C\",\"Cancellation\",\"Invoice\")\n=IF(AND(LEFT([@InvoiceNo],1)<>\"C\",[@Quantity]>0,[@UnitPrice]>0),[@Quantity]*[@UnitPrice],0)\n=DATE(YEAR([@InvoiceDate]),MONTH([@InvoiceDate]),1)\n=IF([@CustomerID]=\"\",\"Missing Customer ID\",\"Customer ID Available\")", "tasks": ["Click inside the loaded data table. Confirm or rename the table to Retail (Table Design → Table Name).", "Add a column named TransactionType.", "Add a column named SalesRevenue.", "Add a column named MonthStart.", "Add a column named CustomerRecordStatus."], "expected": "TransactionType labels cancellations; SalesRevenue calculates only positive non-cancellation line revenue; MonthStart returns the first day of each month; CustomerRecordStatus identifies missing IDs.", "errors": "If formulas show #NAME?, check the column headers and table name. If your Excel uses semicolons as separators, replace formula commas with semicolons. If the formula does not fill down, ensure the data is an Excel Table.", "watchOut": "The formula assumes cancellation invoice numbers begin with C, as documented by UCI. The SalesRevenue rule excludes negative-quantity returns from sales revenue. Analyze returns separately rather than treating them as ordinary sales.", "youShouldSee": "Filter TransactionType to Cancellation and confirm those rows have zero SalesRevenue. Filter positive invoice rows and verify SalesRevenue equals Quantity × UnitPrice."}, {"id": 5, "block": 3, "mins": 25, "title": "Build core business KPIs with formulas", "concept": "<strong>Learning objective:<\/strong> Calculate headline metrics with SUMIFS, COUNTIFS and structured references.<br><strong>Concept:<\/strong> Conditional aggregation lets you calculate metrics for a chosen category without manually filtering the dataset. SUMIFS adds values that meet multiple conditions; COUNTIFS counts rows meeting multiple conditions.", "formulas": ["=SUM(Retail[SalesRevenue])", "=COUNTIFS(Retail[TransactionType],\"Invoice\",Retail[Quantity],\">0\",Retail[UnitPrice],\">0\")", "=COUNTA(UNIQUE(FILTER(Retail[CustomerID],Retail[CustomerID]<>\"\")))", "=COUNTA(UNIQUE(Retail[Country]))", "=IFERROR(AVERAGEIFS(Retail[SalesRevenue],Retail[SalesRevenue],\">0\"),0)", "=SUMIFS(Retail[SalesRevenue],Retail[Country],B8)"], "formula": "=SUM(Retail[SalesRevenue])\n=COUNTIFS(Retail[TransactionType],\"Invoice\",Retail[Quantity],\">0\",Retail[UnitPrice],\">0\")\n=COUNTA(UNIQUE(FILTER(Retail[CustomerID],Retail[CustomerID]<>\"\")))\n=COUNTA(UNIQUE(Retail[Country]))\n=IFERROR(AVERAGEIFS(Retail[SalesRevenue],Retail[SalesRevenue],\">0\"),0)\n=SUMIFS(Retail[SalesRevenue],Retail[Country],B8)", "tasks": ["On Analysis, create labels for Total Valid Revenue, Invoice Lines, Unique Customers, Countries and Average Line Value.", "Use the formulas below. Format revenue as currency (£) and counts as whole numbers.", "Add a country selector in B8 by typing United Kingdom for the first test. Use Data Validation → List later if desired.", "Calculate revenue for the selected country."], "expected": "A KPI area with valid sales revenue, qualifying invoice lines, distinct identified customers, number of countries and average positive line revenue. Country revenue responds to B8.", "errors": "UNIQUE and FILTER require Excel 365/2021. If unavailable, use a PivotTable with CustomerID in Rows and count distinct customers only if the Data Model option is available. Avoid using COUNTA on the raw CustomerID column because blanks and repeated customers distort the result.", "watchOut": "Unique customer count excludes blank CustomerID. Invoice Lines counts qualifying line records, not distinct invoices. Average Line Value is the average positive line revenue, not average order value.", "youShouldSee": "Change B8 to another country. The country revenue should change. Total Valid Revenue should remain unchanged."}, {"id": 6, "block": 3, "mins": 20, "title": "Use XLOOKUP and IFERROR", "concept": "<strong>Learning objective:<\/strong> Retrieve information from a lookup table and handle missing matches.<br><strong>Concept:<\/strong> XLOOKUP searches for a key and returns a corresponding value. In this dataset, StockCode can be used to retrieve a product description from a small product reference list. This is useful when combining transaction data with master data.", "formulas": ["=XLOOKUP(D2,A:A,B:B,\"Product not found\")", "=IFERROR(XLOOKUP(D2,A:A,B:B),\"Check product code\")"], "formula": "=XLOOKUP(D2,A:A,B:B,\"Product not found\")\n=IFERROR(XLOOKUP(D2,A:A,B:B),\"Check product code\")", "tasks": ["Create a new sheet named Product_Lookup.", "Copy StockCode and Description from the data into columns A and B; remove duplicates using Data → Remove Duplicates.", "In D2, type a StockCode you copied from A2. In E2, retrieve its description.", "Test a code that does not exist to see how your error-handling message works."], "expected": "Entering a valid StockCode returns its product description. An unknown code returns a readable message instead of an error.", "errors": "#N/A means no match was found when no not-found value is supplied. Check for extra spaces, mismatched data types or a mistyped code.", "watchOut": "Use an exact match. StockCode is an identifier, so keep it as text. A lookup table should have one row per unique StockCode.", "youShouldSee": "Test one known code and one deliberately invalid code. Confirm the output is correct in both cases."}, {"id": 7, "block": 3, "mins": 20, "title": "Analyze performance with SUMIFS and dates", "concept": "<strong>Learning objective:<\/strong> Answer targeted questions about revenue by country and month.<br><strong>Concept:<\/strong> SUMIFS can combine multiple criteria. Date criteria are safest when written as a start date inclusive and next-month start date exclusive. This avoids problems with time values inside InvoiceDate.", "formulas": ["=SUMIFS(Retail[SalesRevenue],Retail[InvoiceDate],\">=\"&A15,Retail[InvoiceDate],\"<\"&EDATE(A15,1))", "=SUMIFS(Retail[SalesRevenue],Retail[Country],D15)"], "formula": "=SUMIFS(Retail[SalesRevenue],Retail[InvoiceDate],\">=\"&A15,Retail[InvoiceDate],\"<\"&EDATE(A15,1))\n=SUMIFS(Retail[SalesRevenue],Retail[Country],D15)", "tasks": ["On Analysis, create a small monthly summary with month-start dates in A15:A26. Use the first day of each month in the dataset period.", "Calculate revenue for each month using the date boundaries below.", "Create a country summary by listing several countries and using SUMIFS.", "Sort the country summary by revenue from largest to smallest."], "expected": "A monthly revenue table and a country revenue table. Format month labels as mmm yyyy and revenue as currency.", "errors": "If all monthly results are zero, check that InvoiceDate is a real Excel date/time, not text. Check that MonthStart contains real dates, not month names typed as text.", "watchOut": "The date column contains date-time values. Using &lt;= last day of month can accidentally exclude transactions later in the final day if the time portion is not handled correctly. The next-month exclusive boundary avoids that issue.", "youShouldSee": "The sum of all monthly revenue should reconcile to Total Valid Revenue, provided your monthly list covers the full date range."}, {"id": 8, "block": 4, "mins": 25, "title": "Build your first PivotTables", "concept": "<strong>Learning objective:<\/strong> Summarize a large transaction table without writing a formula for every grouping.<br><strong>Concept:<\/strong> A PivotTable groups and aggregates data interactively. Use the pre-calculated SalesRevenue field so the business rule is consistent across every view.", "formulas": [], "formula": "", "tasks": ["Click a cell in Retail and choose Insert → PivotTable → New Worksheet. Rename the sheet Pivot_Analysis.", "Build Pivot 1: Country in Rows; SalesRevenue in Values. Sort largest to smallest.", "Build Pivot 2: MonthStart in Rows; SalesRevenue in Values. Format as currency and group by month/year if using InvoiceDate instead.", "Build Pivot 3: Description in Rows; SalesRevenue in Values. Sort descending and apply a Top 10 value filter.", "Build Pivot 4: CustomerID in Rows; InvoiceNo in Values (Count). Filter out blank CustomerID."], "expected": "Four PivotTable views: revenue by country, month, product and customer purchase frequency.", "errors": "If PivotTable fields are missing, check that the source is the full Retail Table. If the PivotTable does not update, right-click it and choose Refresh or use Data → Refresh All.", "watchOut": "If SalesRevenue appears as Count rather than Sum, its data type may be text or contain non-numeric values. Use Refresh after changing source data. Blank customer IDs should not be interpreted as one real customer.", "youShouldSee": "Country PivotTable grand total should match Total Valid Revenue from Step 5. If it does not, inspect filters and the source range."}, {"id": 9, "block": 4, "mins": 15, "title": "Add slicers and make analysis interactive", "concept": "<strong>Learning objective:<\/strong> Let a manager filter the report without editing formulas.<br><strong>Concept:<\/strong> Slicers are visual filters for PivotTables. A slicer can control multiple PivotTables when they share the same PivotCache or Data Model.", "formulas": [], "formula": "", "tasks": ["Select the country PivotTable. Choose PivotTable Analyze → Insert Slicer.", "Add Country and TransactionType slicers if those fields are available.", "Select a slicer → Report Connections (or PivotTable Connections) and connect it to the other PivotTables where possible.", "Test selecting one country, clearing the filter, and selecting a different country."], "expected": "A report page where country selection filters connected PivotTables.", "errors": "If the slicer does not affect a chart, confirm the chart is a PivotChart tied to a connected PivotTable. Clear filters before taking final screenshots.", "watchOut": "A slicer only controls PivotTables to which it is connected. If Report Connections is unavailable for a PivotTable, it may use a different cache/source.", "youShouldSee": "Select a country and verify that every connected PivotTable changes consistently. Clear the filter and confirm totals return."}, {"id": 10, "block": 5, "mins": 35, "title": "Build a management dashboard", "concept": "<strong>Learning objective:<\/strong> Turn analysis into a clear one-page report.<br><strong>Concept:<\/strong> A dashboard should answer the manager's questions quickly. Put the most important KPIs first, then show trend and comparison charts. Avoid decorative visuals that do not support a decision.", "formulas": [], "formula": "", "tasks": ["On Dashboard, create a title: Online Retail Performance Overview.", "Add KPI cards linked to the Analysis sheet: Total Valid Revenue, Invoice Lines, Unique Customers and Countries.", "Insert a line chart for monthly revenue.", "Insert a horizontal bar chart for Top 10 countries or products.", "Move or copy the slicers onto the dashboard. Align objects and use consistent number formats.", "Add a small note describing the revenue rule: positive quantity, positive price, and non-cancellation invoice lines only."], "expected": "A single-page dashboard with four KPIs, a monthly trend, a ranked comparison and interactive filters.", "errors": "If a chart is blank, check whether its PivotTable is filtered to no records. If KPI cards do not update with slicers, link them to PivotTable results or use GETPIVOTDATA rather than static typed values.", "watchOut": "Do not use a pie chart for many countries or products. Avoid 3-D charts. Make chart titles state the metric and grouping, e.g. Monthly Valid Sales Revenue.", "youShouldSee": "Change a slicer selection. Verify the relevant charts and KPI values update. Make sure labels, units and date ranges are visible."}, {"id": 11, "block": 6, "mins": 30, "title": "Business case: investigate the results", "concept": "<strong>Learning objective:<\/strong> Move from reporting numbers to explaining what they mean.<br><strong>Concept:<\/strong> An analyst does not stop at the largest number. Compare performance over time, investigate unusual movements, and separate evidence from possible explanations. The dataset is historical and does not explain why customers behaved in a particular way.", "formulas": ["=IFERROR((B16-B17)/B17,0)", "=IFERROR(CountryRevenue/TotalValidRevenue,0)"], "formula": "=IFERROR((B16-B17)/B17,0)\n=IFERROR(CountryRevenue/TotalValidRevenue,0)", "tasks": ["Identify the highest-revenue month and lowest-revenue month. Calculate the difference and percentage difference.", "Identify the top five countries by valid revenue. Compare their share of total revenue.", "Identify the top five products by revenue. Check whether the ranking changes when looking at quantity instead of revenue.", "Use customer invoice counts to identify repeat purchasing patterns. State your definition of a repeat customer (for example, more than one distinct invoice).", "Inspect cancellation and return records separately. Do not mix them into positive sales revenue without clearly defining a net-sales measure."], "expected": "Write at least three evidence-based findings and two recommendations. Each finding must include a number or comparison from your workbook.", "errors": "Do not compare months with different coverage without checking the date range. Do not describe line count as order count. Distinguish invoice lines, distinct invoices and customers.", "watchOut": "Correlation is not causation. A high-revenue country does not automatically have the highest profit: the dataset does not contain cost or margin data. Do not claim profitability.", "youShouldSee": "For every recommendation, ask: Which result supports it? What additional data would management need before acting?"}, {"id": 12, "block": 6, "mins": 25, "title": "Final quality review and handover", "concept": "<strong>Learning objective:<\/strong> Make the workbook refreshable, understandable and ready for another person to use.<br><strong>Concept:<\/strong> A good analyst workbook is reproducible. Another person should understand the source, transformation rules, metric definitions, and how to refresh the report.", "formulas": [], "formula": "", "tasks": ["Use Data → Refresh All. Wait for all queries and PivotTables to finish.", "Check that the monthly revenue total reconciles to Total Valid Revenue.", "Check that the country PivotTable grand total reconciles to the same figure when no slicer filters are applied.", "Add a Notes sheet documenting the source URL, attribution, date range, treatment of cancellations/returns, missing CustomerID and KPI definitions.", "Save the workbook. Reopen it and test Refresh All and the slicers."], "expected": "A saved Excel analysis workbook with documented assumptions, refreshable data and a working dashboard.", "errors": "If refresh fails, open Data → Queries &amp; Connections, inspect the error and confirm the source file path. If PivotTables show old values, refresh them after the query completes.", "watchOut": "If the source file is moved, the Power Query source path may break. Keep the source file in a stable folder or update the query source path.", "youShouldSee": "You can hand the workbook to another analyst and explain where the data came from, how SalesRevenue is defined, how to refresh, and what the main findings mean."}];
+    const CAPSTONE_ITEMS = ["Raw source data is retained on its own sheet.", "Cleaned data is an Excel Table named Retail.", "Calculated fields have clear names and consistent logic.", "PivotTables reconcile to the underlying data.", "Dashboard includes useful filters and clearly labelled KPIs.", "At least three findings are supported by numbers.", "Limitations and data-quality decisions are documented."];
+    const QUIZ_QUESTIONS = [{"id": "q1", "q": "What should you do with the original source data?", "opts": ["Overwrite it", "Keep it unchanged", "Delete blank rows", "Sort and save over it"], "ans": 1, "topic": "Setup"}, {"id": "q2", "q": "What does an InvoiceNo starting with C mean?", "opts": ["A cancellation", "A customer", "A country", "A cash sale"], "ans": 0, "topic": "Profiling"}, {"id": "q3", "q": "Why use Power Query for cleaning?", "opts": ["It deletes the source", "It draws charts", "It locks the file", "Its steps repeat on refresh"], "ans": 3, "topic": "Power Query"}, {"id": "q4", "q": "Which SalesRevenue do cancellation rows get?", "opts": ["Quantity × UnitPrice", "A blank error", "0", "UnitPrice"], "ans": 2, "topic": "Columns"}, {"id": "q5", "q": "Which function adds values meeting several conditions?", "opts": ["COUNTIFS", "SUMIFS", "SUM", "AVERAGE"], "ans": 1, "topic": "KPIs"}, {"id": "q6", "q": "What does XLOOKUP return for a missing code with a fallback set?", "opts": ["The fallback text", "#REF!", "Zero", "The first row"], "ans": 0, "topic": "Lookup"}, {"id": "q7", "q": "What is the safest upper boundary for a month?", "opts": ["On day 30", "On day 28", "The month name", "Before the next month starts"], "ans": 3, "topic": "Dates"}, {"id": "q8", "q": "What updates a PivotTable after data changes?", "opts": ["Freeze Panes", "Spell check", "Refresh", "Protect Sheet"], "ans": 2, "topic": "PivotTables"}, {"id": "q9", "q": "What links one slicer to several PivotTables?", "opts": ["Data Validation", "Report Connections", "Text to Columns", "Goal Seek"], "ans": 1, "topic": "Slicers"}, {"id": "q10", "q": "Can this dataset show profit by country?", "opts": ["No, it has no cost data", "Yes, from revenue", "Yes, from quantity", "Only for the UK"], "ans": 0, "topic": "Analysis"}];
+    const STORAGE_KEY = "excel_next_section_v1";
+    const defaultState = {
+      completedSteps: {},     // { [stepId]: isoTimestamp }
+      capstone: {},           // { [index]: boolean }
+      quizAnswers: {},        // { [qid]: optionIndex }
+      quizScore: null,
+      activeBlock: "all",
+      search: "",
+      dark: false,
+      datasetVisible: true,
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast("Could not save progress to localStorage.", "warn");
+      }
+    }
+
+    function showToast(msg, type = "ok") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const palette = type === "warn"
+        ? "bg-amber-900 text-amber-100 border-amber-700"
+        : "bg-slate-900 text-white border-emerald-500/40 dark:bg-slate-800";
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-lg ${palette}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.2s"; setTimeout(() => el.remove(), 220); }, 2200);
+    }
+
+    function copyText(text, label = "Copied") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} to clipboard.`);
+      } catch {
+        showToast("Copy failed — select manually.", "warn");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", !!state.dark);
+    }
+
+    function renderDataset() {
+      const thead = document.getElementById("datasetThead");
+      const tbody = document.getElementById("datasetTbody");
+      const wrap = document.getElementById("datasetTableWrap");
+      wrap.classList.toggle("hidden", !state.datasetVisible);
+
+      thead.innerHTML = `<tr>${SALES_HEADERS.map(h => `<th class="px-3 py-2 text-slate-700 dark:text-slate-200">${h}</th>`).join("")}</tr>`;
+      tbody.innerHTML = SALES_DATA.map(row => `
+        <tr class="hover:bg-emerald-50/70 dark:hover:bg-emerald-950/20">
+          ${row.map((cell, idx) => {
+            const cls = idx === 11
+              ? (cell === "Completed" ? "text-emerald-700 dark:text-emerald-400 font-semibold" : cell === "Refunded" ? "text-rose-600 dark:text-rose-400 font-semibold" : "text-amber-600 dark:text-amber-400 font-semibold")
+              : "";
+            return `<td class="px-3 py-1.5 ${cls}">${cell}</td>`;
+          }).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderBlockFilters() {
+      const nav = document.getElementById("blockFilterNav");
+      const chips = document.getElementById("blockChips");
+
+      const allItem = { id: "all", title: "All 6 Hours", subtitle: "12 Steps" };
+      const items = [allItem, ...BLOCKS];
+
+      nav.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        const count = item.id === "all"
+          ? STEPS.length
+          : STEPS.filter(s => s.block === item.id).length;
+        const done = item.id === "all"
+          ? Object.keys(state.completedSteps).length
+          : STEPS.filter(s => s.block === item.id && state.completedSteps[s.id]).length;
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${
+            active
+              ? "bg-emerald-600 text-white font-semibold shadow-sm"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate">${item.title}</span>
+            <span class="font-mono text-[11px] opacity-90">${done}/${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      chips.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+            active
+              ? "bg-emerald-600 text-white border-emerald-600"
+              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-500"
+          }">${item.title}</button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".block-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeBlock = btn.dataset.block === "all" ? "all" : Number(btn.dataset.block);
+          saveState();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+    }
+
+    function renderGridPreview(grid) {
+      const headCells = grid.headers.map(h => `<th class="bg-slate-200/80 dark:bg-slate-800 text-center w-12 font-bold">${h}</th>`).join("");
+      const bodyRows = grid.rows.map((row, rIdx) => {
+        const cells = row.map((val, cIdx) => {
+          const isHi = grid.highlight && grid.highlight[0] === rIdx && grid.highlight[1] === cIdx;
+          const cls = isHi
+            ? "bg-emerald-100 dark:bg-emerald-900/60 ring-2 ring-inset ring-emerald-500 font-semibold text-emerald-950 dark:text-emerald-200"
+            : "bg-white dark:bg-slate-900/70";
+          return `<td class="${cls}">${val}</td>`;
+        }).join("");
+        return `<tr><td class="bg-slate-100 dark:bg-slate-800/70 text-slate-400 text-center font-semibold w-8">${rIdx + 1}</td>${cells}</tr>`;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-950">
+          <div class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span>Sheet1 — Mock Excel Preview</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-semibold">Target Highlighted</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="excel-grid-table">
+              <thead><tr><th class="bg-slate-200/80 dark:bg-slate-800 w-8"></th>${headCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSteps() {
+      const container = document.getElementById("stepsContainer");
+      const q = (state.search || "").trim().toLowerCase();
+
+      const filtered = STEPS.filter(s => {
+        const blockMatch = state.activeBlock === "all" || s.block === state.activeBlock;
+        if (!blockMatch) return false;
+        if (!q) return true;
+        return (
+          String(s.id).includes(q) ||
+          s.title.toLowerCase().includes(q) ||
+          s.concept.toLowerCase().includes(q) ||
+          s.formula.toLowerCase().includes(q) ||
+          String(s.errors).toLowerCase().includes(q)
+        );
+      });
+
+      const blocksToRender = state.activeBlock === "all"
+        ? BLOCKS
+        : BLOCKS.filter(b => b.id === state.activeBlock);
+
+      const html = blocksToRender.map(block => {
+        const blockSteps = filtered.filter(s => s.block === block.id);
+        if (!blockSteps.length) return "";
+
+        const cards = blockSteps.map(step => {
+          const done = !!state.completedSteps[step.id];
+          return `
+            <article id="step-${step.id}" class="step-card rounded-3xl border ${
+              done
+                ? "border-emerald-500/60 bg-white dark:bg-slate-900 ring-1 ring-emerald-500/20"
+                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+            } p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${
+                    done
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                  }">Step ${step.id}</span>
+                  <div>
+                    <h4 class="text-base sm:text-lg font-bold leading-snug">${step.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">~${step.mins} min • ${block.title}</p>
+                  </div>
+                </div>
+
+                <button type="button" data-step-toggle="${step.id}" class="step-toggle-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 ${
+                  done
+                    ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950 border border-slate-200 dark:border-slate-700"
+                }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>${done ? "Finished" : "I finished this step"}</span>
+                </button>
+              </div>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${step.concept}</p>
+
+              ${step.formulas.map(f => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950 text-emerald-300 border border-slate-800">
+                <code class="font-mono text-xs sm:text-sm break-all min-w-0">${escapeHtml(f)}</code>
+                <button type="button" data-copy="${escapeAttr(f)}" class="copy-formula-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shrink-0 self-start sm:self-center transition">Copy Formula</button>
+              </div>`).join("")}
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-7">
+                  <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-sm"><div class="font-bold mb-2">Hands-on instructions</div><ol class="list-decimal pl-5 space-y-1.5">${step.tasks.map(x => `<li>${x}</li>`).join("")}</ol></div>
+                </div>
+                <div class="lg:col-span-5 space-y-2.5 text-xs">
+                  <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/70">
+                    <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-0.5">Expected Result</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.expected}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/70">
+                    <div class="font-bold text-rose-800 dark:text-rose-300 mb-0.5">Common Errors</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.errors}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/70">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-0.5">Watch-Out</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.watchOut}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/70 text-xs text-sky-900 dark:text-sky-200 flex items-center gap-2">
+                <span class="font-extrabold uppercase tracking-wide shrink-0">Self-check:</span>
+                <span>${step.youShouldSee}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="space-y-4">
+            <div class="flex items-baseline justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h3 class="text-xl font-extrabold">${block.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${block.subtitle}</p>
+              </div>
+              <span class="text-xs font-mono text-slate-500">${blockSteps.length} steps</span>
+            </div>
+            <div class="space-y-4">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `<div class="p-8 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500">No steps match your filter.</div>`;
+
+      document.querySelectorAll(".step-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.stepToggle);
+          if (state.completedSteps[id]) {
+            delete state.completedSteps[id];
+            showToast(`Step ${id} unmarked.`);
+          } else {
+            state.completedSteps[id] = new Date().toISOString();
+            showToast(`Step ${id} completed!`);
+          }
+          saveState();
+          updateStats();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+
+      document.querySelectorAll(".copy-formula-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, "Formula copied"));
+      });
+    }
+
+    function renderCapstone() {
+      const list = document.getElementById("capstoneList");
+      list.innerHTML = CAPSTONE_ITEMS.map((item, idx) => {
+        const checked = !!state.capstone[idx];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${
+            checked ? "border-sky-500/60 bg-sky-50/70 dark:bg-sky-950/20" : "border-slate-200 dark:border-slate-800"
+          } cursor-pointer transition">
+            <input type="checkbox" data-cap="${idx}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${item}</span>
+          </label>
+        `;
+      }).join("");
+
+      list.querySelectorAll("input[data-cap]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.capstone[Number(cb.dataset.cap)] = cb.checked;
+          saveState();
+          updateStats();
+          renderCapstone();
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const form = document.getElementById("quizForm");
+      form.innerHTML = QUIZ_QUESTIONS.map((q, idx) => `
+        <fieldset class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <legend class="px-2 text-xs font-bold text-amber-700 dark:text-amber-300">Q${idx + 1} • ${q.topic} (10 pts)</legend>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, oIdx) => {
+              const checked = state.quizAnswers[q.id] === oIdx;
+              return `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border ${
+                  checked ? "border-amber-500 bg-amber-50/60 dark:bg-amber-950/30" : "border-slate-200 dark:border-slate-700"
+                } cursor-pointer text-xs sm:text-sm">
+                  <input type="radio" name="${q.id}" value="${oIdx}" ${checked ? "checked" : ""} class="accent-amber-500" />
+                  <span class="font-mono">${escapeHtml(opt)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </fieldset>
+      `).join("");
+
+      form.querySelectorAll("input[type=radio]").forEach(radio => {
+        radio.addEventListener("change", () => {
+          state.quizAnswers[radio.name] = Number(radio.value);
+          saveState();
+        });
+      });
+
+      renderQuizBanner();
+    }
+
+    function renderQuizBanner() {
+      const banner = document.getElementById("quizResultBanner");
+      if (state.quizScore === null || state.quizScore === undefined) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const status = state.quizScore >= 70 ? "Passed" : "Review Needed";
+      banner.textContent = `Score: ${state.quizScore} / 100 (${status})`;
+    }
+
+    function updateStats() {
+      const doneCount = Object.keys(state.completedSteps).length;
+      const pct = Math.round((doneCount / STEPS.length) * 100);
+      document.getElementById("headerProgressBar").style.width = `${pct}%`;
+      document.getElementById("headerProgressText").textContent = `${doneCount}/${STEPS.length}`;
+      document.getElementById("statCompleted").textContent = doneCount;
+
+      const capCount = Object.values(state.capstone).filter(Boolean).length;
+      document.getElementById("statCapstone").textContent = `${capCount}/${CAPSTONE_ITEMS.length}`;
+      document.getElementById("capstoneBadge").textContent = `${capCount} / ${CAPSTONE_ITEMS.length} Complete`;
+
+      const qScore = state.quizScore === null || state.quizScore === undefined ? "—" : state.quizScore;
+      document.getElementById("statQuiz").textContent = qScore;
+      document.getElementById("quizScoreSidebar").textContent = qScore === "—" ? "Quiz: Not taken" : `Quiz: ${qScore}/100`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // 5. CSV EXPORTS & EVENT WIRING
+    // =========================================================================
+    function downloadCsv(filename, csvContent) {
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSampleDatasetCsv() {
+      const lines = [SALES_HEADERS.join(",")];
+      SALES_DATA.forEach(row => {
+        lines.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      });
+      downloadCsv("sample_sales_dataset_24_rows.csv", lines.join("\n"));
+      showToast("Sample sales CSV downloaded.");
+    }
+
+    function exportProgressCsv() {
+      const capDone = Object.values(state.capstone).filter(Boolean).length;
+      const lines = [
+        "Record_Type,ID,Title,Status,Timestamp_Or_Score",
+        `SUMMARY,QUIZ,Final Quiz Score,${state.quizScore ?? "Not Taken"},${state.quizScore ?? 0}/100`,
+        `SUMMARY,CAPSTONE,Capstone Checklist,${capDone}/${CAPSTONE_ITEMS.length},${new Date().toISOString()}`
+      ];
+      STEPS.forEach(s => {
+        const ts = state.completedSteps[s.id] || "";
+        lines.push(`STEP,${s.id},"${s.title.replace(/"/g, '""')}",${ts ? "Completed" : "Pending"},${ts}`);
+      });
+      CAPSTONE_ITEMS.forEach((item, idx) => {
+        lines.push(`CAPSTONE,${idx + 1},"${item.replace(/"/g, '""')}",${state.capstone[idx] ? "Done" : "Pending"},`);
+      });
+      downloadCsv("excel_next_section_progress_results.csv", lines.join("\n"));
+      showToast("Bootcamp results CSV exported.");
+    }
+
+    // Wire UI controls
+    document.getElementById("exportCsvBtn").addEventListener("click", exportProgressCsv);
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderSteps();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      state.activeBlock = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      saveState();
+      renderBlockFilters();
+      renderSteps();
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      document.getElementById("datasetTableWrap").classList.add("hidden");
+      state.datasetVisible = false;
+      saveState();
+      showToast("Dataset collapsed for compact reading.");
+    });
+
+    document.getElementById("gradeQuizBtn").addEventListener("click", () => {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (state.quizAnswers[q.id] === q.ans) score += 10;
+      });
+      state.quizScore = score;
+      saveState();
+      updateStats();
+      renderQuizBanner();
+      showToast(`Quiz graded: ${score} / 100`);
+    });
+
+    document.getElementById("clearQuizBtn").addEventListener("click", () => {
+      state.quizAnswers = {};
+      state.quizScore = null;
+      saveState();
+      updateStats();
+      renderQuiz();
+      showToast("Quiz cleared.");
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state = { ...defaultState, dark: state.dark };
+      saveState();
+      document.getElementById("searchInput").value = "";
+      applyTheme();
+      updateStats();
+      renderBlockFilters();
+      renderSteps();
+      renderCapstone();
+      renderQuiz();
+      showToast("All bootcamp progress reset.", "warn");
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+
+    // Initial render
+    document.getElementById("searchInput").value = state.search || "";
+    applyTheme();
+    updateStats();
+    renderBlockFilters();
+    renderSteps();
+    renderCapstone();
+    renderQuiz();
+  </script>
+</body>
+</html>
