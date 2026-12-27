@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAX 6-Hour Hands-On Bootcamp — 52-Step Lab Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            emerald: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899',600:'#db2777',700:'#be185d',800:'#9d174d',900:'#831843',950:'#500724'}, sky: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899',600:'#db2777',700:'#be185d',800:'#9d174d',900:'#831843',950:'#500724'}, slate: {50:'#fdf7fa',100:'#f9eef4',200:'#f1dde8',300:'#e2c3d4',400:'#b793a8',500:'#8a6b7e',600:'#6b5062',700:'#543c4d',800:'#3a2835',900:'#2a1c26',950:'#1a1017'},
+            excel: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & table grid polish */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    .excel-grid-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+    .excel-grid-table th,
+    .excel-grid-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      white-space: nowrap;
+    }
+    .dark .excel-grid-table th,
+    .dark .excel-grid-table td {
+      border-color: #334155;
+    }
+    .toast-enter {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #db2777;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .nav-link-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0"><span class="text-[11px] font-extrabold" aria-label="DAX">DAX</span></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold truncate">Day04 - DAX & Data Visualization Bootcamp</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">52 Labs</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Practical Hands-on Lab • DAX, Explanations, Capstone &amp; 100-pt Quiz</p>
+        </div>
+      </div>
+
+      <!-- Progress Pill + Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Progress</span>
+          <div class="w-28 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="headerProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <span id="headerProgressText" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">0/52</span>
+        </div>
+
+        <button id="exportCsvBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span class="hidden sm:inline">Export DAX Bootcamp Result</span>
+        </button>
+
+        <a href="python-bootcamp.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          ← Back
+        </a>
+        <a href="dax-bootcamp.html" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+          Next Section →
+        </a>
+
+        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+    <!-- Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent border-r lg:border-r-0 border-slate-200 dark:border-slate-800 p-4 lg:p-0 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+        <div>
+          <label for="searchInput" class="sr-only">Search steps or DAX</label>
+          <div class="relative">
+            <input id="searchInput" type="search" placeholder="Search DAX, step, error..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Quick Jump Sections -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+          <a href="#dataset-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Dataset</a>
+          <a href="#capstone-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Capstone</a>
+          <a href="#quiz-section" class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-center transition">Quiz (100)</a>
+        </div>
+
+        <!-- 6-Hour Block Filter -->
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">6-Hour Schedule</p>
+          <div id="blockFilterNav" class="space-y-1"></div>
+        </div>
+
+        <!-- Reset Progress -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span id="quizScoreSidebar" class="text-xs font-medium text-slate-500 dark:text-slate-400">Quiz: Not taken</span>
+          <button id="resetProgressBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 space-y-8">
+      <!-- Hero / Overview Card -->
+      <section class="bg-gradient-to-br from-emerald-100 via-emerald-200 to-emerald-300 text-emerald-950 rounded-3xl p-6 sm:p-8 border border-emerald-800/40 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/50 border border-emerald-600/30 text-emerald-900 text-xs font-semibold">
+              <span>6-Hour Core + 90-Minute Chart Guide</span>
+              <span>•</span>
+              <span>450 Minutes</span>
+              <span>•</span>
+              <span>52 Guided Steps</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hands-On Labs: From First Measure to Data Storytelling</h2>
+            <p class="text-sm text-emerald-900 leading-relaxed">
+              Modeled on step-by-step lab guides: every step merges a concise concept note, a result preview, copy-paste DAX, expected outputs, common errors, watch-outs, and a completion toggle saved in your browser.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/60 border border-white rounded-2xl p-3 text-center">
+              <div id="statCompleted" class="text-xl font-extrabold text-emerald-800">0</div>
+              <div class="text-[11px] text-emerald-900">Steps Done</div>
+            </div>
+            <div class="bg-white/60 border border-white rounded-2xl p-3 text-center">
+              <div id="statCapstone" class="text-xl font-extrabold text-emerald-800">0/5</div>
+              <div class="text-[11px] text-emerald-900">Capstone</div>
+            </div>
+            <div class="bg-white/60 border border-white rounded-2xl p-3 text-center">
+              <div id="statQuiz" class="text-xl font-extrabold text-emerald-800">—</div>
+              <div class="text-[11px] text-emerald-900">Quiz / 100</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Sales Dataset Section -->
+      <section id="dataset-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold">UCI Online Retail Practice Sample (19 Rows)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Full data (541,909 rows, Dec 2010 to Dec 2011, CC BY 4.0): <a class="underline" target="_blank" href="https://archive.ics.uci.edu/dataset/352/online+retail">UCI dataset 352</a>, by Daqing Chen. Load it in Lab 1. For a quick start, use "Copy Sample Code" as a new table in a blank practice file.</p>
+            <br>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Load Online Retail.xlsx into Power BI Desktop in Lab 1. "Copy Sample Code" gives a DAX practice table.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="downloadDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">Download Sample CSV</button>
+            <button id="copyDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Copy Sample Code</button>
+            <button id="toggleDatasetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Hide/Show Table</button>
+          </div>
+        </div>
+
+        <div id="datasetTableWrap" class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 max-h-80">
+          <table class="excel-grid-table text-left">
+            <thead id="datasetThead" class="bg-slate-100 dark:bg-slate-800 sticky top-0 z-10 font-semibold"></thead>
+            <tbody id="datasetTbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Block Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="blockChips" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="expandAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Expand All</button>
+          <button id="collapseAllBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- 52 Guided Practice Steps Container -->
+      <div id="stepsContainer" class="space-y-8"></div>
+
+
+      <!-- Capstone Sales-Summary Project Section -->
+      <section id="capstone-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Final Deliverable</span>
+            <h3 class="text-xl font-extrabold">Capstone: Online Retail Sales Report</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Verify all 5 deliverables in your <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">capstone</code> list before exporting your bootcamp results.</p>
+          </div>
+          <span id="capstoneBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 self-start">0 / 5 Complete</span>
+        </div>
+        <div id="capstoneList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 100-Point Final Quiz Section -->
+      <section id="quiz-section" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Certification Check</span>
+            <h3 class="text-xl font-extrabold">Final Quiz (100 Points • 10 × 10 pts)</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Covers measures, CALCULATE, logic, data modelling, time intelligence, ranking, visualization and storytelling.</p>
+          </div>
+          <div id="quizResultBanner" class="hidden px-4 py-2 rounded-2xl text-sm font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"></div>
+        </div>
+
+        <form id="quizForm" class="space-y-5"></form>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" id="gradeQuizBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition">Grade Quiz (100 pts)</button>
+          <button type="button" id="clearQuizBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Clear Answers</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAMPLE PUBLIC-STYLE RETAIL/WHOLESALE SALES DATASET (19 ROWS)
+    // =========================================================================
+    const SALES_DATA = [["536365", "85123A", "WHITE HANGING HEART T-LIGHT HOLDER", 6, "2010-12-01 08:26:00", 2.55, 17850, "United Kingdom"], ["536365", "71053", "WHITE METAL LANTERN", 6, "2010-12-01 08:26:00", 3.39, 17850, "United Kingdom"], ["536365", "84406B", "CREAM CUPID HEARTS COAT HANGER", 8, "2010-12-01 08:26:00", 2.75, 17850, "United Kingdom"], ["536365", "84029G", "KNITTED UNION FLAG HOT WATER BOTTLE", 6, "2010-12-01 08:26:00", 3.39, 17850, "United Kingdom"], ["536365", "84029E", "RED WOOLLY HOTTIE WHITE HEART.", 6, "2010-12-01 08:26:00", 3.39, 17850, "United Kingdom"], ["536365", "22752", "SET 7 BABUSHKA NESTING BOXES", 2, "2010-12-01 08:26:00", 7.65, 17850, "United Kingdom"], ["536365", "21730", "GLASS STAR FROSTED T-LIGHT HOLDER", 6, "2010-12-01 08:26:00", 4.25, 17850, "United Kingdom"], ["536366", "22633", "HAND WARMER UNION JACK", 6, "2010-12-01 08:28:00", 1.85, 17850, "United Kingdom"], ["536366", "22632", "HAND WARMER RED POLKA DOT", 6, "2010-12-01 08:28:00", 1.85, 17850, "United Kingdom"], ["536367", "84879", "ASSORTED COLOUR BIRD ORNAMENT", 32, "2010-12-01 08:34:00", 1.69, 13047, "United Kingdom"], ["536370", "22728", "ALARM CLOCK BAKELIKE PINK", 24, "2010-12-01 08:45:00", 3.75, 12583, "France"], ["536370", "22727", "ALARM CLOCK BAKELIKE RED", 24, "2010-12-01 08:45:00", 3.75, 12583, "France"], ["536370", "22726", "ALARM CLOCK BAKELIKE GREEN", 12, "2010-12-01 08:45:00", 3.75, 12583, "France"], ["536370", "POST", "POSTAGE", 3, "2010-12-01 08:45:00", 18.0, 12583, "France"], ["C536379", "D", "Discount", -1, "2010-12-01 09:41:00", 27.5, 14527, "United Kingdom"], ["536389", "22941", "CHRISTMAS LIGHTS 10 REINDEER", 6, "2010-12-01 10:03:00", 8.5, 12431, "Australia"], ["536403", "POST", "POSTAGE", 1, "2010-12-01 11:27:00", 15.0, 12791, "Netherlands"], ["536414", "22139", null, 56, "2010-12-01 11:52:00", 0.0, null, "United Kingdom"], ["536544", "DOT", "DOTCOM POSTAGE", 1, "2010-12-01 14:32:00", 569.77, null, "United Kingdom"]];
+    const SALES_HEADERS = ["InvoiceNo", "StockCode", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"];
+    const BLOCKS = [{"id": 1, "title": "Block 1 (0:00–0:40)", "subtitle": "Load & Aggregate"}, {"id": 2, "title": "Block 2 (0:40–1:20)", "subtitle": "Safe Measures"}, {"id": 3, "title": "Block 3 (1:20–2:00)", "subtitle": "CALCULATE & Filters"}, {"id": 4, "title": "Block 4 (2:00–2:40)", "subtitle": "Logic & Cleaning"}, {"id": 5, "title": "Block 5 (2:40–3:20)", "subtitle": "Model & Tables"}, {"id": 6, "title": "Block 6 (3:20–4:00)", "subtitle": "Time Intelligence"}, {"id": 7, "title": "Block 7 (4:00–4:40)", "subtitle": "Ranking & Capstone"}, {"id": 8, "title": "Block 8 (4:40–6:00)", "subtitle": "Data Visualization & Storytelling"}, {"id": 9, "title": "Block 9 (6:00–7:30)", "subtitle": "Chart Guide: Reading and Presenting Graphs"}];
+    const STEPS = [{"id": 1, "block": 1, "mins": 8, "time": "0:00–0:08", "title": "Load data and count rows", "concept": "<strong>Definition:<\/strong> A measure that counts the rows of a table.<br><strong>When and why:<\/strong> Use right after import. Home → Get data → Excel workbook, pick Online Retail.xlsx, rename the table to Sales, set InvoiceNo and StockCode to Text.<br><strong>Why it matters:<\/strong> It proves the load is complete.", "formula": "Row Count = COUNTROWS ( Sales )", "expected": "Full dataset: 541,909", "errors": "Cannot find table 'Sales': rename the query.", "watchOut": "A row is an invoice line, not an order.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Row Count", "19"]]}}, {"id": 2, "block": 1, "mins": 8, "time": "0:08–0:16", "title": "SUM quantity", "concept": "<strong>Definition:<\/strong> SUM adds one numeric column.<br><strong>When and why:<\/strong> Use for simple totals such as units.<br><strong>Why it matters:<\/strong> It is the base of many measures.", "formula": "Total Quantity = SUM ( Sales[Quantity] )", "expected": "Full dataset: About 5.18 million units (net of returns).", "errors": "SUM cannot work on text: fix the data type.", "watchOut": "Negative quantities reduce the total.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Total Quantity", "210"]]}}, {"id": 3, "block": 1, "mins": 8, "time": "0:16–0:24", "title": "Line revenue column", "concept": "<strong>Definition:<\/strong> A calculated column is worked out for every row.<br><strong>When and why:<\/strong> Use when you need a value on each line to filter or inspect.<br><strong>Why it matters:<\/strong> Shows how row context works.", "formula": "Line Revenue = Sales[Quantity] * Sales[UnitPrice]", "expected": "Full dataset: First line 15.30.", "errors": "A single value cannot be determined: you created a measure, not a column.", "watchOut": "Columns take model memory.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["First line", "15.30"]]}}, {"id": 4, "block": 1, "mins": 8, "time": "0:24–0:32", "title": "SUMX total revenue", "concept": "<strong>Definition:<\/strong> SUMX evaluates an expression row by row, then adds.<br><strong>When and why:<\/strong> Use when you must multiply before summing.<br><strong>Why it matters:<\/strong> Revenue is the core business number.", "formula": "Total Revenue =\nSUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )", "expected": "Full dataset: About 9.75 million GBP.", "errors": "SUM(Quantity*UnitPrice) is invalid.", "watchOut": "Includes returns and adjustments.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Total Revenue", "1,102.67"]]}}, {"id": 5, "block": 1, "mins": 8, "time": "0:32–0:40", "title": "DISTINCTCOUNT orders", "concept": "<strong>Definition:<\/strong> Counts unique values.<br><strong>When and why:<\/strong> Use to count invoices instead of lines.<br><strong>Why it matters:<\/strong> Order counts drive most KPIs.", "formula": "Order Count = DISTINCTCOUNT ( Sales[InvoiceNo] )", "expected": "Full dataset: 25,900 invoices including cancellations.", "errors": "Using COUNT counts every line.", "watchOut": "Cancellations are included here.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Order Count", "9"]]}}, {"id": 6, "block": 2, "mins": 8, "time": "0:40–0:48", "title": "DIVIDE average order value", "concept": "<strong>Definition:<\/strong> DIVIDE is safe division.<br><strong>When and why:<\/strong> Use for any ratio.<br><strong>Why it matters:<\/strong> It returns blank instead of an error on zero.", "formula": "Avg Order Value = DIVIDE ( [Total Revenue], [Order Count] )", "expected": "Full dataset: Roughly 376 GBP.", "errors": "Measure not found: create Total Revenue and Order Count first.", "watchOut": "Cancellations affect both parts.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Avg Order Value", "122.52"]]}}, {"id": 7, "block": 2, "mins": 8, "time": "0:48–0:56", "title": "Unique customers", "concept": "<strong>Definition:<\/strong> Counts distinct identified customers.<br><strong>When and why:<\/strong> Use for reach and retention.<br><strong>Why it matters:<\/strong> Customers are not the same as orders.", "formula": "Customers =\nCALCULATE (\n    DISTINCTCOUNT ( Sales[CustomerID] ),\n    NOT ISBLANK ( Sales[CustomerID] )\n)", "expected": "Full dataset: 4,372", "errors": "Wrong column type after import.", "watchOut": "Blank IDs are excluded.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Customers", "6"]]}}, {"id": 8, "block": 2, "mins": 8, "time": "0:56–1:04", "title": "AVERAGE price", "concept": "<strong>Definition:<\/strong> The mean of a column.<br><strong>When and why:<\/strong> Use to describe typical line price.<br><strong>Why it matters:<\/strong> Gives context for price mix.", "formula": "Avg Unit Price = AVERAGE ( Sales[UnitPrice] )", "expected": "Full dataset: About 4.61.", "errors": "AVERAGE on text fails.", "watchOut": "Fees and postage pull it up.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Avg Unit Price", "35.94"]]}}, {"id": 9, "block": 2, "mins": 8, "time": "1:04–1:12", "title": "First and last date", "concept": "<strong>Definition:<\/strong> MIN and MAX find the edges of a column.<br><strong>When and why:<\/strong> Use to confirm the period covered.<br><strong>Why it matters:<\/strong> Partial months mislead comparisons.", "formula": "Date Range =\nFORMAT ( MIN ( Sales[InvoiceDate] ), \"dd MMM yyyy\" )\n    & \" - \"\n    & FORMAT ( MAX ( Sales[InvoiceDate] ), \"dd MMM yyyy\" )", "expected": "Full dataset: 01 Dec 2010 - 09 Dec 2011", "errors": "Date stored as text: change the type.", "watchOut": "FORMAT returns text.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Date Range", "01 Dec 2010 - 01 Dec 2010"]]}}, {"id": 10, "block": 2, "mins": 8, "time": "1:12–1:20", "title": "Variables with VAR", "concept": "<strong>Definition:<\/strong> VAR stores a result and RETURN gives the answer.<br><strong>When and why:<\/strong> Use when a formula repeats a part or is hard to read.<br><strong>Why it matters:<\/strong> Easier to debug and often faster.", "formula": "Units per Order =\nVAR Units = SUM ( Sales[Quantity] )\nVAR Orders = [Order Count]\nRETURN DIVIDE ( Units, Orders )", "expected": "Full dataset: About 200.", "errors": "Missing RETURN is a syntax error.", "watchOut": "A VAR is fixed once calculated.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Units per Order", "23.3"]]}}, {"id": 11, "block": 3, "mins": 8, "time": "1:20–1:28", "title": "CALCULATE one filter", "concept": "<strong>Definition:<\/strong> CALCULATE changes the filter context.<br><strong>When and why:<\/strong> Use for a figure under a specific condition.<br><strong>Why it matters:<\/strong> It is the most important DAX function.", "formula": "UK Revenue =\nCALCULATE ( [Total Revenue], Sales[Country] = \"United Kingdom\" )", "expected": "Full dataset: About 8.19 million.", "errors": "Text needs double quotes.", "watchOut": "It overrides an existing Country filter.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["UK Revenue", "757.67"]]}}, {"id": 12, "block": 3, "mins": 8, "time": "1:28–1:36", "title": "Valid sales revenue", "concept": "<strong>Definition:<\/strong> Several filters combined with AND.<br><strong>When and why:<\/strong> Use to exclude returns and zero prices.<br><strong>Why it matters:<\/strong> It defines your business rule once.", "formula": "Valid Revenue =\nCALCULATE (\n    [Total Revenue],\n    Sales[Quantity] > 0,\n    Sales[UnitPrice] > 0\n)", "expected": "Full dataset: About 10.67 million.", "errors": "Check measure brackets.", "watchOut": "Postage and duplicates remain.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Valid Revenue", "1,130.17"]]}}, {"id": 13, "block": 3, "mins": 8, "time": "1:36–1:44", "title": "FILTER high value lines", "concept": "<strong>Definition:<\/strong> FILTER returns the rows that pass a test.<br><strong>When and why:<\/strong> Use when the test needs a calculation.<br><strong>Why it matters:<\/strong> Handles rules simple filters cannot.", "formula": "Large Line Revenue =\nCALCULATE (\n    [Valid Revenue],\n    FILTER ( Sales, Sales[Quantity] * Sales[UnitPrice] >= 50 )\n)", "expected": "Full dataset: Revenue from lines of 50 GBP or more.", "errors": "FILTER returns a table, so do not use it alone as a measure.", "watchOut": "Filtering a whole large table can be slow.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Large Line Revenue", "908.85"]]}}, {"id": 14, "block": 3, "mins": 8, "time": "1:44–1:52", "title": "ALL percent of total", "concept": "<strong>Definition:<\/strong> ALL removes filters.<br><strong>When and why:<\/strong> Use for share of the grand total.<br><strong>Why it matters:<\/strong> Shares show importance, not just size.", "formula": "% of All Revenue =\nDIVIDE (\n    [Valid Revenue],\n    CALCULATE ( [Valid Revenue], ALL ( Sales[Country] ) )\n)", "expected": "Full dataset: UK above 80%.", "errors": "Shows 100% everywhere if the wrong column is used.", "watchOut": "Format as percentage.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["United Kingdom", "69.5%"]]}}, {"id": 15, "block": 3, "mins": 8, "time": "1:52–2:00", "title": "ALLSELECTED visible share", "concept": "<strong>Definition:<\/strong> ALLSELECTED keeps slicer choices but ignores the row.<br><strong>When and why:<\/strong> Use for share within the current selection.<br><strong>Why it matters:<\/strong> Percentages then add to 100%.", "formula": "% of Selected =\nDIVIDE (\n    [Valid Revenue],\n    CALCULATE ( [Valid Revenue], ALLSELECTED ( Sales[Country] ) )\n)", "expected": "Full dataset: Visible rows total 100%.", "errors": "Testing in a card always gives 100%.", "watchOut": "Use it inside a table or chart.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["United Kingdom", "69.5%"], ["France", "24.7%"], ["Australia", "4.5%"], ["Netherlands", "1.3%"]]}}, {"id": 16, "block": 4, "mins": 8, "time": "2:00–2:08", "title": "IF line type", "concept": "<strong>Definition:<\/strong> IF returns one of two results.<br><strong>When and why:<\/strong> Use to label rows.<br><strong>Why it matters:<\/strong> Separates sales from cancellations.", "formula": "Line Type =\nIF ( LEFT ( Sales[InvoiceNo], 1 ) = \"C\", \"Cancellation\", \"Sale\" )", "expected": "Full dataset: 9,288 cancellation lines.", "errors": "InvoiceNo must be Text.", "watchOut": "Some adjustments are not C invoices.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["C536379", "Cancellation"]]}}, {"id": 17, "block": 4, "mins": 8, "time": "2:08–2:16", "title": "SWITCH order size", "concept": "<strong>Definition:<\/strong> SWITCH picks from several conditions.<br><strong>When and why:<\/strong> Use instead of many nested IFs.<br><strong>Why it matters:<\/strong> Cleaner and easier to change.", "formula": "Line Size =\nSWITCH (\n    TRUE (),\n    Sales[Line Revenue] >= 100, \"Large\",\n    Sales[Line Revenue] >= 20, \"Medium\",\n    \"Small\"\n)", "expected": "Full dataset: Every line gets one label.", "errors": "Create Line Revenue first.", "watchOut": "The first true test wins.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["15.30", "Small"], ["20.34", "Medium"]]}}, {"id": 18, "block": 4, "mins": 8, "time": "2:16–2:24", "title": "ISBLANK customer status", "concept": "<strong>Definition:<\/strong> ISBLANK tests for a missing value.<br><strong>When and why:<\/strong> Use to flag unknown customers.<br><strong>Why it matters:<\/strong> Data gaps must be visible.", "formula": "Customer Status =\nIF ( ISBLANK ( Sales[CustomerID] ), \"Unknown\", \"Identified\" )", "expected": "Full dataset: 135,080 Unknown.", "errors": "Comparing with an empty string can miss cases.", "watchOut": "Do not delete these rows.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Unknown", "2"]]}}, {"id": 19, "block": 4, "mins": 8, "time": "2:24–2:32", "title": "Clean product names", "concept": "<strong>Definition:<\/strong> TRIM removes extra spaces and UPPER sets capitals.<br><strong>When and why:<\/strong> Use for tidy labels.<br><strong>Why it matters:<\/strong> Dirty text splits groups.", "formula": "Product =\nIF (\n    ISBLANK ( Sales[Description] ),\n    \"UNKNOWN\",\n    UPPER ( TRIM ( Sales[Description] ) )\n)", "expected": "Full dataset: 1,454 UNKNOWN lines.", "errors": "Column name 'Product' already exists.", "watchOut": "Fix at source in Power Query for large cleanups.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Blank", "1 row"]]}}, {"id": 20, "block": 4, "mins": 8, "time": "2:32–2:40", "title": "Returns value", "concept": "<strong>Definition:<\/strong> Revenue from cancelled invoices, shown as positive.<br><strong>When and why:<\/strong> Use to size the returns problem.<br><strong>Why it matters:<\/strong> Returns reduce real income.", "formula": "Returns Value =\n- CALCULATE (\n    [Total Revenue],\n    LEFT ( Sales[InvoiceNo], 1 ) = \"C\"\n)", "expected": "Full dataset: About 0.9 million.", "errors": "Text filter fails if InvoiceNo is numeric.", "watchOut": "Includes discounts and fees.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Returns Value", "27.50"]]}}, {"id": 21, "block": 5, "mins": 8, "time": "2:40–2:48", "title": "Date table", "concept": "<strong>Definition:<\/strong> A table with one row per day.<br><strong>When and why:<\/strong> Needed for time intelligence.<br><strong>Why it matters:<\/strong> Without it, monthly comparisons are unreliable.", "formula": "Date =\nADDCOLUMNS (\n    CALENDAR ( DATE ( 2010, 1, 1 ), DATE ( 2011, 12, 31 ) ),\n    \"Year\", YEAR ( [Date] ),\n    \"MonthNo\", MONTH ( [Date] ),\n    \"Month\", FORMAT ( [Date], \"yyyy-MM\" )\n)", "expected": "Full dataset: 730 rows. Then Table tools → Mark as date table.", "errors": "Duplicate dates block marking.", "watchOut": "Cover full calendar years.", "youShouldSee": "Use <strong>New table<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Rows", "730"]]}}, {"id": 22, "block": 5, "mins": 8, "time": "2:48–2:56", "title": "Invoice day and relationship", "concept": "<strong>Definition:<\/strong> A date without time, used to join tables.<br><strong>When and why:<\/strong> Use after the Date table. Then in Model view drag Date[Date] to Sales[InvoiceDay].<br><strong>Why it matters:<\/strong> Date filters only work through this link.", "formula": "InvoiceDay =\nDATE (\n    YEAR ( Sales[InvoiceDate] ),\n    MONTH ( Sales[InvoiceDate] ),\n    DAY ( Sales[InvoiceDate] )\n)", "expected": "Full dataset: One-to-many relationship Date → Sales.", "errors": "No match if the time part is kept.", "watchOut": "Set InvoiceDay type to Date.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["First row", "2010-12-01"]]}}, {"id": 23, "block": 5, "mins": 8, "time": "2:56–3:04", "title": "Region lookup table", "concept": "<strong>Definition:<\/strong> DATATABLE types a small table by hand.<br><strong>When and why:<\/strong> Use for mappings missing from the source.<br><strong>Why it matters:<\/strong> Adds business meaning to countries. Then link Region[Country] to Sales[Country].", "formula": "Region =\nDATATABLE (\n    \"Country\", STRING, \"Area\", STRING,\n    {\n        { \"United Kingdom\", \"Home\" },\n        { \"France\", \"Europe\" },\n        { \"Netherlands\", \"Europe\" },\n        { \"Australia\", \"Overseas\" }\n    }\n)", "expected": "Full dataset: 4 rows.", "errors": "Duplicate Country values break one-to-many.", "watchOut": "Unlisted countries show blank.", "youShouldSee": "Use <strong>New table<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Rows", "4"]]}}, {"id": 24, "block": 5, "mins": 8, "time": "3:04–3:12", "title": "RELATED", "concept": "<strong>Definition:<\/strong> RELATED fetches a value from the one side of a relationship.<br><strong>When and why:<\/strong> Use in a column on the many side.<br><strong>Why it matters:<\/strong> It works like a lookup.", "formula": "Sales Area = COALESCE ( RELATED ( Region[Area] ), \"Unmapped\" )", "expected": "Full dataset: Home, Europe, Overseas or Unmapped.", "errors": "No relationship exists: create it first.", "watchOut": "Works only in row context.", "youShouldSee": "Use <strong>New column<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["United Kingdom", "Home"], ["France", "Europe"]]}}, {"id": 25, "block": 5, "mins": 8, "time": "3:12–3:20", "title": "SUMMARIZECOLUMNS table", "concept": "<strong>Definition:<\/strong> Builds a grouped summary table.<br><strong>When and why:<\/strong> Use to check totals or feed analysis.<br><strong>Why it matters:<\/strong> Makes aggregation visible.", "formula": "Country Summary =\nSUMMARIZECOLUMNS (\n    Sales[Country],\n    \"Revenue\", [Valid Revenue],\n    \"Orders\", [Order Count]\n)", "expected": "Full dataset: One row per country.", "errors": "Create the measures first.", "watchOut": "Calculated tables ignore slicers.", "youShouldSee": "Use <strong>New table<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["United Kingdom", "785.17"], ["France", "279.00"], ["Australia", "51.00"], ["Netherlands", "15.00"]]}}, {"id": 26, "block": 6, "mins": 8, "time": "3:20–3:28", "title": "Month to date", "concept": "<strong>Definition:<\/strong> TOTALMTD accumulates within a month.<br><strong>When and why:<\/strong> Use for current-month tracking.<br><strong>Why it matters:<\/strong> Shows pace before month end.", "formula": "Revenue MTD = TOTALMTD ( [Valid Revenue], 'Date'[Date] )", "expected": "Full dataset: Resets each month.", "errors": "Blank: check the relationship.", "watchOut": "Use Date table columns on the axis.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010-12-01", "1,130.17"]]}}, {"id": 27, "block": 6, "mins": 8, "time": "3:28–3:36", "title": "Year to date", "concept": "<strong>Definition:<\/strong> TOTALYTD accumulates within a year.<br><strong>When and why:<\/strong> Use against annual targets.<br><strong>Why it matters:<\/strong> Standard management view.", "formula": "Revenue YTD = TOTALYTD ( [Valid Revenue], 'Date'[Date] )", "expected": "Full dataset: Restarts in January 2011.", "errors": "Date table must be marked.", "watchOut": "2010 has December only.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010", "1,130.17"]]}}, {"id": 28, "block": 6, "mins": 8, "time": "3:36–3:44", "title": "Previous month", "concept": "<strong>Definition:<\/strong> DATEADD shifts the dates in context.<br><strong>When and why:<\/strong> Use to compare periods.<br><strong>Why it matters:<\/strong> A number needs a comparison.", "formula": "Revenue PM =\nCALCULATE ( [Valid Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )", "expected": "Full dataset: Blank for December 2010.", "errors": "Gaps in the date table cause errors.", "watchOut": "Put Month on rows.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010-12", "blank"]]}}, {"id": 29, "block": 6, "mins": 8, "time": "3:44–3:52", "title": "Month over month percent", "concept": "<strong>Definition:<\/strong> Growth compared with the previous month.<br><strong>When and why:<\/strong> Use in trend reviews.<br><strong>Why it matters:<\/strong> Shows direction and speed.", "formula": "MoM % =\nDIVIDE ( [Valid Revenue] - [Revenue PM], [Revenue PM] )", "expected": "Full dataset: Positive or negative per month.", "errors": "Create Revenue PM first.", "watchOut": "December 2011 is partial.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010-12", "blank"]]}}, {"id": 30, "block": 6, "mins": 8, "time": "3:52–4:00", "title": "Running total", "concept": "<strong>Definition:<\/strong> Accumulates from the first date to the current one.<br><strong>When and why:<\/strong> Use to show cumulative growth.<br><strong>Why it matters:<\/strong> Reveals momentum.", "formula": "Running Revenue =\nVAR LastDay = MAX ( 'Date'[Date] )\nRETURN\n    CALCULATE (\n        [Valid Revenue],\n        FILTER ( ALL ( 'Date' ), 'Date'[Date] <= LastDay )\n    )", "expected": "Full dataset: Ends at total valid revenue.", "errors": "Flat line: axis is not from the Date table.", "watchOut": "Future dates repeat the total.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010-12", "1,130.17"]]}}, {"id": 31, "block": 7, "mins": 8, "time": "4:00–4:08", "title": "RANKX countries", "concept": "<strong>Definition:<\/strong> RANKX ranks items by an expression.<br><strong>When and why:<\/strong> Use for league tables.<br><strong>Why it matters:<\/strong> Focuses attention on leaders.", "formula": "Country Rank =\nIF (\n    HASONEVALUE ( Sales[Country] ),\n    RANKX ( ALL ( Sales[Country] ), [Valid Revenue],, DESC )\n)", "expected": "Full dataset: United Kingdom is 1.", "errors": "All ranks 1: ALL is missing.", "watchOut": "Ties share a rank.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["United Kingdom", "1"], ["France", "2"], ["Australia", "3"], ["Netherlands", "4"]]}}, {"id": 32, "block": 7, "mins": 8, "time": "4:08–4:16", "title": "TOPN top five products", "concept": "<strong>Definition:<\/strong> TOPN returns the best N rows.<br><strong>When and why:<\/strong> Use for concentration analysis.<br><strong>Why it matters:<\/strong> Shows dependency on few products.", "formula": "Top 5 Product Revenue =\nCALCULATE (\n    [Valid Revenue],\n    TOPN ( 5, ALL ( Sales[Description] ), [Valid Revenue] )\n)", "expected": "Full dataset: Revenue of the five best descriptions.", "errors": "TOPN alone returns a table.", "watchOut": "Postage codes may rank high.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Top 5", "872.85"]]}}, {"id": 33, "block": 7, "mins": 8, "time": "4:16–4:24", "title": "Repeat customers", "concept": "<strong>Definition:<\/strong> Customers with more than one order.<br><strong>When and why:<\/strong> Use to measure loyalty.<br><strong>Why it matters:<\/strong> Keeping customers matters for growth.", "formula": "Repeat Customers =\nCOUNTROWS (\n    FILTER (\n        VALUES ( Sales[CustomerID] ),\n        NOT ISBLANK ( Sales[CustomerID] )\n            && CALCULATE ( [Order Count], Sales[Quantity] > 0 ) > 1\n    )\n)", "expected": "Full dataset: Well over half of customers.", "errors": "Use &amp;&amp; for AND.", "watchOut": "Cancellations are excluded from the order count.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Repeat Customers", "1"]]}}, {"id": 34, "block": 7, "mins": 8, "time": "4:24–4:32", "title": "Capstone: return rate", "concept": "<strong>Definition:<\/strong> Returns as a share of gross sales.<br><strong>When and why:<\/strong> Use for quality monitoring.<br><strong>Why it matters:<\/strong> High returns hurt profit and trust.", "formula": "Return Rate = DIVIDE ( [Returns Value], [Valid Revenue] )", "expected": "Full dataset: Roughly 8 to 9%.", "errors": "Create both measures first.", "watchOut": "Value based, not unit based.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Return Rate", "2.4%"]]}}, {"id": 35, "block": 7, "mins": 8, "time": "4:32–4:40", "title": "Capstone: KPI summary table", "concept": "<strong>Definition:<\/strong> A one-row table of key figures.<br><strong>When and why:<\/strong> Use to verify numbers before designing.<br><strong>Why it matters:<\/strong> One source of truth.", "formula": "KPI Check =\nROW (\n    \"Revenue\", [Valid Revenue],\n    \"Orders\", CALCULATE ( [Order Count], Sales[Quantity] > 0, Sales[UnitPrice] > 0 ),\n    \"Customers\", [Customers],\n    \"Return Rate\", [Return Rate]\n)", "expected": "Full dataset: One row, four KPIs.", "errors": "Each name needs a matching expression.", "watchOut": "State your filters with the figures.", "youShouldSee": "Use <strong>New table<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Revenue", "1,130.17"], ["Orders", "7"]]}}, {"id": 36, "block": 8, "mins": 10, "time": "4:40–4:50", "title": "Viz: KPI cards", "concept": "<strong>Definition:<\/strong> A card shows one headline number.<br><strong>When and why:<\/strong> Put 3 or 4 at the top. Add a Card visual and drop this measure in it.<br><strong>Why it matters:<\/strong> Readers see the answer first.", "formula": "Card Revenue = FORMAT ( [Valid Revenue], \"£#,##0\" )", "expected": "Full dataset: A clean currency value.", "errors": "Text measures cannot drive chart values.", "watchOut": "Use the numeric measure in charts.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Card", "£1,130"]]}}, {"id": 37, "block": 8, "mins": 10, "time": "4:50–5:00", "title": "Viz: sorted bar chart", "concept": "<strong>Definition:<\/strong> Bars compare categories.<br><strong>When and why:<\/strong> Clustered bar: Country on Y, measure on X, sort descending.<br><strong>Why it matters:<\/strong> Length is easy to judge.", "formula": "Revenue excl UK =\nCALCULATE (\n    [Valid Revenue],\n    KEEPFILTERS ( Sales[Country] <> \"United Kingdom\" )\n)", "expected": "Full dataset: Smaller markets become readable.", "errors": "UK still shows: KEEPFILTERS omitted.", "watchOut": "Say in the title that UK is excluded.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["France", "279.00"], ["Australia", "51.00"], ["Netherlands", "15.00"]]}}, {"id": 38, "block": 8, "mins": 10, "time": "5:00–5:10", "title": "Viz: trend line", "concept": "<strong>Definition:<\/strong> A line shows change over time.<br><strong>When and why:<\/strong> Line chart: Date[Month] on X with these measures.<br><strong>Why it matters:<\/strong> A moving average separates trend from noise.", "formula": "Revenue 3M Avg =\nAVERAGEX (\n    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ),\n    [Valid Revenue]\n)", "expected": "Full dataset: A daily average over the last three months.", "errors": "Flat or blank: check the date axis.", "watchOut": "It averages days with sales, not monthly totals.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010-12", "1,130.17"]]}}, {"id": 39, "block": 8, "mins": 10, "time": "5:10–5:20", "title": "Viz: highlight colour", "concept": "<strong>Definition:<\/strong> A measure can return a colour.<br><strong>When and why:<\/strong> Bar chart → Format → Bars → Color → fx → Field value.<br><strong>Why it matters:<\/strong> One highlight directs the eye.", "formula": "Bar Colour =\nIF ( [Country Rank] = 1, \"#DB2777\", \"#D1D5DB\" )", "expected": "Full dataset: Leader pink, others grey.", "errors": "fx needs the style Field value.", "watchOut": "Too many colours hide the message.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["United Kingdom", "#DB2777"], ["France", "#D1D5DB"]]}}, {"id": 40, "block": 8, "mins": 10, "time": "5:20–5:30", "title": "Viz: matrix with signals", "concept": "<strong>Definition:<\/strong> A matrix is a pivot-style table.<br><strong>When and why:<\/strong> Rows Country, columns Month, then add this measure as values.<br><strong>Why it matters:<\/strong> Arrows speed up scanning.", "formula": "MoM Signal =\nSWITCH (\n    TRUE (),\n    ISBLANK ( [MoM %] ), \"–\",\n    [MoM %] >= 0, \"▲ \" & FORMAT ( [MoM %], \"0%\" ),\n    \"▼ \" & FORMAT ( [MoM %], \"0%\" )\n)", "expected": "Full dataset: Arrow and percentage per cell.", "errors": "Create MoM % first.", "watchOut": "Do not rely on colour alone.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["2010-12", "–"]]}}, {"id": 41, "block": 8, "mins": 10, "time": "5:30–5:40", "title": "Viz: slicers and dynamic title", "concept": "<strong>Definition:<\/strong> A title that follows the selection.<br><strong>When and why:<\/strong> Add a Country slicer. Chart title → fx → this measure.<br><strong>Why it matters:<\/strong> Readers always know what they see.", "formula": "Page Title =\n\"Sales performance: \"\n    & SELECTEDVALUE ( Sales[Country], \"All countries\" )", "expected": "Full dataset: Title changes with the slicer.", "errors": "Select several countries and it shows the fallback.", "watchOut": "Keep titles short.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Title", "Sales performance: All countries"]]}}, {"id": 42, "block": 8, "mins": 10, "time": "5:40–5:50", "title": "Story: what happened and so what", "concept": "<strong>Definition:<\/strong> Storytelling links a number to its meaning.<br><strong>When and why:<\/strong> Place a card with this sentence under the KPIs.<br><strong>Why it matters:<\/strong> Numbers alone rarely drive action.", "formula": "Story Headline =\nVAR Uk =\n    DIVIDE (\n        CALCULATE ( [Valid Revenue], Sales[Country] = \"United Kingdom\" ),\n        CALCULATE ( [Valid Revenue], ALL ( Sales[Country] ) )\n    )\nRETURN\n    \"The UK delivers \" & FORMAT ( Uk, \"0%\" )\n        & \" of revenue, so growth depends heavily on one market.\"", "expected": "Full dataset: A one-sentence finding.", "errors": "Check quotes and ampersands.", "watchOut": "State facts, not guessed causes.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Headline", "UK delivers 69%"]]}}, {"id": 43, "block": 8, "mins": 10, "time": "5:50–6:00", "title": "Story: now what, final page", "concept": "<strong>Definition:<\/strong> End with a recommendation.<br><strong>When and why:<\/strong> Build one page: title, KPIs, trend, comparison, then action.<br><strong>Why it matters:<\/strong> A story should lead to a decision.", "formula": "Recommended Action =\nIF (\n    [Return Rate] > 0.05,\n    \"Review the most returned products first.\",\n    \"Returns are contained. Test growth outside the UK.\"\n)", "expected": "Full dataset: One action supported by a KPI.", "errors": "Create Return Rate first.", "watchOut": "The 5% threshold is an assumption; agree it with the business.", "youShouldSee": "Use <strong>New measure<\/strong> in Power BI Desktop, then compare with the sample preview.", "grid": {"headers": ["Item", "Sample value"], "rows": [["Action", "Test growth outside the UK"]]}}, {"id": 44, "block": 9, "mins": 10, "time": "6:00–6:10", "title": "Column chart", "concept": "<strong>Definition:<\/strong> Vertical bars comparing values.<br><strong>How to use:<\/strong> Month or category on X-axis, measure on Y-axis.<br><strong>When to use:<\/strong> Few categories or months.<br><strong>How to read:<\/strong> Compare heights, starting from zero.<br><strong>Advantages:<\/strong> Easy for everyone to read.<br><strong>Disadvantages:<\/strong> Crowded with many categories.", "formula": "Chart Revenue = [Valid Revenue]", "expected": "<strong>Say it like this:<\/strong> Revenue rose sharply from 60 in April to 85 in May (+42%), then fell drastically to 55 in June (-35%).", "errors": "Months in alphabetical order: sort by MonthNo.", "watchOut": "Start the axis at zero.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Column chart example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><text x=\"40\" y=\"170\" text-anchor=\"middle\">Jan<\/text><text x=\"90\" y=\"170\" text-anchor=\"middle\">Feb<\/text><text x=\"140\" y=\"170\" text-anchor=\"middle\">Mar<\/text><text x=\"190\" y=\"170\" text-anchor=\"middle\">Apr<\/text><text x=\"240\" y=\"170\" text-anchor=\"middle\">May<\/text><text x=\"290\" y=\"170\" text-anchor=\"middle\">Jun<\/text><text x=\"40\" y=\"93.0\" text-anchor=\"middle\">40<\/text><text x=\"90\" y=\"86.0\" text-anchor=\"middle\">45<\/text><text x=\"140\" y=\"90.2\" text-anchor=\"middle\">42<\/text><text x=\"190\" y=\"65.0\" text-anchor=\"middle\">60<\/text><text x=\"240\" y=\"30.000000000000014\" text-anchor=\"middle\">85<\/text><text x=\"290\" y=\"72.0\" text-anchor=\"middle\">55<\/text><rect x=\"25\" y=\"99.0\" width=\"30\" height=\"56.0\" fill=\"#db2777\"/><rect x=\"75\" y=\"92.0\" width=\"30\" height=\"62.99999999999999\" fill=\"#db2777\"/><rect x=\"125\" y=\"96.2\" width=\"30\" height=\"58.8\" fill=\"#db2777\"/><rect x=\"175\" y=\"71.0\" width=\"30\" height=\"84.0\" fill=\"#db2777\"/><rect x=\"225\" y=\"36.000000000000014\" width=\"30\" height=\"118.99999999999999\" fill=\"#db2777\"/><rect x=\"275\" y=\"78.0\" width=\"30\" height=\"77.0\" fill=\"#db2777\"/><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 45, "block": 9, "mins": 10, "time": "6:10–6:20", "title": "Horizontal bar chart", "concept": "<strong>Definition:<\/strong> Sideways bars for ranking.<br><strong>How to use:<\/strong> Category on Y-axis, measure on X-axis, sort descending.<br><strong>When to use:<\/strong> Long names or Top N lists.<br><strong>How to read:<\/strong> Read from the top: largest to smallest.<br><strong>Advantages:<\/strong> Clear ranking and readable labels.<br><strong>Disadvantages:<\/strong> Poor for trends over time.", "formula": "Chart Revenue = [Valid Revenue]", "expected": "<strong>Say it like this:<\/strong> The UK leads with 85, more than double Germany at 40.", "errors": "Unsorted bars hide the ranking.", "watchOut": "Too many bars lose focus; filter to Top 10.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Horizontal bar chart example\" font-size=\"10\" fill=\"currentColor\"><text x=\"70\" y=\"32\" text-anchor=\"end\">UK<\/text><rect x=\"78\" y=\"20\" width=\"204.0\" height=\"18\" fill=\"#db2777\"/><text x=\"288.0\" y=\"32\" text-anchor=\"start\">85<\/text><text x=\"70\" y=\"64\" text-anchor=\"end\">Germany<\/text><rect x=\"78\" y=\"52\" width=\"96.0\" height=\"18\" fill=\"#db2777\"/><text x=\"180.0\" y=\"64\" text-anchor=\"start\">40<\/text><text x=\"70\" y=\"96\" text-anchor=\"end\">France<\/text><rect x=\"78\" y=\"84\" width=\"76.8\" height=\"18\" fill=\"#db2777\"/><text x=\"160.8\" y=\"96\" text-anchor=\"start\">32<\/text><text x=\"70\" y=\"128\" text-anchor=\"end\">EIRE<\/text><rect x=\"78\" y=\"116\" width=\"57.599999999999994\" height=\"18\" fill=\"#db2777\"/><text x=\"141.6\" y=\"128\" text-anchor=\"start\">24<\/text><text x=\"70\" y=\"160\" text-anchor=\"end\">Spain<\/text><rect x=\"78\" y=\"148\" width=\"28.799999999999997\" height=\"18\" fill=\"#db2777\"/><text x=\"112.8\" y=\"160\" text-anchor=\"start\">12<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 46, "block": 9, "mins": 10, "time": "6:20–6:30", "title": "Line chart", "concept": "<strong>Definition:<\/strong> Points joined to show change over time.<br><strong>How to use:<\/strong> Date on X-axis, measure on Y-axis.<br><strong>When to use:<\/strong> Trends and seasonality.<br><strong>How to read:<\/strong> Follow the slope: up is increase, down is decrease, steep is fast.<br><strong>Advantages:<\/strong> Shows direction clearly.<br><strong>Disadvantages:<\/strong> Many lines become tangled.", "formula": "Chart Revenue = [Valid Revenue]", "expected": "<strong>Say it like this:<\/strong> Revenue was broadly stable in Q1, climbed steeply to a May peak, then declined in June.", "errors": "Using unordered categories on the axis.", "watchOut": "A partial month looks like a collapse.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Line chart example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><text x=\"40\" y=\"170\" text-anchor=\"middle\">Jan<\/text><text x=\"90\" y=\"170\" text-anchor=\"middle\">Feb<\/text><text x=\"140\" y=\"170\" text-anchor=\"middle\">Mar<\/text><text x=\"190\" y=\"170\" text-anchor=\"middle\">Apr<\/text><text x=\"240\" y=\"170\" text-anchor=\"middle\">May<\/text><text x=\"290\" y=\"170\" text-anchor=\"middle\">Jun<\/text><polyline points=\"40,99.0 90,92.0 140,96.2 190,71.0 240,36.000000000000014 290,78.0\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3\"/><text x=\"40\" y=\"93.0\" text-anchor=\"middle\">40<\/text><text x=\"90\" y=\"86.0\" text-anchor=\"middle\">45<\/text><text x=\"140\" y=\"90.2\" text-anchor=\"middle\">42<\/text><text x=\"190\" y=\"65.0\" text-anchor=\"middle\">60<\/text><text x=\"240\" y=\"30.000000000000014\" text-anchor=\"middle\">85<\/text><text x=\"290\" y=\"72.0\" text-anchor=\"middle\">55<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 47, "block": 9, "mins": 10, "time": "6:30–6:40", "title": "Area chart", "concept": "<strong>Definition:<\/strong> A line chart with the space below filled.<br><strong>How to use:<\/strong> Same fields as a line chart.<br><strong>When to use:<\/strong> To stress volume over time.<br><strong>How to read:<\/strong> Look at the top edge; the fill suggests size.<br><strong>Advantages:<\/strong> Emphasises magnitude.<br><strong>Disadvantages:<\/strong> Overlapping areas hide each other.", "formula": "Chart Running = [Running Revenue]", "expected": "<strong>Say it like this:<\/strong> Volume built up strongly into May before easing in June.", "errors": "Stacking unrelated measures.", "watchOut": "Use one or two series only.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Area chart example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><text x=\"40\" y=\"170\" text-anchor=\"middle\">Jan<\/text><text x=\"90\" y=\"170\" text-anchor=\"middle\">Feb<\/text><text x=\"140\" y=\"170\" text-anchor=\"middle\">Mar<\/text><text x=\"190\" y=\"170\" text-anchor=\"middle\">Apr<\/text><text x=\"240\" y=\"170\" text-anchor=\"middle\">May<\/text><text x=\"290\" y=\"170\" text-anchor=\"middle\">Jun<\/text><polygon points=\"40,155 40,99.0 90,92.0 140,96.2 190,71.0 240,36.000000000000014 290,78.0 290,155\" fill=\"#f9a8d4\"/><polyline points=\"40,99.0 90,92.0 140,96.2 190,71.0 240,36.000000000000014 290,78.0\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3\"/><text x=\"40\" y=\"93.0\" text-anchor=\"middle\">40<\/text><text x=\"90\" y=\"86.0\" text-anchor=\"middle\">45<\/text><text x=\"140\" y=\"90.2\" text-anchor=\"middle\">42<\/text><text x=\"190\" y=\"65.0\" text-anchor=\"middle\">60<\/text><text x=\"240\" y=\"30.000000000000014\" text-anchor=\"middle\">85<\/text><text x=\"290\" y=\"72.0\" text-anchor=\"middle\">55<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 48, "block": 9, "mins": 10, "time": "6:40–6:50", "title": "Stacked column chart", "concept": "<strong>Definition:<\/strong> Columns split into parts.<br><strong>How to use:<\/strong> Add a category to Legend.<br><strong>When to use:<\/strong> Total and its make-up together.<br><strong>How to read:<\/strong> Total height first, then each colour.<br><strong>Advantages:<\/strong> Shows total and parts.<br><strong>Disadvantages:<\/strong> Upper segments are hard to compare.", "formula": "Chart Customers = [Customers]", "expected": "<strong>Say it like this:<\/strong> Total sales peaked in May, with new customers making the larger share.", "errors": "Too many legend colours.", "watchOut": "Distinct counts in parts may not add to the total.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Stacked column chart example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><text x=\"40\" y=\"170\" text-anchor=\"middle\">Jan<\/text><text x=\"90\" y=\"170\" text-anchor=\"middle\">Feb<\/text><text x=\"140\" y=\"170\" text-anchor=\"middle\">Mar<\/text><text x=\"190\" y=\"170\" text-anchor=\"middle\">Apr<\/text><text x=\"240\" y=\"170\" text-anchor=\"middle\">May<\/text><text x=\"290\" y=\"170\" text-anchor=\"middle\">Jun<\/text><rect x=\"25\" y=\"99.0\" width=\"30\" height=\"33.6\" fill=\"#db2777\"/><rect x=\"25\" y=\"132.6\" width=\"30\" height=\"22.400000000000002\" fill=\"#9ca3af\"/><text x=\"40\" y=\"93.0\" text-anchor=\"middle\">40<\/text><rect x=\"75\" y=\"92.0\" width=\"30\" height=\"37.8\" fill=\"#db2777\"/><rect x=\"75\" y=\"129.8\" width=\"30\" height=\"25.2\" fill=\"#9ca3af\"/><text x=\"90\" y=\"86.0\" text-anchor=\"middle\">45<\/text><rect x=\"125\" y=\"96.2\" width=\"30\" height=\"35.279999999999994\" fill=\"#db2777\"/><rect x=\"125\" y=\"131.48\" width=\"30\" height=\"23.52\" fill=\"#9ca3af\"/><text x=\"140\" y=\"90.2\" text-anchor=\"middle\">42<\/text><rect x=\"175\" y=\"71.0\" width=\"30\" height=\"50.4\" fill=\"#db2777\"/><rect x=\"175\" y=\"121.4\" width=\"30\" height=\"33.6\" fill=\"#9ca3af\"/><text x=\"190\" y=\"65.0\" text-anchor=\"middle\">60<\/text><rect x=\"225\" y=\"36.000000000000014\" width=\"30\" height=\"71.39999999999999\" fill=\"#db2777\"/><rect x=\"225\" y=\"107.4\" width=\"30\" height=\"47.599999999999994\" fill=\"#9ca3af\"/><text x=\"240\" y=\"30.000000000000014\" text-anchor=\"middle\">85<\/text><rect x=\"275\" y=\"78.0\" width=\"30\" height=\"46.199999999999996\" fill=\"#db2777\"/><rect x=\"275\" y=\"124.19999999999999\" width=\"30\" height=\"30.8\" fill=\"#9ca3af\"/><text x=\"290\" y=\"72.0\" text-anchor=\"middle\">55<\/text><text x=\"30\" y=\"14\" text-anchor=\"start\">Pink: new · Grey: repeat<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 49, "block": 9, "mins": 10, "time": "6:50–7:00", "title": "Donut / pie chart", "concept": "<strong>Definition:<\/strong> Slices showing shares of a whole.<br><strong>How to use:<\/strong> Category in Legend, one positive measure in Values.<br><strong>When to use:<\/strong> Two to four parts of 100%.<br><strong>How to read:<\/strong> The larger the slice, the larger the share.<br><strong>Advantages:<\/strong> Quick part-to-whole view.<br><strong>Disadvantages:<\/strong> Hard to compare similar slices.", "formula": "Chart Share = [% of All Revenue]", "expected": "<strong>Say it like this:<\/strong> The UK accounts for the majority of revenue at 70%; other markets together give 30%.", "errors": "Too many or negative values.", "watchOut": "Never use it for trends.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Donut / pie chart example\" font-size=\"10\" fill=\"currentColor\"><circle cx=\"100\" cy=\"90\" r=\"55\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"28\" stroke-dasharray=\"241.90263432641407 345.57519189487726\" stroke-dashoffset=\"-0.0\" transform=\"rotate(-90 100 90)\"/><rect x=\"200\" y=\"55\" width=\"12\" height=\"12\" fill=\"#db2777\"/><text x=\"218\" y=\"65\" text-anchor=\"start\">UK 70%<\/text><circle cx=\"100\" cy=\"90\" r=\"55\" fill=\"none\" stroke=\"#f9a8d4\" stroke-width=\"28\" stroke-dasharray=\"69.11503837897546 345.57519189487726\" stroke-dashoffset=\"-241.90263432641407\" transform=\"rotate(-90 100 90)\"/><rect x=\"200\" y=\"83\" width=\"12\" height=\"12\" fill=\"#f9a8d4\"/><text x=\"218\" y=\"93\" text-anchor=\"start\">Europe 20%<\/text><circle cx=\"100\" cy=\"90\" r=\"55\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"28\" stroke-dasharray=\"34.55751918948773 345.57519189487726\" stroke-dashoffset=\"-311.01767270538954\" transform=\"rotate(-90 100 90)\"/><rect x=\"200\" y=\"111\" width=\"12\" height=\"12\" fill=\"#9ca3af\"/><text x=\"218\" y=\"121\" text-anchor=\"start\">Other 10%<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 50, "block": 9, "mins": 10, "time": "7:00–7:10", "title": "Scatter chart", "concept": "<strong>Definition:<\/strong> Dots comparing two numbers.<br><strong>How to use:<\/strong> One measure on X, one on Y, items in Values.<br><strong>When to use:<\/strong> To explore relationships and outliers.<br><strong>How to read:<\/strong> Upward cloud means both tend to rise together.<br><strong>Advantages:<\/strong> Reveals patterns and outliers.<br><strong>Disadvantages:<\/strong> Harder for non-analysts.", "formula": "Chart Units = [Total Quantity]", "expected": "<strong>Say it like this:<\/strong> Products selling more units generally earn more, with one clear outlier.", "errors": "No field in Values gives a single dot.", "watchOut": "Correlation is not causation.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Scatter chart example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M30 10V155\" stroke=\"currentColor\"/><circle cx=\"50\" cy=\"140\" r=\"5\" fill=\"#db2777\"/><circle cx=\"70\" cy=\"128\" r=\"5\" fill=\"#db2777\"/><circle cx=\"95\" cy=\"132\" r=\"5\" fill=\"#db2777\"/><circle cx=\"120\" cy=\"110\" r=\"5\" fill=\"#db2777\"/><circle cx=\"140\" cy=\"115\" r=\"5\" fill=\"#db2777\"/><circle cx=\"165\" cy=\"90\" r=\"5\" fill=\"#db2777\"/><circle cx=\"190\" cy=\"95\" r=\"5\" fill=\"#db2777\"/><circle cx=\"215\" cy=\"70\" r=\"5\" fill=\"#db2777\"/><circle cx=\"240\" cy=\"62\" r=\"5\" fill=\"#db2777\"/><circle cx=\"280\" cy=\"20\" r=\"5\" fill=\"#db2777\"/><text x=\"170\" y=\"170\" text-anchor=\"middle\">Quantity<\/text><text x=\"36\" y=\"14\" text-anchor=\"start\">Revenue<\/text><text x=\"268\" y=\"18\" text-anchor=\"end\">outlier<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 51, "block": 9, "mins": 10, "time": "7:10–7:20", "title": "Waterfall chart", "concept": "<strong>Definition:<\/strong> Steps from a start value to an end value.<br><strong>How to use:<\/strong> Category = step, Y-axis = signed amount.<br><strong>When to use:<\/strong> To explain why a total changed.<br><strong>How to read:<\/strong> Green adds, red subtracts, read left to right.<br><strong>Advantages:<\/strong> Explains causes of change.<br><strong>Disadvantages:<\/strong> Needs well-prepared categories.", "formula": "Bridge Value = - [Returns Value]", "expected": "<strong>Say it like this:<\/strong> From 100 gross, returns removed 12 and discounts 5, while new sales added 12, leaving 95.", "errors": "Positive signs on deductions.", "watchOut": "Check the steps reconcile to the total.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Waterfall chart example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"35\" y=\"25.0\" width=\"36\" height=\"130.0\" fill=\"#9ca3af\"/><text x=\"53\" y=\"20.0\" text-anchor=\"middle\">100<\/text><text x=\"53\" y=\"170\" text-anchor=\"middle\">Gross<\/text><rect x=\"91\" y=\"25.0\" width=\"36\" height=\"15.600000000000001\" fill=\"#e11d48\"/><text x=\"109\" y=\"20.0\" text-anchor=\"middle\">-12<\/text><text x=\"109\" y=\"170\" text-anchor=\"middle\">Returns<\/text><rect x=\"147\" y=\"40.599999999999994\" width=\"36\" height=\"6.5\" fill=\"#e11d48\"/><text x=\"165\" y=\"35.599999999999994\" text-anchor=\"middle\">-5<\/text><text x=\"165\" y=\"170\" text-anchor=\"middle\">Discounts<\/text><rect x=\"203\" y=\"31.5\" width=\"36\" height=\"15.600000000000001\" fill=\"#16a34a\"/><text x=\"221\" y=\"26.5\" text-anchor=\"middle\">+12<\/text><text x=\"221\" y=\"170\" text-anchor=\"middle\">New sales<\/text><rect x=\"259\" y=\"31.5\" width=\"36\" height=\"123.5\" fill=\"#db2777\"/><text x=\"277\" y=\"26.5\" text-anchor=\"middle\">95<\/text><text x=\"277\" y=\"170\" text-anchor=\"middle\">Net<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}, {"id": 52, "block": 9, "mins": 10, "time": "7:20–7:30", "title": "Storytelling words", "concept": "<strong>Definition:<\/strong> Choose words that match the size of the change.<br><strong>How to use:<\/strong> State direction, size, period, then meaning.<br><strong>When to use:<\/strong> Every time you present a chart.<br><strong>How to read:<\/strong> Suggested bands: under 5% slight, 5–15% moderate, 15–30% sharp, over 30% drastic.<br><strong>Advantages:<\/strong> Makes findings memorable.<br><strong>Disadvantages:<\/strong> Strong words can exaggerate.", "formula": "Trend Words =\nVAR c = [MoM %]\nRETURN\n    SWITCH (\n        TRUE (),\n        ISBLANK ( c ), \"No comparison\",\n        ABS ( c ) < 0.05, \"Held broadly steady\",\n        c >= 0.3, \"Increased drastically\",\n        c >= 0.15, \"Increased sharply\",\n        c > 0, \"Increased\",\n        c <= -0.3, \"Decreased drastically\",\n        c <= -0.15, \"Decreased sharply\",\n        \"Decreased\"\n    )", "expected": "<strong>Say it like this:<\/strong> Increase: rose, grew, climbed, surged. Decrease: fell, declined, dropped, plunged. No change: held steady. Mixed: fluctuated.", "errors": "Create MoM % first.", "watchOut": "Always give the number with the word.", "youShouldSee": "Build the visual, then say one sentence aloud: what changed, by how much, and why it matters.", "grid": {"headers": [], "rows": []}, "chart": "<div class=\"p-3 rounded-2xl border border-slate-200 dark:border-slate-800\"><svg viewBox=\"0 0 320 180\" class=\"w-full\" role=\"img\" aria-label=\"Storytelling words example\" font-size=\"10\" fill=\"currentColor\"><path d=\"M20 155H310\" stroke=\"currentColor\" fill=\"none\"/><text x=\"40\" y=\"170\" text-anchor=\"middle\">Jan<\/text><text x=\"90\" y=\"170\" text-anchor=\"middle\">Feb<\/text><text x=\"140\" y=\"170\" text-anchor=\"middle\">Mar<\/text><text x=\"190\" y=\"170\" text-anchor=\"middle\">Apr<\/text><text x=\"240\" y=\"170\" text-anchor=\"middle\">May<\/text><text x=\"290\" y=\"170\" text-anchor=\"middle\">Jun<\/text><polyline points=\"40,99.0 90,92.0 140,96.2 190,71.0 240,36.000000000000014 290,78.0\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3\"/><text x=\"40\" y=\"93.0\" text-anchor=\"middle\">40<\/text><text x=\"90\" y=\"86.0\" text-anchor=\"middle\">45<\/text><text x=\"140\" y=\"90.2\" text-anchor=\"middle\">42<\/text><text x=\"190\" y=\"65.0\" text-anchor=\"middle\">60<\/text><text x=\"240\" y=\"30.000000000000014\" text-anchor=\"middle\">85<\/text><text x=\"290\" y=\"72.0\" text-anchor=\"middle\">55<\/text><text x=\"115\" y=\"115\" text-anchor=\"middle\">slight dip<\/text><text x=\"178\" y=\"72\" text-anchor=\"middle\">sharp rise<\/text><text x=\"268\" y=\"48\" text-anchor=\"middle\">drastic fall<\/text><\/svg><p class=\"text-[11px] text-slate-500\">Illustrative figures, not dataset results.<\/p><\/div>"}];
+    const CAPSTONE_ITEMS = ["Data loaded, Date table marked and relationships created", "Valid Revenue rule documented and KPI check table verified", "Time intelligence measures tested by month", "One report page with KPI cards, trend, comparison and slicer", "Story headline and recommended action supported by numbers"];
+    const QUIZ_QUESTIONS = [{"id": "q1", "q": "Which counts unique invoices?", "opts": ["COUNT", "DISTINCTCOUNT", "SUM", "COUNTROWS"], "ans": 1, "topic": "Basics"}, {"id": "q2", "q": "Which multiplies per row and then adds?", "opts": ["SUMX", "SUM", "ADD", "TOTAL"], "ans": 0, "topic": "Iterators"}, {"id": "q3", "q": "What does CALCULATE change?", "opts": ["Data type", "File name", "Sort order", "Filter context"], "ans": 3, "topic": "CALCULATE"}, {"id": "q4", "q": "Why use DIVIDE?", "opts": ["Sorts results", "Rounds values", "Handles divide by zero", "Joins tables"], "ans": 2, "topic": "Safety"}, {"id": "q5", "q": "Which removes filters from a column?", "opts": ["FILTER", "ALL", "VALUES", "RELATED"], "ans": 1, "topic": "Filters"}, {"id": "q6", "q": "What does time intelligence need?", "opts": ["A date table", "A pie chart", "A text column", "A bookmark"], "ans": 0, "topic": "Model"}, {"id": "q7", "q": "Which fetches a value across a relationship?", "opts": ["RANKX", "SWITCH", "FORMAT", "RELATED"], "ans": 3, "topic": "Columns"}, {"id": "q8", "q": "Which ranks countries by revenue?", "opts": ["TOPN", "MAXX", "RANKX", "ORDERBY"], "ans": 2, "topic": "Ranking"}, {"id": "q9", "q": "Best visual for a monthly trend?", "opts": ["Pie chart", "Line chart", "Card", "Gauge"], "ans": 1, "topic": "Visuals"}, {"id": "q10", "q": "What should a data story end with?", "opts": ["A recommended action", "More colours", "A raw table", "All measures"], "ans": 0, "topic": "Story"}];
+    const STORAGE_KEY = "dax_bootcamp_6h_v1";
+    const defaultState = {
+      completedSteps: {},     // { [stepId]: isoTimestamp }
+      capstone: {},           // { [index]: boolean }
+      quizAnswers: {},        // { [qid]: optionIndex }
+      quizScore: null,
+      activeBlock: "all",
+      search: "",
+      dark: false,
+      datasetVisible: true,
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast("Could not save progress to localStorage.", "warn");
+      }
+    }
+
+    function showToast(msg, type = "ok") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const palette = type === "warn"
+        ? "bg-amber-900 text-amber-100 border-amber-700"
+        : "bg-slate-900 text-white border-emerald-500/40 dark:bg-slate-800";
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-lg ${palette}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.2s"; setTimeout(() => el.remove(), 220); }, 2200);
+    }
+
+    function copyText(text, label = "Copied") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} to clipboard.`);
+      } catch {
+        showToast("Copy failed — select manually.", "warn");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", !!state.dark);
+    }
+
+    function renderDataset() {
+      const thead = document.getElementById("datasetThead");
+      const tbody = document.getElementById("datasetTbody");
+      const wrap = document.getElementById("datasetTableWrap");
+      wrap.classList.toggle("hidden", !state.datasetVisible);
+
+      thead.innerHTML = `<tr>${SALES_HEADERS.map(h => `<th class="px-3 py-2 text-slate-700 dark:text-slate-200">${h}</th>`).join("")}</tr>`;
+      tbody.innerHTML = SALES_DATA.map(row => `
+        <tr class="hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20">
+          ${row.map((cell, idx) => {
+            const cls = idx === 3
+              ? (cell > 0 ? "text-emerald-700 dark:text-emerald-400 font-semibold" : cell < 0 ? "text-rose-600 dark:text-rose-400 font-semibold" : "text-amber-600 dark:text-amber-400 font-semibold")
+              : "";
+            return `<td class="px-3 py-1.5 ${cls}">${cell ?? "NULL"}</td>`;
+          }).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderBlockFilters() {
+      const nav = document.getElementById("blockFilterNav");
+      const chips = document.getElementById("blockChips");
+
+      const allItem = { id: "all", title: "All 6 Hours", subtitle: "52 Steps" };
+      const items = [allItem, ...BLOCKS];
+
+      nav.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        const count = item.id === "all"
+          ? STEPS.length
+          : STEPS.filter(s => s.block === item.id).length;
+        const done = item.id === "all"
+          ? Object.keys(state.completedSteps).length
+          : STEPS.filter(s => s.block === item.id && state.completedSteps[s.id]).length;
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn w-full text-left px-3 py-2 rounded-xl text-xs transition flex items-center justify-between ${
+            active
+              ? "bg-emerald-600 text-white font-semibold shadow-sm"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+          }">
+            <span class="truncate">${item.title}</span>
+            <span class="font-mono text-[11px] opacity-90">${done}/${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      chips.innerHTML = items.map(item => {
+        const active = String(state.activeBlock) === String(item.id);
+        return `
+          <button type="button" data-block="${item.id}" class="block-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+            active
+              ? "bg-emerald-600 text-white border-emerald-600"
+              : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-500"
+          }">${item.title}</button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".block-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeBlock = btn.dataset.block === "all" ? "all" : Number(btn.dataset.block);
+          saveState();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+    }
+
+    function renderGridPreview(grid) {
+      const headCells = grid.headers.map(h => `<th class="bg-slate-200/80 dark:bg-slate-800 text-center w-12 font-bold">${h}</th>`).join("");
+      const bodyRows = grid.rows.map((row, rIdx) => {
+        const cells = row.map((val, cIdx) => {
+          const isHi = grid.highlight && grid.highlight[0] === rIdx && grid.highlight[1] === cIdx;
+          const cls = isHi
+            ? "bg-emerald-100 dark:bg-emerald-900/60 ring-2 ring-inset ring-emerald-500 font-semibold text-emerald-950 dark:text-emerald-200"
+            : "bg-white dark:bg-slate-900/70";
+          return `<td class="${cls}">${val}</td>`;
+        }).join("");
+        return `<tr><td class="bg-slate-100 dark:bg-slate-800/70 text-slate-400 text-center font-semibold w-8">${rIdx + 1}</td>${cells}</tr>`;
+      }).join("");
+
+      return `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-950">
+          <div class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <span>Result on practice sample</span>
+            <span class="text-emerald-700 dark:text-emerald-400 font-semibold">Power BI Desktop</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="excel-grid-table">
+              <thead><tr><th class="bg-slate-200/80 dark:bg-slate-800 w-8"></th>${headCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSteps() {
+      const container = document.getElementById("stepsContainer");
+      const q = (state.search || "").trim().toLowerCase();
+
+      const filtered = STEPS.filter(s => {
+        const blockMatch = state.activeBlock === "all" || s.block === state.activeBlock;
+        if (!blockMatch) return false;
+        if (!q) return true;
+        return (
+          String(s.id).includes(q) ||
+          s.title.toLowerCase().includes(q) ||
+          s.concept.toLowerCase().includes(q) ||
+          s.formula.toLowerCase().includes(q) ||
+          String(s.errors).toLowerCase().includes(q)
+        );
+      });
+
+      const blocksToRender = state.activeBlock === "all"
+        ? BLOCKS
+        : BLOCKS.filter(b => b.id === state.activeBlock);
+
+      const html = blocksToRender.map(block => {
+        const blockSteps = filtered.filter(s => s.block === block.id);
+        if (!blockSteps.length) return "";
+
+        const cards = blockSteps.map(step => {
+          const done = !!state.completedSteps[step.id];
+          return `
+            <article id="step-${step.id}" class="step-card rounded-3xl border ${
+              done
+                ? "border-emerald-500/60 bg-white dark:bg-slate-900 ring-1 ring-emerald-500/20"
+                : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+            } p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-mono font-bold ${
+                    done
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                  }">Step ${step.id}</span>
+                  <div>
+                    <h4 class="text-base sm:text-lg font-bold leading-snug">${step.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${step.time} • ${step.mins} min • ${block.title}</p>
+                  </div>
+                </div>
+
+                <button type="button" data-step-toggle="${step.id}" class="step-toggle-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 ${
+                  done
+                    ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950 border border-slate-200 dark:border-slate-700"
+                }">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span>${done ? "Finished" : "I finished this step"}</span>
+                </button>
+              </div>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${step.concept}</p>
+
+              <!-- Formula Copy Bar -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950 text-emerald-300 border border-slate-800">
+                <code class="font-mono text-xs sm:text-sm whitespace-pre-wrap break-words min-w-0">${escapeHtml(step.formula)}</code>
+                <button type="button" data-copy="${escapeAttr(step.formula)}" class="copy-formula-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shrink-0 self-start sm:self-center transition">Copy DAX</button>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-7">
+                  ${step.chart || renderGridPreview(step.grid)}
+                </div>
+                <div class="lg:col-span-5 space-y-2.5 text-xs">
+                  <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                    <div class="font-bold text-emerald-800 dark:text-emerald-300 mb-0.5">Expected Result</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.expected}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/50">
+                    <div class="font-bold text-rose-800 dark:text-rose-300 mb-0.5">Common Errors</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.errors}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-0.5">Watch-Out</div>
+                    <div class="text-slate-700 dark:text-slate-200">${step.watchOut}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50 text-xs text-sky-900 dark:text-sky-200 flex items-center gap-2">
+                <span class="font-extrabold uppercase tracking-wide shrink-0">You should see:</span>
+                <span>${step.youShouldSee}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="space-y-4">
+            <div class="flex items-baseline justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div>
+                <h3 class="text-xl font-extrabold">${block.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${block.subtitle}</p>
+              </div>
+              <span class="text-xs font-mono text-slate-500">${blockSteps.length} steps</span>
+            </div>
+            <div class="space-y-4">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `<div class="p-8 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500">No steps match your filter.</div>`;
+
+      document.querySelectorAll(".step-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.stepToggle);
+          if (state.completedSteps[id]) {
+            delete state.completedSteps[id];
+            showToast(`Step ${id} unmarked.`);
+          } else {
+            state.completedSteps[id] = new Date().toISOString();
+            showToast(`Step ${id} completed!`);
+          }
+          saveState();
+          updateStats();
+          renderBlockFilters();
+          renderSteps();
+        });
+      });
+
+      document.querySelectorAll(".copy-formula-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, "DAX copied"));
+      });
+    }
+
+    function renderCapstone() {
+      const list = document.getElementById("capstoneList");
+      list.innerHTML = CAPSTONE_ITEMS.map((item, idx) => {
+        const checked = !!state.capstone[idx];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${
+            checked ? "border-sky-500/60 bg-sky-50/50 dark:bg-sky-950/20" : "border-slate-200 dark:border-slate-800"
+          } cursor-pointer transition">
+            <input type="checkbox" data-cap="${idx}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${item}</span>
+          </label>
+        `;
+      }).join("");
+
+      list.querySelectorAll("input[data-cap]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.capstone[Number(cb.dataset.cap)] = cb.checked;
+          saveState();
+          updateStats();
+          renderCapstone();
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const form = document.getElementById("quizForm");
+      form.innerHTML = QUIZ_QUESTIONS.map((q, idx) => `
+        <fieldset class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <legend class="px-2 text-xs font-bold text-amber-700 dark:text-amber-300">Q${idx + 1} • ${q.topic} (10 pts)</legend>
+          <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, oIdx) => {
+              const checked = state.quizAnswers[q.id] === oIdx;
+              return `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border ${
+                  checked ? "border-amber-500 bg-amber-50/60 dark:bg-amber-950/30" : "border-slate-200 dark:border-slate-700"
+                } cursor-pointer text-xs sm:text-sm">
+                  <input type="radio" name="${q.id}" value="${oIdx}" ${checked ? "checked" : ""} class="accent-amber-500" />
+                  <span class="font-mono">${escapeHtml(opt)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </fieldset>
+      `).join("");
+
+      form.querySelectorAll("input[type=radio]").forEach(radio => {
+        radio.addEventListener("change", () => {
+          state.quizAnswers[radio.name] = Number(radio.value);
+          saveState();
+        });
+      });
+
+      renderQuizBanner();
+    }
+
+    function gradeOf(s) { return s >= 90 ? "Grade A, Passed" : s >= 80 ? "Grade B, Passed" : s >= 70 ? "Grade C, Passed" : "Grade F, Review Needed"; }
+
+    function renderQuizBanner() {
+      const banner = document.getElementById("quizResultBanner");
+      if (state.quizScore === null || state.quizScore === undefined) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const status = gradeOf(state.quizScore);
+      banner.textContent = `Score: ${state.quizScore} / 100 (${status})`;
+    }
+
+    function updateStats() {
+      const doneCount = Object.keys(state.completedSteps).length;
+      const pct = Math.round((doneCount / STEPS.length) * 100);
+      document.getElementById("headerProgressBar").style.width = `${pct}%`;
+      document.getElementById("headerProgressText").textContent = `${doneCount}/${STEPS.length}`;
+      document.getElementById("statCompleted").textContent = doneCount;
+
+      const capCount = Object.values(state.capstone).filter(Boolean).length;
+      document.getElementById("statCapstone").textContent = `${capCount}/${CAPSTONE_ITEMS.length}`;
+      document.getElementById("capstoneBadge").textContent = `${capCount} / ${CAPSTONE_ITEMS.length} Complete`;
+
+      const qScore = state.quizScore === null || state.quizScore === undefined ? "—" : state.quizScore;
+      document.getElementById("statQuiz").textContent = qScore;
+      document.getElementById("quizScoreSidebar").textContent = qScore === "—" ? "Quiz: Not taken" : `Quiz: ${qScore}/100`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // 5. CSV EXPORTS & EVENT WIRING
+    // =========================================================================
+    function downloadCsv(filename, csvContent) {
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSampleDatasetCsv() {
+      const lines = [SALES_HEADERS.join(",")];
+      SALES_DATA.forEach(row => {
+        lines.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      });
+      downloadCsv("online_retail_sample.csv", lines.join("\n"));
+      showToast("Sample CSV downloaded.");
+    }
+
+    function exportProgressCsv() {
+      const capDone = Object.values(state.capstone).filter(Boolean).length;
+      const lines = [
+        "Record_Type,ID,Title,Status,Timestamp_Or_Score",
+        `SUMMARY,QUIZ,Final Quiz Score,${state.quizScore ?? "Not Taken"},${state.quizScore ?? 0}/100`,
+        `SUMMARY,GRADE,Final Grade,"${state.quizScore === null ? "Not Taken" : gradeOf(state.quizScore)}",`,
+        `SUMMARY,CAPSTONE,Capstone Checklist,${capDone}/${CAPSTONE_ITEMS.length},${new Date().toISOString()}`
+      ];
+      STEPS.forEach(s => {
+        const ts = state.completedSteps[s.id] || "";
+        lines.push(`STEP,${s.id},"${s.title.replace(/"/g, '""')}",${ts ? "Completed" : "Pending"},${ts}`);
+      });
+      CAPSTONE_ITEMS.forEach((item, idx) => {
+        lines.push(`CAPSTONE,${idx + 1},"${item.replace(/"/g, '""')}",${state.capstone[idx] ? "Done" : "Pending"},`);
+      });
+      downloadCsv("dax_bootcamp_progress_results.csv", lines.join("\n"));
+      showToast("Bootcamp results CSV exported.");
+    }
+
+    // Wire UI controls
+    document.getElementById("downloadDatasetBtn").addEventListener("click", exportSampleDatasetCsv);
+    document.getElementById("copyDatasetBtn").addEventListener("click", () => {
+      const lit = v => v === null ? "BLANK()" : typeof v === "number" ? v : `"${v.replace(/"/g, '""')}"`;
+      copyText(`Sales =\nDATATABLE (\n "InvoiceNo", STRING, "StockCode", STRING, "Description", STRING, "Quantity", INTEGER,\n "InvoiceDate", DATETIME, "UnitPrice", DOUBLE, "CustomerID", INTEGER, "Country", STRING,\n {\n${SALES_DATA.map(r => "  {" + r.map(lit).join(", ") + "}").join(",\n")}\n }\n)`, "Sample DAX copied");
+    });
+    document.getElementById("toggleDatasetBtn").addEventListener("click", () => {
+      state.datasetVisible = !state.datasetVisible;
+      saveState();
+      renderDataset();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", exportProgressCsv);
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      saveState();
+      renderSteps();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      state.activeBlock = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      saveState();
+      renderBlockFilters();
+      renderSteps();
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      document.getElementById("datasetTableWrap").classList.add("hidden");
+      state.datasetVisible = false;
+      saveState();
+      showToast("Dataset collapsed for compact reading.");
+    });
+
+    document.getElementById("gradeQuizBtn").addEventListener("click", () => {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (state.quizAnswers[q.id] === q.ans) score += 10;
+      });
+      state.quizScore = score;
+      saveState();
+      updateStats();
+      renderQuizBanner();
+      showToast(`Quiz graded: ${score} / 100`);
+    });
+
+    document.getElementById("clearQuizBtn").addEventListener("click", () => {
+      state.quizAnswers = {};
+      state.quizScore = null;
+      saveState();
+      updateStats();
+      renderQuiz();
+      showToast("Quiz cleared.");
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state = { ...defaultState, dark: state.dark };
+      saveState();
+      document.getElementById("searchInput").value = "";
+      applyTheme();
+      updateStats();
+      renderDataset();
+      renderBlockFilters();
+      renderSteps();
+      renderCapstone();
+      renderQuiz();
+      showToast("All bootcamp progress reset.", "warn");
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("-translate-x-full");
+    });
+
+    document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => {
+      const cur = state.activeBlock === "all" ? 0 : state.activeBlock;
+      const next = Math.min(BLOCKS.length, Math.max(0, cur + Number(b.dataset.nav)));
+      state.activeBlock = next || "all";
+      state.search = ""; document.getElementById("searchInput").value = "";
+      saveState(); renderBlockFilters(); renderSteps();
+      document.getElementById("blockChips").scrollIntoView();
+    }));
+
+    // Initial render
+    document.getElementById("searchInput").value = state.search || "";
+    applyTheme();
+    updateStats();
+    renderDataset();
+    renderBlockFilters();
+    renderSteps();
+    renderCapstone();
+    renderQuiz();
+  </script>
+</body>
+</html>
