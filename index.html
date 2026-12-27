@@ -549,19 +549,28 @@
       const q = (state.search || "").trim().toLowerCase();
 
       const filtered = STEPS.filter(s => {
-        const blockMatch = state.activeBlock === "all" || s.block === state.activeBlock;
+        const blockMatch = !!q || state.activeBlock === "all" || s.block === state.activeBlock;
         if (!blockMatch) return false;
         if (!q) return true;
         return (
           String(s.id).includes(q) ||
           s.title.toLowerCase().includes(q) ||
-          s.concept.toLowerCase().includes(q) ||
+          [s.concept, s.expected, s.watchOut].join(" ").replace(/<[^>]*>/g, " ").toLowerCase().includes(q) ||
           s.formula.toLowerCase().includes(q) ||
           s.errors.toLowerCase().includes(q)
         );
       });
 
-      const blocksToRender = state.activeBlock === "all"
+      let info = document.getElementById("searchInfo");
+      if (!info) {
+        info = document.createElement("p");
+        info.id = "searchInfo";
+        info.className = "text-sm font-semibold";
+        container.before(info);
+      }
+      info.textContent = q ? `${filtered.length} step(s) found for "${state.search.trim()}"` : "";
+
+      const blocksToRender = q || state.activeBlock === "all"
         ? BLOCKS
         : BLOCKS.filter(b => b.id === state.activeBlock);
 
@@ -830,6 +839,24 @@
       saveState();
       renderSteps();
     });
+
+    function goToResults() {
+      state.search = document.getElementById("searchInput").value;
+      saveState();
+      renderSteps();
+      if (!state.search.trim()) return;
+      const sidebar = document.getElementById("sidebar");
+      if (window.innerWidth < 1024 && !sidebar.classList.contains("-translate-x-full") && !sidebar.classList.contains("hidden")) {
+        document.getElementById("mobileMenuBtn").click();
+      }
+      document.getElementById("searchInfo").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    document.getElementById("searchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); goToResults(); }
+    });
+    const searchIcon = document.getElementById("searchInput").parentElement.querySelector("svg");
+    searchIcon.style.cursor = "pointer";
+    searchIcon.addEventListener("click", goToResults);
 
     document.getElementById("expandAllBtn").addEventListener("click", () => {
       state.activeBlock = "all";
