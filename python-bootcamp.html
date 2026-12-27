@@ -810,5 +810,30 @@
     renderCapstone();
     renderQuiz();
   </script>
+  <script>
+  // Search box fix
+  (() => {
+    const box = document.getElementById("searchInput");
+    const info = document.createElement("p");
+    info.className = "text-sm font-semibold";
+    document.getElementById("stepsContainer").before(info);
+    STEPS.forEach(s => s.errors = String(s.errors));
+
+    function runSearch(jump) {
+      state.search = box.value;
+      const searching = box.value.trim() !== "";
+      if (searching) { state.activeBlock = "all"; renderBlockFilters(); }
+      renderSteps();
+      info.textContent = searching ? document.querySelectorAll(".step-card").length + " step(s) found" : "";
+      if (searching && jump) info.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    box.addEventListener("input", () => runSearch(false));
+    box.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); runSearch(true); } });
+    const icon = box.parentElement.querySelector("svg");
+    icon.style.cursor = "pointer";
+    icon.addEventListener("click", () => runSearch(true));
+  })();
+</script>
 </body>
 </html>
