@@ -557,7 +557,7 @@
           s.title.toLowerCase().includes(q) ||
           [s.concept, s.expected, s.watchOut].join(" ").replace(/<[^>]*>/g, " ").toLowerCase().includes(q) ||
           s.formula.toLowerCase().includes(q) ||
-          s.errors.toLowerCase().includes(q)
+          String(s.errors).toLowerCase().includes(q)
         );
       });
 
